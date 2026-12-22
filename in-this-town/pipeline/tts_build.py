@@ -160,7 +160,10 @@ def word_starts(words, full, speed, voice=None, fx=None, emo=None, post=None):
     starts = [0.0]
     for i in range(1, len(words)):
         prefix = " ".join(words[:i])
-        d = len(synth(prefix, speed, voice, fx)) / SR  # timing only: the effects keep the length
+        try:
+            d = len(synth(prefix, speed, voice, fx)) / SR  # timing only: the effects keep the length
+        except Exception:  # praat refuses very short clips (a single "Ha"); the unpitched clip has the same length
+            d = len(synth(prefix, speed, voice, None)) / SR
         d = min(d * 0.97, total - 0.05)
         # snap onto the next onset if we landed in a pause (e.g. after a comma)
         f0 = int(d * SR / hop)

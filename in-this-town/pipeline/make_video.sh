@@ -6,7 +6,8 @@
 set -e
 cd "$(dirname "$0")"
 EP=$1; MIX=$2; D=render/ep/$EP
-venv/bin/python tts_build.py $D > $D/tts.log 2>&1
+# SKIP_TTS=1 keeps an existing (hand-checked) timeline and narration
+if [ -z "$SKIP_TTS" ]; then venv/bin/python tts_build.py $D > $D/tts.log 2>&1; fi
 venv/bin/python audio/$MIX $D/build
 N=$(python3 -c "import json;t=json.load(open('$D/build/timeline.json'));print(round(t['duration']*t['fps']))")
 H=$((N / 2)); mkdir -p $D/out/video
