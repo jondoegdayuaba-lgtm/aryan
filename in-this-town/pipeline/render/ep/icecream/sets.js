@@ -254,7 +254,7 @@ export function makeMenuHands() {
   S.hands = [];
   for (const s of [-1, 1]) {
     const h = new THREE.Group(); scene.add(h);
-    box(h, 0.96, 1.5, 0.96, 0xf2a93b, 0, -1.2, -0.2, { r: 0.12 });
+    box(h, 0.94, 1.5, 0.94, 0xf3c9a2, 0, -1.2, -0.2, { r: 0.045 });   // bare Roblox arm (the boy narrator)
     box(h, 0.9, 0.62, 0.9, 0xf3c9a2, 0, 0, 0, { r: 0.14 });
     S.hands.push(h);
   }

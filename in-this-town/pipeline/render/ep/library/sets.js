@@ -129,14 +129,14 @@ function drawingTex() {
     g.globalAlpha = 0.15; g.fillStyle = '#8a7a60'; for (let y = 40; y < 120; y += 18) g.fillRect(40, y, W - 80 - (y % 3) * 40, 5); g.globalAlpha = 1;
     const cr = (c, wdt) => { g.strokeStyle = c; g.lineWidth = wdt; g.lineCap = 'round'; g.lineJoin = 'round'; };
     const jit = (x, k) => x + Math.sin(x * 12.9 + k) * 3;
-    // body: orange hoodie
-    g.fillStyle = 'rgba(242,169,59,0.85)'; g.fillRect(170, 400, 180, 160);
-    cr('#d07a1a', 6); g.strokeRect(170, 400, 180, 160);
-    g.fillStyle = 'rgba(62,95,158,0.85)'; g.fillRect(180, 560, 70, 80); g.fillRect(270, 560, 70, 80);
+    // body: blue tee (the boy narrator from the remake on), dark pants
+    g.fillStyle = 'rgba(47,143,214,0.85)'; g.fillRect(170, 400, 180, 160);
+    cr('#1d5f99', 6); g.strokeRect(170, 400, 180, 160);
+    g.fillStyle = 'rgba(35,38,46,0.85)'; g.fillRect(180, 560, 70, 80); g.fillRect(270, 560, 70, 80);
     // head
     g.fillStyle = 'rgba(243,201,162,0.95)'; g.fillRect(185, 230, 150, 150); cr('#a07050', 5); g.strokeRect(185, 230, 150, 150);
-    // bob hair
-    g.fillStyle = 'rgba(91,52,32,0.92)'; g.fillRect(175, 215, 170, 50); g.fillRect(170, 230, 28, 120); g.fillRect(322, 230, 28, 120);
+    // short hair
+    g.fillStyle = 'rgba(74,42,23,0.92)'; g.fillRect(178, 212, 164, 48); g.fillRect(176, 236, 22, 40); g.fillRect(322, 236, 22, 40);
     // eyes + mouth (crayon)
     g.fillStyle = '#1c1a24'; g.beginPath(); g.ellipse(232, 300, 11, 16, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(290, 300, 11, 16, 0, 0, 7); g.fill();
     cr('#1c1a24', 5); g.beginPath(); g.moveTo(240, 345); g.lineTo(282, 345); g.stroke();
@@ -144,7 +144,7 @@ function drawingTex() {
     cr('#a07050', 8); g.beginPath(); g.moveTo(262, 320); g.lineTo(262, 372); g.stroke();
     // scribbled table + "SHHH"
         g.font = `900 46px ${FONT}`; g.fillStyle = 'rgba(30,20,20,0.75)'; g.textAlign = 'center'; g.fillText('shhh', W / 2, 180);
-    g.globalAlpha = 0.5; cr('#1c1a24', 2); for (let i = 0; i < 30; i++) { g.beginPath(); g.moveTo(jit(170 + i * 6, i), 400); g.lineTo(jit(170 + i * 6, i + 1), 560); g.stroke(); } g.globalAlpha = 1;
+    g.globalAlpha = 0.35; cr('#1c1a24', 2); for (let i = 0; i < 30; i++) { g.beginPath(); g.moveTo(jit(170 + i * 6, i), 400); g.lineTo(jit(170 + i * 6, i + 1), 560); g.stroke(); } g.globalAlpha = 1;
   });
 }
 function textPageTex() {

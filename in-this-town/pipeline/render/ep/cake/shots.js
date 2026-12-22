@@ -113,7 +113,7 @@ export function buildShots(TL) {
     // 7. I counted the candles... eleven
     { start: w('l04', 3), set: 'party', fx: { ...CANDLE, vignette: 0.72 }, run(T, t, u, S, C) {
       party(S, T); singAll(S, T);
-      const m = T < 13.45 ? Math.min(10, Math.floor((T - (w('l04', 3) + 0.05)) / 0.13) + 1) : 11;
+      const m = T < w('l05', 1) + 0.094 ? Math.min(10, Math.floor((T - (w('l04', 3) + 0.05)) / 0.13) + 1) : 11;
       S.cake.showNums(Math.max(0, m));
       const a = lerp(-0.25, 0.25, ease(u));
       cam(C, T, u, [Math.sin(a) * 2.2, 12.4, CK[2] - Math.cos(a) * 2.2], null, [0, CK[1] + 1.35, CK[2]], null, 36, 0.006);

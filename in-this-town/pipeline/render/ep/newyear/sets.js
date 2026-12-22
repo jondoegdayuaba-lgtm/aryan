@@ -364,7 +364,7 @@ export function makeGrandma() {
   for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(geo('flw', () => new THREE.SphereGeometry(0.28, 10, 8)), mat([0xf26d9c, 0xffffff, 0xf7c948][i % 3])); s.position.set(-4.4 + Math.sin(i * 1.3) * 0.4, 5.0 + (i % 2) * 0.35, 24.6 + Math.cos(i * 1.3) * 0.3); scene.add(s); }
   const photo = new THREE.Group(); photo.position.set(4.3, 4.1, 24.7); photo.rotation.y = Math.PI + 0.2; scene.add(photo);
   box(photo, 1.4, 1.8, 0.15, 0xc9a24a, 0, 0, 0, { r: 0.04 });
-  const ph = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshStandardMaterial({ map: canvasTex(64, 88, (g, W, H) => { g.fillStyle = '#9ad0f0'; g.fillRect(0, 0, W, H); g.fillStyle = '#6ab04c'; g.fillRect(0, H * 0.7, W, H); g.fillStyle = '#f3c9a2'; g.fillRect(14, 30, 14, 14); g.fillRect(36, 34, 12, 12); g.fillStyle = '#d8692a'; g.fillRect(36, 30, 12, 5); g.fillStyle = '#5b3420'; g.fillRect(13, 26, 16, 6); g.fillStyle = '#2f9e6e'; g.fillRect(34, 46, 16, 18); g.fillStyle = '#f2a93b'; g.fillRect(12, 44, 18, 20); }) }));
+  const ph = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshStandardMaterial({ map: canvasTex(64, 88, (g, W, H) => { g.fillStyle = '#9ad0f0'; g.fillRect(0, 0, W, H); g.fillStyle = '#6ab04c'; g.fillRect(0, H * 0.7, W, H); g.fillStyle = '#f3c9a2'; g.fillRect(14, 30, 14, 14); g.fillRect(36, 34, 12, 12); g.fillStyle = '#d8692a'; g.fillRect(36, 30, 12, 5); g.fillStyle = '#4a2a17'; g.fillRect(13, 26, 16, 6); g.fillStyle = '#2f9e6e'; g.fillRect(34, 46, 16, 18); g.fillStyle = '#2f8fd6'; g.fillRect(12, 44, 18, 20); }) }));
   ph.position.z = 0.09; photo.add(ph);
 
   // wall clock + banner above the TV

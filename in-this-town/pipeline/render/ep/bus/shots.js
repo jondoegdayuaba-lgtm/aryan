@@ -40,7 +40,8 @@ export function buildShots(TL) {
   const winWX = (i) => BX - (-11.3 + i * 2.55);  // world x of house-side window i
   const WZ = -9.22, WY = 7.4;
   const CATCH = w('l08', 3);
-  const broZ = (T) => lerp(-27, -10.6, clamp((T - 19.4) / (CATCH - 19.4), 0, 1));
+  const RUN0 = w('l07', 2) + 0.06;   // (was 19.4 s in the first cut)
+  const broZ = (T) => lerp(-27, -10.6, clamp((T - RUN0) / (CATCH - RUN0), 0, 1));
   const yOf = (z) => (z < -25.1 ? 1.0 : z < -24.1 ? 0.5 : z < -16 ? 0.15 : z <= -10 ? 0.4 : 0.05);
 
   const streetReset = (S, T) => {
@@ -224,7 +225,7 @@ export function buildShots(TL) {
     // 26. she wrote one word in the fog
     { start: ls('l14'), set: 'busStreet', fx: TENSE, run(T, t, u, S, C) {
       streetReset(S, T); S.bus.setDoor(1); S.bus.setFog(0.48);
-      S.bus.setRun(T < 37.1 ? 0 : T < 37.55 ? 1 : T < 38.05 ? 2 : 3);
+      S.bus.setRun(T < w('l14', 1) + 0.1 ? 0 : T < w('l14', 3) + 0.035 ? 1 : T < w('l14', 6) + 0.165 ? 2 : 3);
       S.bus.lily.pose({ sit: true, armL: [-0.4, 0, 0.15], armR: [-2.2 + 0.15 * Math.sin(T * 9), 0, -0.25 + 0.2 * Math.sin(T * 6)] });
       const x = winWX(4);
       cam(C, T, u, [x, 7.3, -13.4], [x, 7.3, -13.0], [x, 7.3, -9.2], null, 40, 0.006);

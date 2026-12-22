@@ -109,7 +109,7 @@ export function buildShots(TL) {
     // 10. so I climbed to the top
     { start: ls('l07'), set: 'park', fx: LAMPS, run(T, t, u, S, C) {
       S.reset('dusk', T); S.setLamps(1, T, false);
-      const k = clamp((T - 16.0) / 1.2), y = lerp(0, PLAT_Y, k), ph = T * 9;
+      const k = clamp((T - (w('l07', 0) + 0.12)) / 1.2), y = lerp(0, PLAT_Y, k), ph = T * 9;
       const g = girlAt(S, 6.0, -0.35 - 0.224 * y + 0.85, Math.PI, 'happy',
         { armL: [-2.6 + 0.4 * Math.sin(ph), 0, 0.15], armR: [-2.6 - 0.4 * Math.sin(ph), 0, -0.15],
           legL: [-0.5 - 0.4 * Math.sin(ph), 0, 0], legR: [-0.5 + 0.4 * Math.sin(ph), 0, 0], lean: -0.15 });
