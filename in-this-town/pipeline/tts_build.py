@@ -198,8 +198,11 @@ def align(audio24, start, end, text):
     d.start_utt()
     d.process_raw(pcm.tobytes(), full_utt=True)
     d.end_utt()
-    segs = [(seg.word, seg.start_frame / 100 + s0 / SR) for seg in d.seg()
-            if not seg.word.startswith("<") and seg.word != "</s>"]
+    try:
+        segs = [(seg.word, seg.start_frame / 100 + s0 / SR) for seg in d.seg()
+                if not seg.word.startswith("<") and seg.word != "</s>"]
+    except TypeError:   # the search found no path through the grammar
+        return None
     if len(segs) != len(norm_words(text)):
         return None
     return [t for _, t in segs]
