@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/lib.js';
 import { makeSnowStreet, makeRoom6, makeKitchen6 } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = {
   snowDay: () => makeSnowStreet(false),
   snowNight: () => makeSnowStreet(true),

@@ -25,7 +25,7 @@ LINES = [
 WHITE_WORDS = {"never", "zero.", "zero!", "one.", "dumb.", "midnight,", "yelled", "stopped.", "sky.", "froze,",
                "except", "max.", "again.", "ten.", "nine.", "eight.", "whispered,", "nothing", "frozen.", "still",
                "horn.", "next", "him.", "eyes", "move."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/lib.js';
 import { makeGrandma, makeStreetNY, COUCH, SEATS, TVP, CLOCKP, MAXP, MAX_RY, KIDS } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = {
   grandma: () => makeGrandma(),
   street: () => makeStreetNY(),

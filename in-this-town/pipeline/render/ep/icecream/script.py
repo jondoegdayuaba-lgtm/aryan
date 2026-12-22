@@ -34,6 +34,6 @@ CAPTION_MERGE = {}
 # emphasis words get white captions
 WHITE_WORDS = {"midnight", "never", "ever", "backwards", "huge", "huge.", "you", "you.", "melt", "melt.",
                "freezer", "you?", "ran", "leo", "leo.", "music", "music.", "rules"}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 3.2
 EXTRA_WORDS = {}

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/lib.js';
 import { makeSleepover, makeBreakfast, BAGS, FOURTH_BAG, CLOCKP, LAMP, KSEATS } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = { sleep: () => makeSleepover(), kitchen: () => makeBreakfast() };
 
 export function buildShots(TL) {

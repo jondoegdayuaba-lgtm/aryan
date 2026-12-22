@@ -31,7 +31,7 @@ CAPTION_MERGE = {}
 WHITE_WORDS = {"three", "home", "home.", "voice", "voice.", "dead", "dead.", "creak", "creak.", "slowly", "slowly.",
                "door", "door.", "turn", "turn.", "breath", "breath.", "downstairs", "downstairs.", "hello", "hello?",
                "nobody", "nobody.", "in", "in."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {

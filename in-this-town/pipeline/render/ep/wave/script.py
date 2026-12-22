@@ -31,7 +31,7 @@ LINES = [
 WHITE_WORDS = {"nine", "waves", "never", "back", "back.", "inviting", "max", "first", "first.", "smiled", "smiled.",
                "opened", "opened.", "slowly", "slowly.", "smiling", "smiling.", "knock", "knock.", "stopped", "stopped.",
                "empty", "empty.", "dark", "dark.", "max.", "waving", "waving.", "her", "it.", "light"}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

@@ -23,16 +23,22 @@ except ImportError:
     EXTRA_WORDS = {}
 from pocketsphinx import Decoder  # noqa: E402
 
-# Narrator presets. "boy" is the series narrator from Part 14 on: a Kokoro male voice made younger
-# (higher pitch, slightly smaller vocal tract) with Praat's PSOLA "Change gender", which keeps timing.
+# Narrator presets: (voice or [(voice, weight), ...] blend, praat fx or None, speed).
+# "boy" is the series narrator from Part 14 on: plain am_puck, no pitch processing, a bit faster
+# (the user picked it as Voice 4 from a 4-voice sample).
 VOICE_PRESETS = {
-    "boy": ("am_puck", {"formant": 1.07, "median": 150, "range": 1.1}),
-    "kid": ("am_puck", {"formant": 1.14, "median": 205, "range": 1.15}),
-    "guy": ("am_puck", None),
+    "boy": ("am_puck", None, 1.1),
+    "teen": ([("am_puck", 0.65), ("af_heart", 0.35)], None, 1.1),
+    "liam": ("am_liam", None, 1.1),
+    "eric": ("am_eric", None, 1.1),
+    "guy": ("am_puck", None, 1.0),
+    "boy_fx": ("am_puck", {"formant": 1.07, "median": 150, "range": 1.1}, 1.0),
+    "kid": ("am_puck", {"formant": 1.14, "median": 205, "range": 1.15}, 1.0),
 }
 VOICE_FX = None
+BASE_SPEED = 1.0
 if VOICE in VOICE_PRESETS:
-    VOICE, VOICE_FX = VOICE_PRESETS[VOICE]
+    VOICE, VOICE_FX, BASE_SPEED = VOICE_PRESETS[VOICE]
 
 
 def voice_fx(audio, sr):
@@ -48,6 +54,8 @@ OUT = os.path.join(EPDIR, "build")
 os.makedirs(OUT, exist_ok=True)
 
 k = Kokoro(os.path.join(HERE, "tts/kokoro-v1.0.onnx"), os.path.join(HERE, "tts/voices-v1.0.bin"))
+if isinstance(VOICE, list):  # blend of voice styles
+    VOICE = sum(w * k.get_voice_style(n) for n, w in VOICE).astype(np.float32)
 SR = 24000
 _cache = {}
 
@@ -55,7 +63,7 @@ _cache = {}
 def synth(text, speed):
     key = (text, speed)
     if key not in _cache:
-        a, sr = k.create(text, voice=VOICE, speed=speed, lang="en-us")
+        a, sr = k.create(text, voice=VOICE, speed=speed * BASE_SPEED, lang="en-us")
         assert sr == SR
         _cache[key] = a.astype(np.float32)
     return _cache[key]

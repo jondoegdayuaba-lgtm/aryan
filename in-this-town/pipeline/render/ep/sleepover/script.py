@@ -26,7 +26,7 @@ LINES = [
 WHITE_WORDS = {"sleepover,", "never", "count", "midnight.", "stop.", "three", "two", "woke", "counted.", "one.", "two.",
                "three.", "four.", "fourth", "tv.", "head.", "breathing.", "again.", "whispered.", "gone.", "four", "plates.",
                "all", "you."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

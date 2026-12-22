@@ -4,6 +4,7 @@ import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/
 import * as SETS from '/src/sets.js';
 import { makeBathroom, makeMomRoom, kitchenExtras } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = {
   bathDay: () => makeBathroom(false),
   bathNight: () => makeBathroom(true),

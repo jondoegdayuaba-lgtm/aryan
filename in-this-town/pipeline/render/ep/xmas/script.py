@@ -25,7 +25,7 @@ LINES = [
 WHITE_WORDS = {"two", "plates", "santa.", "follows", "silly.", "one.", "midnight,", "bells", "stopped.", "else",
                "landed.", "heavy.", "slow.", "stairs.", "crouched", "tree,", "second", "plate", "turned,", "me.",
                "smiled,", "finger", "lips.", "extra", "present", "dad's", "name", "nobody", "opened", "scratches."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

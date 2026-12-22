@@ -33,6 +33,6 @@ CAPTION_MERGE = {}
 WHITE_WORDS = {"late", "late.", "first", "rule", "rule.", "smiling", "smiling.", "wasn't", "wasn't.", "knocked", "knocked.",
                "inside", "inside.", "didn't", "didn't.", "next", "next.", "floor", "floor.", "empty", "empty.", "now", "now.",
                "mirror", "smiled", "smiled."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.6
 EXTRA_WORDS = {}

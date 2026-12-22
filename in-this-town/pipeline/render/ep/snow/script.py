@@ -26,7 +26,7 @@ LINES = [
 WHITE_WORDS = {"snowman", "alone", "alone.", "never", "nobody", "built", "it.", "stones", "stones.", "closer",
                "window", "window.", "prank", "prank.", "kicked", "crunching", "footsteps", "footsteps.", "circling",
                "tapped", "tap", "tap.", "look", "look.", "glasses", "glasses.", "car", "driveway", "driveway."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/lib.js';
 import { makeLibrary, SEATS, SEAT_Y, TABLE_Y, T1, T2, DESK, LIBP, CART } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = { library: () => makeLibrary() };
 
 export function buildShots(TL) {

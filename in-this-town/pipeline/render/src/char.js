@@ -182,6 +182,7 @@ export function faceTexture(expr) { return faceTextures(expr).map; }
 
 export class Character {
   constructor(o) {
+    if (STYLE.roblox && o && !o.roblox) o = robloxLook(o);
     this.o = Object.assign({ skin: 0xf0c49a, hair: 0x4a2c1d, hairStyle: 'short', shirt: 0x3b82c4, pants: 0x34405e,
       shoes: 0xf4f4f4, sole: 0xd94a3d, hoodie: false, glasses: false, scale: 1, sleeve: null }, o);
     const O = this.o;
@@ -350,6 +351,18 @@ export class Character {
 }
 
 // Cast of the story.
+// Series style switch (set by main.js from an episode's `style` export). With roblox on, every
+// character is built in the Roblox R6 look, and the old girl narrator is swapped for STYLE.narrator.
+export const STYLE = { roblox: false, tee: true, narrator: null };
+const isOldNarrator = (o) => o.hairStyle === 'bob' && o.shirt === 0xf2a93b && o.skin === 0xf3c9a2;
+const shadeC = (c, k) => (((c >> 16 & 255) * k) << 16) | (((c >> 8 & 255) * k) << 8) | ((c & 255) * k);
+export function robloxLook(o) {
+  if (STYLE.narrator && isOldNarrator(o)) o = { ...STYLE.narrator, scale: o.scale ?? 1 };
+  if (o.roblox) return o;
+  const pants = shadeC(o.pants ?? 0x34405e, 0.72);
+  return { ...o, roblox: true, tee: STYLE.tee, hoodie: false, pants, shoes: pants, sole: pants };
+}
+
 export const LOOKS = {
   girl: { skin: 0xf3c9a2, hair: 0x5b3420, hairStyle: 'bob', shirt: 0xf2a93b, pants: 0x3e5f9e, hoodie: true,
     shoes: 0xf6f6f6, sole: 0xe0453a },

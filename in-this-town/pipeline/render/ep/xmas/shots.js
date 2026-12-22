@@ -4,6 +4,7 @@ import { lerp, lerpV, ease, easeOut, easeIn, smooth, clamp, noise1 } from '/src/
 import * as SETS from '/src/sets.js';
 import { makeLiving, makeOutside, TABLE, LAND_Y, TREE, GIFT, GIFT_RY, roofY, CHIM } from './sets.js';
 
+export { captionStyle, style } from '/src/restyle.js';
 export const makers = {
   living: () => makeLiving(),
   outside: () => makeOutside(),

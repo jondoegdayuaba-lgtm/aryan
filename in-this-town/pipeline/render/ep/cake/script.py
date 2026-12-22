@@ -24,7 +24,7 @@ LINES = [
 WHITE_WORDS = {"extra", "don't", "burn.", "tenth", "off.", "counted", "eleven.", "grandma", "grabbed", "not",
                "whispered.", "tyler", "blew", "every", "laughed.", "lights", "dark,", "breathing", "someone",
                "before.", "empty.", "who", "chair", "twelve"}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

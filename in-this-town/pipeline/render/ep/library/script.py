@@ -24,7 +24,7 @@ LINES = [
 # emphasis words get white captions
 WHITE_WORDS = {"flicker,", "noise.", "whisper.", "sound.", "flickered.", "froze,", "lips.", "ringing.", "every", "him.",
                "out.", "nothing", "empty.", "still", "leo.", "scream.", "last", "drawing", "me."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {}
 CAPTION_MERGE = {}

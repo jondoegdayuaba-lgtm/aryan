@@ -24,7 +24,7 @@ LINES = [
 # emphasis words get white captions
 WHITE_WORDS = {"never", "tube", "once.", "last", "flickered", "mom", "gate.", "one", "more", "slid", "longer",
                "way", "empty.", "off.", "dark.", "smiling.", "sweetie,", "sweetie.", "name.", "real", "voice."}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {"streetlights": "S T R IY T L AY T S"}
 CAPTION_MERGE = {}

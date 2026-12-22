@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import * as SETS from './sets.js';
+import { STYLE } from './char.js';
 import { buildShots as buildDefaultShots } from './shots.js';
 
 const W = 1080, H = 1920;
@@ -63,6 +64,7 @@ function getSet(name) { if (!sets[name]) sets[name] = makers[name](); return set
 
 let TL, SHOTS, WORDS;
 // caption look; an episode can override it by exporting captionStyle from its shots.js
+let GRADE = null;  // optional per-frame grade tweak from an episode's style
 let CAP = { size: 118, weight: 900, stroke: 0.17, shadow: 0.45, y: 0.7, color: null };
 
 function activeWord(T) {
@@ -118,6 +120,7 @@ window.init = async () => {
     buildShots = mod.buildShots; base = `/ep/${EP}`;
     if (mod.makers) Object.assign(makers, mod.makers);
     if (mod.captionStyle) Object.assign(CAP, mod.captionStyle);
+    if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
   WORDS = TL.lines.flatMap((l) => l.words).sort((a, b) => a.s - b.s);
@@ -136,6 +139,7 @@ window.renderFrame = (T, quality = 0.9) => {
   for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); }
   const fx = { ...shot.fx, fade: 0, flash: 0 };
   shot.run(T, t, u, S, camera, fx);
+  if (GRADE) GRADE(fx, shot, T);
   S.scene.traverse((o) => { if (o.userData.update) o.userData.update(T); });
   renderer.toneMappingExposure = fx.exposure ?? 1;
   [bloom.strength, bloom.radius, bloom.threshold] = fx.bloom || [0.4, 0.5, 0.8];

@@ -28,7 +28,7 @@ LINES = [
 WHITE_WORDS = {"saturday", "saturday,", "saturday.", "don't", "squealing", "yellow", "number.", "fogged",
                "itself.", "pajamas.", "hood", "stopped", "smiling.", "them.", "kids.", "pressed", "away.",
                "lily.", "word", "run.", "honked", "gone.", "nobody", "remembers", "brakes.", "today"}
-VOICE = "af_heart"
+VOICE = "boy"
 TAIL_SECONDS = 2.8
 EXTRA_WORDS = {"honked": "HH AO NG K T", "fogged": "F AO G D"}
 CAPTION_MERGE = {}
