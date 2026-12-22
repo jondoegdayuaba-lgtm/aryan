@@ -21,6 +21,13 @@ try:
     from script import EXTRA_WORDS  # noqa: E402
 except ImportError:
     EXTRA_WORDS = {}
+# Voice acting (opt-in per episode): NARRATOR = {"range": 1.2, "pitch": 0} livens the narrator's intonation;
+# a line's options can then add "pitch" (semitones), "range" and "speed" for emotion, and "post" for
+# a character effect: "muffle" (inside a cake or a mailbox), "whisper", "megaphone", "far".
+try:
+    from script import NARRATOR  # noqa: E402
+except ImportError:
+    NARRATOR = None
 from pocketsphinx import Decoder  # noqa: E402
 
 # Narrator presets: (voice or [(voice, weight), ...] blend, praat fx or None, speed).
@@ -60,10 +67,53 @@ SR = 24000
 _cache = {}
 
 
-def synth(text, speed, voice=None, fx=None):
+def emote(a, pitch=0.0, rng=1.0):
+    """shift the line's pitch by `pitch` semitones and stretch its intonation range by `rng` (timing kept)"""
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=SR)
+    f = snd.to_pitch_ac(time_step=0.01, pitch_floor=60, pitch_ceiling=500).selected_array["frequency"]
+    f = f[f > 0]
+    if len(f) < 5:
+        return a
+    med = float(np.median(f)) * 2 ** (pitch / 12)
+    out = call(snd, "Change gender", 60, 500, 1.0, med, rng, 1.0)
+    y = out.values[0][: len(a)].astype(np.float32)
+    return y / (np.abs(y).max() + 1e-9) * float(np.abs(a).max())
+
+
+def post_fx(a, kind):
+    from scipy import signal as sps
+    pk = float(np.abs(a).max())
+    if kind == "muffle":      # a voice from inside something: dull and boxy
+        y = sps.sosfilt(sps.butter(4, 750, "lowpass", fs=SR, output="sos"), a)
+        y += 0.5 * sps.sosfilt(sps.butter(2, [260, 420], "bandpass", fs=SR, output="sos"), a)
+        d = int(0.011 * SR); y[d:] += 0.35 * y[:-d]
+    elif kind == "megaphone":
+        y = sps.sosfilt(sps.butter(4, [480, 3400], "bandpass", fs=SR, output="sos"), a)
+        y = np.tanh(y / (np.abs(y).max() + 1e-9) * 2.4)
+        d = int(0.06 * SR); y[d:] += 0.18 * y[:-d]
+    elif kind == "whisper":
+        n = 1024
+        rg = np.random.default_rng(3)
+        f_, t_, Z = sps.stft(a, SR, nperseg=n)
+        _, y = sps.istft(np.abs(Z) * np.exp(1j * rg.uniform(0, 2 * np.pi, Z.shape)), SR, nperseg=n)
+        y = sps.sosfilt(sps.butter(2, 450, "highpass", fs=SR, output="sos"), y[: len(a)])
+    elif kind == "far":
+        y = sps.sosfilt(sps.butter(2, 2600, "lowpass", fs=SR, output="sos"), a)
+        for d, g in ((0.07, 0.3), (0.13, 0.2), (0.21, 0.12)):
+            k_ = int(d * SR); y[k_:] += g * y[:-k_]
+    else:
+        return a
+    y = np.asarray(y[: len(a)], dtype=np.float32)
+    return y / (np.abs(y).max() + 1e-9) * pk
+
+
+def synth(text, speed, voice=None, fx=None, emo=None, post=None):
     """voice/fx: a character line in another Kokoro voice (speed is then used as given), with an
-    optional praat pitch change {formant, median, range}; None = the narrator."""
-    key = (text, speed, voice, json.dumps(fx, sort_keys=True) if fx else None)
+    optional praat pitch change {formant, median, range}; None = the narrator.
+    emo: (pitch semitones, range) for the narrator's voice acting; post: a character effect."""
+    key = (text, speed, voice, json.dumps(fx, sort_keys=True) if fx else None, emo, post)
     if key not in _cache:
         if voice is None:
             a, sr = k.create(text, voice=VOICE, speed=speed * BASE_SPEED, lang="en-us")
@@ -87,6 +137,10 @@ def synth(text, speed, voice=None, fx=None):
             for _ in range(3):
                 r[d:] += 0.45 * r[:-d]
             a = (r / (np.abs(r).max() + 1e-9) * pk).astype(np.float32)
+        if emo and (abs(emo[0]) > 1e-3 or abs(emo[1] - 1) > 1e-3):
+            a = emote(a, *emo)
+        if post:
+            a = post_fx(a, post)
         _cache[key] = a
     return _cache[key]
 
@@ -98,7 +152,7 @@ def envelope(a, hop=240):
     return rms, hop
 
 
-def word_starts(words, full, speed, voice=None, fx=None):
+def word_starts(words, full, speed, voice=None, fx=None, emo=None, post=None):
     """Start time (s) of each word inside the synthesized full line."""
     rms, hop = envelope(full)
     thr = rms.max() * 10 ** (-32 / 20)  # -32 dB below the line's peak counts as speech
@@ -106,7 +160,7 @@ def word_starts(words, full, speed, voice=None, fx=None):
     starts = [0.0]
     for i in range(1, len(words)):
         prefix = " ".join(words[:i])
-        d = len(synth(prefix, speed, voice, fx)) / SR
+        d = len(synth(prefix, speed, voice, fx)) / SR  # timing only: the effects keep the length
         d = min(d * 0.97, total - 0.05)
         # snap onto the next onset if we landed in a pause (e.g. after a comma)
         f0 = int(d * SR / hop)
@@ -178,7 +232,13 @@ def main():
             continue
         speed = opt.get("speed", 1.0)
         voice, fx = opt.get("voice"), opt.get("fx")
-        full = synth(text, speed, voice, fx) * opt.get("gain", 1.0)
+        emo = None
+        if voice is None and (NARRATOR or "pitch" in opt or "range" in opt):
+            base = NARRATOR or {}
+            emo = (float(base.get("pitch", 0.0)) + float(opt.get("pitch", 0.0)), float(opt.get("range", base.get("range", 1.0))))
+        elif voice is not None and ("pitch" in opt or "range" in opt):
+            emo = (float(opt.get("pitch", 0.0)), float(opt.get("range", 1.0)))
+        full = synth(text, speed, voice, fx, emo, opt.get("post")) * opt.get("gain", 1.0)
         words = text.split()
         starts = word_starts(words, full, speed, voice, fx)
         dur = len(full) / SR

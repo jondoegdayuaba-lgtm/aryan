@@ -107,6 +107,83 @@ function drawCaption(T) {
   octx.strokeText(text, 0, 0);
   octx.fillStyle = (w.voice && CAP.voiceColor) || CAP.color || (w.white ? '#ffffff' : '#ffe11f');
   octx.fillText(text, 0, 0);
+  const em = CAP.emoji && CAP.emoji[text.replace(/[^a-z0-9']/gi, '').toLowerCase()];
+  if (em) {
+    octx.font = `${Math.round(size * 0.62)}px 'Noto Color Emoji'`;
+    octx.fillText(em, 0, -size * 0.92);
+  }
+  octx.restore();
+}
+
+// Top label chip (a shot's `chip`: 'TEXT' or {text, dot}) and an optional counter (a shot's
+// `hud(T)` -> {icon, text, pop}), like the label pills in the reference clips. Episodes can restyle
+// them with an exported chipStyle. The chip pops in when its text changes from the previous shot.
+let CHIP = { y: 0.155, size: 38, bg: 'rgba(24,24,34,0.84)', dot: '#ff5fa2', color: '#ffffff', hudY: 0.215, hudSize: 74 };
+function rrect(x, y, w, h, r) {
+  octx.beginPath(); octx.moveTo(x + r, y);
+  octx.arcTo(x + w, y, x + w, y + h, r); octx.arcTo(x + w, y + h, x, y + h, r);
+  octx.arcTo(x, y + h, x, y, r); octx.arcTo(x, y, x + w, y, r); octx.closePath();
+}
+function chipOf(sh, T) { let c = sh && sh.chip; if (typeof c === 'function') c = c(T); if (!c) return null; return typeof c === 'string' ? { text: c } : c; }
+function popScale(age) {
+  if (age < 0) return 0;
+  if (age < 0.1) return 0.7 + 0.4 * (age / 0.1);
+  if (age < 0.2) return 1.1 - 0.1 * ((age - 0.1) / 0.1);
+  return 1;
+}
+function drawChip(i, T) {
+  const c = chipOf(SHOTS[i], T);
+  if (!c) return;
+  let j = i;
+  while (j > 0) { const p = chipOf(SHOTS[j - 1], SHOTS[j].start - 0.001); if (!p || p.text !== c.text) break; j--; }
+  const age = T - (c.at ?? SHOTS[j].start);
+  const sc = popScale(age);
+  if (sc <= 0) return;
+  const size = c.size || CHIP.size;
+  octx.font = `800 ${size}px Montserrat, 'Noto Color Emoji'`;
+  const text = c.text.toUpperCase();
+  const tw = octx.measureText(text).width;
+  const dot = c.dot === false ? 0 : size * 0.55;
+  const padX = size * 0.62, h = size * 1.75;
+  const w = tw + padX * 2 + (dot ? dot + size * 0.4 : 0);
+  octx.save();
+  octx.translate(W / 2, H * (c.y ?? CHIP.y));
+  octx.scale(sc, sc);
+  octx.globalAlpha = Math.min(1, age / 0.08);
+  octx.shadowColor = 'rgba(0,0,0,0.35)'; octx.shadowBlur = 18; octx.shadowOffsetY = 4;
+  octx.fillStyle = c.bg || CHIP.bg; rrect(-w / 2, -h / 2, w, h, h / 2); octx.fill();
+  octx.shadowColor = 'transparent';
+  let x = -w / 2 + padX;
+  if (dot) {
+    octx.fillStyle = c.dot || CHIP.dot;
+    octx.beginPath(); octx.arc(x + dot / 2, 0, dot / 2, 0, Math.PI * 2); octx.fill();
+    x += dot + size * 0.4;
+  }
+  octx.fillStyle = c.color || CHIP.color; octx.textAlign = 'left'; octx.textBaseline = 'middle';
+  octx.fillText(text, x, size * 0.04);
+  octx.restore();
+}
+function drawHud(i, T) {
+  const hf = SHOTS[i].hud; if (!hf) return;
+  const d = hf(T); if (!d) return;
+  const size = d.size || CHIP.hudSize;
+  const sc = d.pop != null ? popScale(d.pop) || 1 : 1;
+  octx.font = `900 ${size}px Montserrat, 'Noto Color Emoji'`;
+  const text = String(d.text);
+  const iw = d.icon ? octx.measureText(d.icon).width + size * 0.3 : 0;
+  const tw = octx.measureText(text).width;
+  const padX = size * 0.45, h = size * 1.45, w = iw + tw + padX * 2;
+  octx.save();
+  octx.translate(W / 2, H * (d.y ?? CHIP.hudY));
+  octx.scale(sc, sc);
+  octx.shadowColor = 'rgba(0,0,0,0.35)'; octx.shadowBlur = 20; octx.shadowOffsetY = 5;
+  octx.fillStyle = d.bg || 'rgba(20,20,28,0.88)'; rrect(-w / 2, -h / 2, w, h, size * 0.38); octx.fill();
+  octx.shadowColor = 'transparent';
+  octx.lineWidth = size * 0.07; octx.strokeStyle = d.border || '#ffd23f'; rrect(-w / 2, -h / 2, w, h, size * 0.38); octx.stroke();
+  octx.textAlign = 'left'; octx.textBaseline = 'middle';
+  let x = -w / 2 + padX;
+  if (d.icon) { octx.fillText(d.icon, x, size * 0.05); x += iw; }
+  octx.fillStyle = d.color || '#ffffff'; octx.fillText(text, x, size * 0.05);
   octx.restore();
 }
 
@@ -120,6 +197,7 @@ window.init = async () => {
     buildShots = mod.buildShots; base = `/ep/${EP}`;
     if (mod.makers) Object.assign(makers, mod.makers);
     if (mod.captionStyle) Object.assign(CAP, mod.captionStyle);
+    if (mod.chipStyle) Object.assign(CHIP, mod.chipStyle);
     if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
@@ -151,6 +229,8 @@ window.renderFrame = (T, quality = 0.9) => {
   renderPass.scene = S.scene;
   composer.render();
   octx.drawImage(renderer.domElement, 0, 0, W, H);
+  drawChip(i, T);
+  drawHud(i, T);
   drawCaption(T);
   return out.toDataURL('image/jpeg', quality);
 };
