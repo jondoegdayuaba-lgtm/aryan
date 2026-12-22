@@ -1,7 +1,7 @@
-venv/
+venv
 tts/*.onnx
 tts/*.bin
-render/node_modules/
+render/node_modules
 build/
 out/
 __pycache__/
