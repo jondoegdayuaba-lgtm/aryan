@@ -152,7 +152,7 @@ export function buildShots(TL) {
     { start: w('l07', 5), set: 'busStreet', fx: TENSE, run(T, t, u, S, C) {
       streetReset(S, T); S.bus.setDoor(1);
       const z = broZ(T); runner(S.bro, 0.6, z, 0, T, 'happy');
-      cam(C, T, u, [3.6, 4.0, z - 6.6], null, [0.3, 2.8, z + 5], null, 44, 0.015, (v) => v);
+      cam(C, T, u, [3.6, 4.0, Math.max(z - 6.6, -29.4)], null, [0.3, 2.8, z + 5], null, 44, 0.015, (v) => v);   // keep out of the house
     } },
     // 16. in his pajamas
     { start: w('l07', 9), set: 'busStreet', fx: TENSE, run(T, t, u, S, C) {
