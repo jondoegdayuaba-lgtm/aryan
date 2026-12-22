@@ -22,6 +22,26 @@ try:
 except ImportError:
     EXTRA_WORDS = {}
 from pocketsphinx import Decoder  # noqa: E402
+
+# Narrator presets. "boy" is the series narrator from Part 14 on: a Kokoro male voice made younger
+# (higher pitch, slightly smaller vocal tract) with Praat's PSOLA "Change gender", which keeps timing.
+VOICE_PRESETS = {
+    "boy": ("am_puck", {"formant": 1.07, "median": 150, "range": 1.1}),
+    "kid": ("am_puck", {"formant": 1.14, "median": 205, "range": 1.15}),
+    "guy": ("am_puck", None),
+}
+VOICE_FX = None
+if VOICE in VOICE_PRESETS:
+    VOICE, VOICE_FX = VOICE_PRESETS[VOICE]
+
+
+def voice_fx(audio, sr):
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(audio.astype(np.float64), sampling_frequency=sr)
+    out = call(snd, "Change gender", 60, 400, VOICE_FX["formant"], VOICE_FX["median"], VOICE_FX["range"], 1.0)
+    y = out.values[0][: len(audio)].astype(np.float32)
+    return y / (np.abs(y).max() + 1e-9) * 0.89
 from scipy.signal import resample_poly  # noqa: E402
 
 OUT = os.path.join(EPDIR, "build")
@@ -150,7 +170,8 @@ def main():
     audio = audio[: int(total * SR)]
     peak = np.abs(audio).max()
     audio = audio / peak * 0.89
-    sf.write(os.path.join(OUT, "narration.wav"), audio, SR)
+    # the aligner listens to the plain voice; the file gets the narrator's voice change (same timing)
+    sf.write(os.path.join(OUT, "narration.wav"), voice_fx(audio, SR) if VOICE_FX else audio, SR)
     for l in lines_out:
         if l.get("sfx"):
             continue

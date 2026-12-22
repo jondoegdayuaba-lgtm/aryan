@@ -352,5 +352,8 @@ export const LOOKS = {
     shoes: 0xf4f4f4, sole: 0x3b82c4 },
   vendor: { skin: 0xf3e7dc, hair: 0x26221f, hairStyle: 'short', shirt: 0xf8f8f6, pants: 0x2a2a35, hat: 'paper', hatColor: 0xff6f91,
     bowtie: 0xd94a3d, apron: 0xffc2d4, shoes: 0x1e1e1e, sole: 0x1e1e1e },
+  // the narrator from Part 14 on
+  boy: { skin: 0xf3c9a2, hair: 0x3a2416, hairStyle: 'short', shirt: 0x2f8fd6, pants: 0x2f3550, hoodie: true,
+    shoes: 0xf6f6f6, sole: 0xe0453a },
   neighborB: { skin: 0xf0c8a0, hair: 0xd8692a, hairStyle: 'spiky', shirt: 0x6a4fc4, pants: 0x2a2f3a, shoes: 0x222222, sole: 0xf2f2f2 },
 };
