@@ -60,12 +60,34 @@ SR = 24000
 _cache = {}
 
 
-def synth(text, speed):
-    key = (text, speed)
+def synth(text, speed, voice=None, fx=None):
+    """voice/fx: a character line in another Kokoro voice (speed is then used as given), with an
+    optional praat pitch change {formant, median, range}; None = the narrator."""
+    key = (text, speed, voice, json.dumps(fx, sort_keys=True) if fx else None)
     if key not in _cache:
-        a, sr = k.create(text, voice=VOICE, speed=speed * BASE_SPEED, lang="en-us")
+        if voice is None:
+            a, sr = k.create(text, voice=VOICE, speed=speed * BASE_SPEED, lang="en-us")
+        else:
+            a, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
         assert sr == SR
-        _cache[key] = a.astype(np.float32)
+        a = a.astype(np.float32)
+        if fx:
+            import parselmouth
+            from parselmouth.praat import call
+            snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=sr)
+            out = call(snd, "Change gender", 60, 600, fx.get("formant", 1.0), fx["median"], fx.get("range", 1.0), fx.get("dur", 1.0))
+            y = out.values[0].astype(np.float32)
+            a = y / (np.abs(y).max() + 1e-9) * float(np.abs(a).max())
+        if fx and fx.get("robot"):
+            # robot: ring-modulate, add a short metallic comb, keep the original peak level
+            pk = float(np.abs(a).max())
+            t = np.arange(len(a)) / sr
+            r = 0.45 * a + 0.85 * a * np.sin(2 * np.pi * fx["robot"] * t)
+            d = int(0.0045 * sr)
+            for _ in range(3):
+                r[d:] += 0.45 * r[:-d]
+            a = (r / (np.abs(r).max() + 1e-9) * pk).astype(np.float32)
+        _cache[key] = a
     return _cache[key]
 
 
@@ -76,7 +98,7 @@ def envelope(a, hop=240):
     return rms, hop
 
 
-def word_starts(words, full, speed):
+def word_starts(words, full, speed, voice=None, fx=None):
     """Start time (s) of each word inside the synthesized full line."""
     rms, hop = envelope(full)
     thr = rms.max() * 10 ** (-32 / 20)  # -32 dB below the line's peak counts as speech
@@ -84,7 +106,7 @@ def word_starts(words, full, speed):
     starts = [0.0]
     for i in range(1, len(words)):
         prefix = " ".join(words[:i])
-        d = len(synth(prefix, speed)) / SR
+        d = len(synth(prefix, speed, voice, fx)) / SR
         d = min(d * 0.97, total - 0.05)
         # snap onto the next onset if we landed in a pause (e.g. after a comma)
         f0 = int(d * SR / hop)
@@ -112,7 +134,8 @@ def align(audio24, start, end, text):
     pcm = (np.clip(a16, -1, 1) * 32767).astype(np.int16)
     d = Decoder(lm=None)
     for word, phones in EXTRA_DICT.items():
-        d.add_word(word, phones, False)
+        if d.lookup_word(word) is None:
+            d.add_word(word, phones, False)
     try:
         d.set_align_text(" ".join(norm_words(text)))
     except RuntimeError as exc:
@@ -154,9 +177,10 @@ def main():
             cursor = end
             continue
         speed = opt.get("speed", 1.0)
-        full = synth(text, speed)
+        voice, fx = opt.get("voice"), opt.get("fx")
+        full = synth(text, speed, voice, fx) * opt.get("gain", 1.0)
         words = text.split()
-        starts = word_starts(words, full, speed)
+        starts = word_starts(words, full, speed, voice, fx)
         dur = len(full) / SR
         ws = []
         for i, w in enumerate(words):
@@ -167,7 +191,7 @@ def main():
                        "white": w.lower() in WHITE_WORDS or cap.lower() in WHITE_WORDS})
         pieces.append((int(round(cursor * SR)), full))
         lines_out.append({"id": lid, "text": text, "s": round(cursor, 3), "e": round(cursor + dur, 3),
-                          "words": ws})
+                          "words": ws, **({"voice": voice} if voice else {})})
         print(f"{lid} {cursor:6.2f}-{cursor + dur:6.2f}  {text}")
         cursor += dur
 

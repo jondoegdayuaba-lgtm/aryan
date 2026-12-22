@@ -91,7 +91,7 @@ function drawCaption(T) {
   if (age < 0.07) sc = 0.72 + (1.12 - 0.72) * (age / 0.07);
   else if (age < 0.16) sc = 1.12 - 0.12 * ((age - 0.07) / 0.09);
   const text = captionText(w);
-  let size = CAP.size;
+  let size = CAP.size * (w.voice && CAP.voiceScale ? CAP.voiceScale : 1);
   octx.font = `${CAP.weight} ${size}px Montserrat`;
   const tw = octx.measureText(text).width;
   if (tw > 900) { size = Math.floor(size * 900 / tw); octx.font = `${CAP.weight} ${size}px Montserrat`; }
@@ -105,7 +105,7 @@ function drawCaption(T) {
   octx.strokeText(text, 0, size * 0.08); octx.fillText(text, 0, size * 0.08);
   octx.lineWidth = size * CAP.stroke; octx.strokeStyle = '#000';
   octx.strokeText(text, 0, 0);
-  octx.fillStyle = CAP.color || (w.white ? '#ffffff' : '#ffe11f');
+  octx.fillStyle = (w.voice && CAP.voiceColor) || CAP.color || (w.white ? '#ffffff' : '#ffe11f');
   octx.fillText(text, 0, 0);
   octx.restore();
 }
@@ -123,7 +123,7 @@ window.init = async () => {
     if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
-  WORDS = TL.lines.flatMap((l) => l.words).sort((a, b) => a.s - b.s);
+  WORDS = TL.lines.flatMap((l) => l.words.map((w) => (l.voice ? { ...w, voice: l.voice } : w))).sort((a, b) => a.s - b.s);
   SHOTS = buildShots(TL).shots;
   for (const n of new Set(SHOTS.map((s) => s.set))) getSet(n);
   return { duration: TL.duration, fps: TL.fps, shots: SHOTS.map((s) => +s.start.toFixed(3)) };

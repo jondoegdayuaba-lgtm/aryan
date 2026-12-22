@@ -14,6 +14,8 @@ function drawFace(g, W, expr, glowLayer) {
   // glowLayer: draw only the glowing eyes (for the emissive map), black elsewhere.
   // 'name@px,py' shifts the pupils of 'wide' eyes by (px, py) canvas pixels.
   let px = 0, py = 0;
+  // '+choco' adds chocolate smears round the mouth; '+dirt' smudges
+  const extras = expr.split('+'); expr = extras.shift();
   if (expr.includes('@')) { const [b, a] = expr.split('@'); [px, py] = a.split(',').map(Number); expr = b; }
   const E0 = {
     neutral: { eyes: 'normal', brows: 'level', mouth: 'smallSmile', blush: true },
@@ -42,8 +44,28 @@ function drawFace(g, W, expr, glowLayer) {
     stare: { eyes: 'wide', brows: 'level', mouth: 'flatSmall', blush: false },
     stareYell: { eyes: 'wide', brows: 'high', mouth: 'scream', blush: false },
     hush: { eyes: 'wide', brows: 'worried', mouth: 'tinyO', blush: false, sweat: true },
+    cry: { eyes: 'closed', brows: 'worried', mouth: 'scream', blush: true, tears: true },
+    sob: { eyes: 'normal', brows: 'worried', mouth: 'wavy', blush: true, tears: true },
+    determined: { eyes: 'narrow', brows: 'angry', mouth: 'flat', blush: false },
+    shy: { eyes: 'normal', brows: 'up', mouth: 'smallSmile', blush: true, blushBig: true, px: 10 },
+    starry: { eyes: 'star', brows: 'high', mouth: 'open', blush: true },
+    dizzy: { eyes: 'spiral', brows: 'worried', mouth: 'wavy', blush: false },
+    smug: { eyes: 'halfLid', brows: 'level', mouth: 'smirk', blush: false },
+    panic: { eyes: 'wide', brows: 'worried', mouth: 'scream', blush: false, sweat: true },
+    proud: { eyes: 'happyClosed', brows: 'up', mouth: 'smile', blush: true },
+    annoyed: { eyes: 'halfLid', brows: 'angry', mouth: 'flatSmall', blush: false },
+    gasp: { eyes: 'wide', brows: 'high', mouth: 'open', blush: false },
+    kiss: { eyes: 'happyClosed', brows: 'up', mouth: 'tinyO', blush: true, blushBig: true },
+    wink: { eyes: 'wink', brows: 'up', mouth: 'smile', blush: true },
+    winkGrin: { eyes: 'wink', brows: 'up', mouth: 'bigGrin', blush: true },
+    yawn: { eyes: 'closed', brows: 'relaxed', mouth: 'scream', blush: false },
+    nervous: { eyes: 'normal', brows: 'worried', mouth: 'wavy', blush: false, sweat: true },
+    nervousGrin: { eyes: 'wide', brows: 'worried', mouth: 'bigGrin', blush: false, sweat: true },
+    angry: { eyes: 'narrow', brows: 'angry', mouth: 'o', blush: false },
+    furious: { eyes: 'narrow', brows: 'angry', mouth: 'scream', blush: false },
+    chew: { eyes: 'happyClosed', brows: 'up', mouth: 'chew', blush: true },
   }[expr];
-  const E = { ...E0, px, py };
+  const E = { ...E0, px: px || E0.px || 0, py };
   const ink = '#1c1a24';
   const lx = 180, rx = 332, ey = 262;
   if (glowLayer) {
@@ -58,7 +80,8 @@ function drawFace(g, W, expr, glowLayer) {
   g.lineCap = 'round'; g.lineJoin = 'round';
   if (E.blush) {
     g.fillStyle = 'rgba(255,110,130,0.33)';
-    for (const x of [128, 384]) { g.beginPath(); g.ellipse(x, 348, 40, 26, 0, 0, Math.PI * 2); g.fill(); }
+    if (E.blushBig) g.fillStyle = 'rgba(255,90,120,0.5)';
+    for (const x of [128, 384]) { g.beginPath(); g.ellipse(x, 348, E.blushBig ? 52 : 40, E.blushBig ? 32 : 26, 0, 0, Math.PI * 2); g.fill(); }
   }
   // eyes
   const hl = (x, y, s = 1) => {
@@ -69,7 +92,7 @@ function drawFace(g, W, expr, glowLayer) {
   for (const x of [lx, rx]) {
     g.fillStyle = ink; g.strokeStyle = ink;
     if (E.eyes === 'normal') {
-      g.beginPath(); g.ellipse(x, ey, 31, 44, 0, 0, Math.PI * 2); g.fill(); hl(x, ey);
+      g.beginPath(); g.ellipse(x + E.px * 0.6, ey + E.py * 0.6, 31, 44, 0, 0, Math.PI * 2); g.fill(); hl(x + E.px * 0.6, ey + E.py * 0.6);
     } else if (E.eyes === 'narrow') {
       g.beginPath(); g.ellipse(x, ey + 6, 31, 30, 0, 0, Math.PI * 2); g.fill(); hl(x, ey + 6, 0.8);
     } else if (E.eyes === 'wide') {
@@ -77,6 +100,9 @@ function drawFace(g, W, expr, glowLayer) {
       g.beginPath(); g.ellipse(x, ey, 46, 54, 0, 0, Math.PI * 2); g.fill(); g.stroke();
       g.fillStyle = ink; g.beginPath(); g.arc(x + E.px, ey + 4 + E.py, 19, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 6 + E.px, ey - 3 + E.py, 6, 0, Math.PI * 2); g.fill();
+    } else if (E.eyes === 'wink') {
+      if (x === lx) { g.beginPath(); g.ellipse(x, ey, 31, 44, 0, 0, Math.PI * 2); g.fill(); hl(x, ey); }
+      else { g.lineWidth = 12; g.beginPath(); g.arc(x, ey + 18, 30, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); }
     } else if (E.eyes === 'closed') {
       g.lineWidth = 12; g.beginPath(); g.arc(x, ey - 8, 30, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
     } else if (E.eyes === 'happyClosed') {
@@ -87,6 +113,18 @@ function drawFace(g, W, expr, glowLayer) {
     } else if (E.eyes === 'droop') {
       g.beginPath(); g.ellipse(x, ey + 10, 31, 34, 0, 0, Math.PI); g.closePath(); g.fill();
       g.lineWidth = 9; g.beginPath(); g.moveTo(x - 36, ey + 8); g.lineTo(x + 36, ey + 12); g.stroke();
+    } else if (E.eyes === 'star') {
+      g.fillStyle = '#ffc928'; g.strokeStyle = ink; g.lineWidth = 7;
+      g.beginPath();
+      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 20 : 46; g.lineTo(x + Math.cos(a) * rr, ey + 4 + Math.sin(a) * rr); }
+      g.closePath(); g.fill(); g.stroke();
+    } else if (E.eyes === 'spiral') {
+      g.lineWidth = 8; g.beginPath();
+      for (let k = 0; k < 60; k++) { const a = k * 0.32, rr = 3 + k * 0.7; g.lineTo(x + Math.cos(a) * rr, ey + Math.sin(a) * rr); }
+      g.stroke();
+    } else if (E.eyes === 'halfLid') {
+      g.beginPath(); g.ellipse(x + E.px, ey + 10, 31, 30, 0, 0, Math.PI); g.closePath(); g.fill();
+      g.lineWidth = 10; g.beginPath(); g.moveTo(x - 36, ey + 8); g.lineTo(x + 36, ey + 8); g.stroke();
     } else if (E.eyes === 'glow') {
       g.fillStyle = '#d9fbff';
       g.beginPath(); g.ellipse(x, ey, 36, 46, 0, 0, Math.PI * 2); g.fill();
@@ -158,10 +196,27 @@ function drawFace(g, W, expr, glowLayer) {
       g.fillStyle = '#ff7a95'; g.beginPath(); g.ellipse(262, my + 22, 22, 30, 0.1, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#c94a66'; g.lineWidth = 5; g.beginPath(); g.moveTo(262, my + 2); g.lineTo(262, my + 34); g.stroke();
       break;
+    case 'chew':
+      g.fillStyle = '#4a1414'; g.beginPath(); g.ellipse(256, my + 6, 30, 16, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,140,150,0.0)'; break;
     case 'scream':
       g.fillStyle = '#2a0f14'; g.beginPath(); g.ellipse(256, my + 18, 34, 54, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#ff7a8a'; g.beginPath(); g.ellipse(256, my + 52, 22, 14, 0, 0, Math.PI * 2); g.fill();
       break;
+  }
+  if (extras.includes('choco')) {
+    let sd = 5; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    g.fillStyle = 'rgba(92,52,24,0.92)';
+    for (let i = 0; i < 9; i++) { const a = r() * Math.PI * 2, d = 60 + r() * 40; g.beginPath(); g.ellipse(256 + Math.cos(a) * d * 1.3, 405 + Math.sin(a) * d * 0.55, 16 + r() * 18, 10 + r() * 12, r(), 0, Math.PI * 2); g.fill(); }
+    g.beginPath(); g.ellipse(120, 360, 28, 16, 0.4, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(395, 440, 20, 12, -0.3, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.ellipse(170, 410, 8, 4, 0.3, 0, Math.PI * 2); g.fill();
+  }
+  if (E.tears) {
+    g.fillStyle = 'rgba(90,180,255,0.9)';
+    for (const x of [lx, rx]) {
+      g.beginPath(); g.moveTo(x - 14, ey + 30); g.lineTo(x + 14, ey + 30); g.lineTo(x + 18, 500); g.lineTo(x - 18, 500); g.closePath(); g.fill();
+    }
   }
   if (E.sweat) {
     g.fillStyle = '#8fd6ff';
@@ -180,6 +235,67 @@ function faceTextures(expr) {
 
 export function faceTexture(expr) { return faceTextures(expr).map; }
 
+const denimCache = new Map();
+function denimMat(color) {
+  if (denimCache.has(color)) return denimCache.get(color);
+  const c = new THREE.Color(color);
+  const t = canvasTex(128, 256, (g, w, h) => {
+    g.fillStyle = '#' + c.getHexString(); g.fillRect(0, 0, w, h);
+    let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < 2200; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,30,0.12)'; g.fillRect(r() * w, r() * h, 1, 3); }
+    g.strokeStyle = 'rgba(240,190,90,0.75)'; g.setLineDash([5, 4]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(10, 0); g.lineTo(10, h); g.moveTo(w - 10, 0); g.lineTo(w - 10, h); g.stroke();       // side seams
+    g.beginPath(); g.moveTo(20, 22); g.quadraticCurveTo(w / 2, 60, w - 20, 22); g.stroke();                         // pocket
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, h * 0.42, w, 24);                                         // knee fade
+  });
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, map: t, roughness: 0.85 });
+  denimCache.set(color, m);
+  return m;
+}
+
+let _star = null;
+export function starGeo() {
+  if (_star) return _star;
+  const sh = new THREE.Shape();
+  for (let k = 0; k < 10; k++) { const a = Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.42 : 1; const x = Math.cos(a) * rr, y = Math.sin(a) * rr; if (k) sh.lineTo(x, y); else sh.moveTo(x, y); }
+  _star = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2 });
+  return _star;
+}
+
+const printCache = new Map();
+function printTexture(P, shirt) {
+  const key = JSON.stringify(P) + shirt;
+  if (printCache.has(key)) return printCache.get(key);
+  const t = canvasTex(512, 512, (g, W) => {
+    g.clearRect(0, 0, W, W);
+    if (P.stars) {
+      let s = 7;
+      const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      for (let k = 0; k < P.stars; k++) {
+        const x = r() * W, y = r() * W, rr = 4 + r() * 7;
+        g.fillStyle = ['#ffd84a', '#ffffff', '#ff9ad5'][k % 3];
+        g.beginPath(); for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + q * Math.PI / 5, d = q % 2 ? rr * 0.45 : rr; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill();
+      }
+    }
+    if (P.text) {
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      let size = P.size || 92;
+      g.font = `${P.weight || 900} ${size}px Montserrat`;
+      const tw = g.measureText(P.text).width; if (tw > 440) { size = size * 440 / tw; g.font = `${P.weight || 900} ${size}px Montserrat`; }
+      g.lineJoin = 'round';
+      if (P.outline) { g.lineWidth = size * 0.16; g.strokeStyle = P.outline; g.strokeText(P.text, W / 2, P.y ?? 250); }
+      g.fillStyle = P.color || '#ffd84a'; g.fillText(P.text, W / 2, P.y ?? 250);
+      if (P.sub) { g.font = `700 ${Math.round(size * 0.32)}px Montserrat`; g.fillStyle = P.subColor || P.color || '#ffd84a'; g.fillText(P.sub, W / 2, (P.y ?? 250) + size * 0.72); }
+    }
+    if (P.emblem) { // simple round badge emblem
+      g.fillStyle = P.emblem; g.beginPath(); g.arc(W / 2, P.ey ?? 230, P.er ?? 90, 0, Math.PI * 2); g.fill();
+      if (P.emblemText) { g.fillStyle = P.emblemTextColor || '#fff'; g.font = `900 ${P.etSize || 110}px Montserrat`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.emblemText, W / 2, (P.ey ?? 230) + 6); }
+    }
+  });
+  printCache.set(key, t);
+  return t;
+}
+
 export class Character {
   constructor(o) {
     if (STYLE.roblox && o && !o.roblox) o = robloxLook(o);
@@ -197,10 +313,21 @@ export class Character {
     // legs
     this.hipL = new THREE.Group(); this.hipL.position.set(-0.5, 2, 0);
     this.hipR = new THREE.Group(); this.hipR.position.set(0.5, 2, 0);
+    const legMat = O.jeans ? denimMat(O.pants) : null;
     for (const hip of [this.hipL, this.hipR]) {
-      this.bx(hip, 0.98, 1.75, 0.98, O.pants, 0, -0.88, 0, { r: 0.1 });
-      this.bx(hip, 1.02, 0.42, 1.12, O.shoes, 0, -1.79, 0.05, { r: 0.12 });
-      this.bx(hip, 1.04, 0.1, 1.14, O.sole, 0, -1.96, 0.05, { r: 0.04 });
+      this.bx(hip, 0.98, 1.75, 0.98, O.pants, 0, -0.88, 0, { r: 0.1, material: legMat });
+      if (O.sneakers) {
+        this.bx(hip, 1.04, 0.44, 1.18, O.sneakers, 0, -1.76, 0.07, { r: 0.12 });
+        this.bx(hip, 1.06, 0.16, 1.22, O.sole ?? 0xffffff, 0, -1.93, 0.08, { r: 0.05 });
+        this.bx(hip, 0.5, 0.08, 0.06, 0xffffff, 0, -1.7, 0.68, { r: 0.02 });
+      } else if (O.slippers) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 10), mat(O.slippers, { roughness: 1 }));
+        m.position.set(0, -1.72, 0.12); m.scale.set(0.95, 0.5, 1.15); m.castShadow = true; hip.add(m);
+        this.slipperMeshes = (this.slipperMeshes || []).concat(m);
+      } else {
+        this.bx(hip, 1.02, 0.42, 1.12, O.shoes, 0, -1.79, 0.05, { r: 0.12 });
+        this.bx(hip, 1.04, 0.1, 1.14, O.sole, 0, -1.96, 0.05, { r: 0.04 });
+      }
       body.add(hip);
     }
     // torso (pivot at hips)
@@ -208,6 +335,24 @@ export class Character {
     torso.position.set(0, 2, 0);
     body.add(torso);
     this.bx(torso, 2, 2, 1, O.shirt, 0, 1, 0, { r: 0.14 });
+    if (O.belly) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mat(O.jacket ?? O.shirt));
+      b.position.set(0, 0.75, 0.42); b.scale.set(1.05, 0.9, 0.55); b.castShadow = true; torso.add(b);
+    }
+    if (O.jacket) {
+      // open jacket over the shirt: back + sides + two front panels, a zip edge, cuffs with stripes on the sleeves
+      const J = O.jacket, Jd = shade(J, 0.85);
+      this.bx(torso, 2.08, 2.04, 0.5, J, 0, 1.0, -0.28, { r: 0.06 });
+      for (const sx of [-1, 1]) {
+        this.bx(torso, 0.66, 2.04, 1.08, J, sx * 0.72, 1.0, 0, { r: 0.06 });
+        this.bx(torso, 0.07, 2.0, 0.04, Jd, sx * 0.37, 1.0, 0.545, { r: 0.01 });
+        if (O.jacketStripe) this.bx(torso, 0.12, 2.02, 0.04, O.jacketStripe, sx * 0.62, 1.0, 0.548, { r: 0.01 });
+      }
+      this.bx(torso, 2.1, 0.22, 1.1, Jd, 0, 0.1, 0, { r: 0.05 });
+      if (O.buttons) for (let k = 0; k < 3; k++) this.bx(torso, 0.13, 0.13, 0.06, O.buttons, -0.47, 1.5 - k * 0.5, 0.56, { r: 0.05 });
+      if (O.hood) { this.bx(torso, 1.8, 0.6, 0.62, Jd, 0, 2.0, -0.5, { r: 0.22 }); }
+    }
+    if (O.sash) { const sh = this.bx(torso, 0.42, 2.8, 0.06, O.sash, 0, 1.0, 0.56, { r: 0.02 }); sh.rotation.z = 0.78; }
     if (O.hoodie) {
       const dark = shade(O.shirt, 0.82);
       this.bx(torso, 1.75, 0.62, 0.6, dark, 0, 1.98, -0.52, { r: 0.22 });
@@ -220,12 +365,26 @@ export class Character {
     if (O.bowtie) { this.bx(torso, 0.34, 0.3, 0.12, O.bowtie, -0.2, 1.78, 0.54, { r: 0.05 }); this.bx(torso, 0.34, 0.3, 0.12, O.bowtie, 0.2, 1.78, 0.54, { r: 0.05 }); this.bx(torso, 0.16, 0.18, 0.14, O.bowtie, 0, 1.78, 0.56, { r: 0.04 }); }
     if (O.apron) { this.bx(torso, 1.7, 1.5, 0.06, O.apron, 0, 0.78, 0.53, { r: 0.04 }); this.bx(torso, 1.0, 0.5, 0.06, O.apron, 0, 1.68, 0.53, { r: 0.04 }); }
     if (O.star) this.bx(torso, 0.6, 0.6, 0.05, O.star, 0, 1.15, 0.52, { r: 0.08 });
+    // a printed design on the shirt front: { text, sub, color, font, stars } (canvas texture)
+    if (O.print) {
+      const pm = new THREE.MeshStandardMaterial({ map: printTexture(O.print, O.shirt), transparent: true, roughness: 0.7, alphaTest: 0.05 });
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), pm);
+      pl.position.set(0, 1.0, 0.515); torso.add(pl);
+      if (O.print.back) { const pb = pl.clone(); pb.position.z = -0.515; pb.rotation.y = Math.PI; torso.add(pb); }
+    }
+    if (O.belt) this.bx(torso, 2.04, 0.22, 1.04, O.belt, 0, 0.12, 0, { r: 0.04 });
+    if (O.tie) { this.bx(torso, 0.22, 1.1, 0.06, O.tie, 0, 1.3, 0.53, { r: 0.03 }); this.bx(torso, 0.3, 0.2, 0.07, O.tie, 0, 1.88, 0.53, { r: 0.03 }); }
     // arms (pivot at shoulders)
-    const sleeve = O.sleeve ?? O.shirt;
+    const sleeve = O.jacket ?? O.sleeve ?? O.shirt;
     this.shL = new THREE.Group(); this.shL.position.set(-1.5, 1.9, 0);
     this.shR = new THREE.Group(); this.shR.position.set(1.5, 1.9, 0);
     for (const sh of [this.shL, this.shR]) {
-      if (O.tee) {
+      if (O.jacket) {
+        this.bx(sh, 1.0, 1.62, 1.0, sleeve, 0, -0.74, 0, { r: 0.06 });
+        this.bx(sh, 1.04, 0.24, 1.04, shade(sleeve, 0.82), 0, -1.5, 0, { r: 0.04 });
+        if (O.jacketStripe) { this.bx(sh, 1.03, 0.1, 1.03, O.jacketStripe, 0, -1.2, 0, { r: 0.02 }); this.bx(sh, 1.03, 0.1, 1.03, O.jacketStripe, 0, -1.02, 0, { r: 0.02 }); }
+        this.bx(sh, 0.92, 0.42, 0.92, O.skin, 0, -1.8, 0, { r: 0.08 });
+      } else if (O.tee) {
         this.bx(sh, 1.0, 0.62, 1.0, sleeve, 0, -0.27, 0, { r: 0.12 });
         this.bx(sh, 0.94, 1.98, 0.94, O.skin, 0, -0.98, 0, { r: 0.12 });
       } else {
@@ -245,6 +404,10 @@ export class Character {
     face.position.set(0, 0.62, 0.612);
     head.add(face);
     this.setFace('neutral');
+    if (O.mustache) {
+      for (const sx of [-1, 1]) { const m = this.bx(head, 0.36, 0.13, 0.08, O.mustache, sx * 0.17, 0.4, 0.63, { r: 0.04 }); m.rotation.z = sx * 0.18; }
+    }
+    if (O.beard) this.bx(head, 1.2, 0.5, 0.3, O.beard, 0, 0.22, 0.5, { r: 0.12 });
     this.buildHair(O.hairStyle, O.hair);
     if (O.hat === 'paper') {
       this.bx(head, 1.5, 0.55, 1.1, 0xffffff, 0, 1.6, 0, { r: 0.08 });
@@ -253,6 +416,37 @@ export class Character {
       this.bx(head, 1.46, 0.42, 1.42, O.hatColor ?? 0xd94a3d, 0, 1.48, -0.02, { r: 0.16 });
       this.bx(head, 1.2, 0.1, 0.7, O.hatColor ?? 0xd94a3d, 0, 1.3, 0.92, { r: 0.04 });
       this.bx(head, 0.3, 0.16, 0.3, 0xffffff, 0, 1.72, 0, { r: 0.06 });
+    }
+    else if (O.hat === 'beanie') {
+      const hc = O.hatColor ?? 0x2f4fc4;
+      this.bx(head, 1.56, 0.8, 1.54, hc, 0, 1.44, -0.01, { r: 0.36, keepR: true, seg: 3 });
+      this.bx(head, 1.6, 0.38, 1.58, shade(hc, 0.86), 0, 1.08, -0.01, { r: 0.12, keepR: true });
+      if (O.hatStar) {
+        const st = new THREE.Mesh(starGeo(), mat(O.hatStar, { roughness: 0.4, metalness: 0.2 }));
+        st.position.set(-0.36, 1.1, 0.8); st.scale.setScalar(0.16); head.add(st);
+      }
+    } else if (O.hat === 'crown') {
+      const gold = mat(0xf5c542, { metalness: 0.75, roughness: 0.25 });
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.3, 24, 1, true), gold); band.position.y = 1.42; band.material.side = THREE.DoubleSide; head.add(band);
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; const sp = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.3, 4), gold); sp.position.set(Math.sin(a) * 0.7, 1.7, Math.cos(a) * 0.7); head.add(sp); }
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.13), mat(0xe0304a, { roughness: 0.2 })); gem.position.set(0, 1.42, 0.76); head.add(gem);
+    } else if (O.hat === 'chef') {
+      this.bx(head, 1.44, 0.34, 1.42, 0xffffff, 0, 1.42, 0, { r: 0.1 });
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.85, 20, 14), mat(0xffffff)); puff.position.set(0, 2.05, 0); puff.scale.set(1, 0.75, 1); head.add(puff);
+    } else if (O.hat === 'helmet') {
+      const hm = new THREE.Mesh(new THREE.SphereGeometry(0.86, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(O.hatColor ?? 0xf2c230, { roughness: 0.35 }));
+      hm.position.y = 1.22; hm.scale.set(1, 0.8, 1); head.add(hm);
+      this.bx(head, 1.9, 0.08, 1.9, O.hatColor ?? 0xf2c230, 0, 1.24, 0.1, { r: 0.04 });
+    } else if (O.hat === 'tophat') {
+      this.bx(head, 1.9, 0.1, 1.9, O.hatColor ?? 0x1b1b22, 0, 1.36, 0, { r: 0.05 });
+      this.bx(head, 1.2, 1.2, 1.2, O.hatColor ?? 0x1b1b22, 0, 1.98, 0, { r: 0.06 });
+      this.bx(head, 1.22, 0.2, 1.22, 0xc0303a, 0, 1.5, 0, { r: 0.04 });
+    } else if (O.hat === 'headband') {
+      this.bx(head, 1.36, 0.18, 1.36, O.hatColor ?? 0xe0453a, 0, 1.12, 0, { r: 0.06 });
+    } else if (O.hat === 'bow') {
+      const bc = O.hatColor ?? 0xff5c8a;
+      this.bx(head, 0.42, 0.34, 0.16, bc, -0.42, 1.48, 0.2, { r: 0.08 }); this.bx(head, 0.42, 0.34, 0.16, bc, -0.02, 1.48, 0.2, { r: 0.08 });
+      this.bx(head, 0.16, 0.18, 0.2, shade(bc, 0.8), -0.22, 1.48, 0.21, { r: 0.05 });
     }
     if (O.glasses) {
       const gm = { r: 0.02 };
@@ -305,6 +499,41 @@ export class Character {
       const pts = [[-0.45, 1.45, 0.3], [0, 1.52, 0.35], [0.45, 1.45, 0.3], [-0.5, 1.5, -0.2], [0, 1.6, -0.1],
         [0.5, 1.5, -0.2], [-0.3, 1.4, -0.55], [0.3, 1.4, -0.55], [-0.62, 1.15, -0.45], [0.62, 1.15, -0.45]];
       for (const p of pts) { const m = new THREE.Mesh(s, mat(c)); m.position.set(...p); m.castShadow = true; h.add(m); }
+    } else if (style === 'ponytail') {
+      top();
+      this.bx(h, 1.4, 0.85, 0.3, c, 0, 0.98, -0.62, { r: 0.12 });
+      this.bx(h, 1.34, 0.3, 0.24, c, 0, 1.12, 0.56, { r: 0.1 });
+      const tail = new THREE.Group(); tail.position.set(0, 1.25, -0.75); tail.rotation.x = -0.35; h.add(tail);
+      this.bx(tail, 0.46, 0.3, 0.3, shade(c, 0.85), 0, 0, 0, { r: 0.1 });
+      this.bx(tail, 0.52, 1.5, 0.48, c, 0, -0.8, -0.12, { r: 0.22, keepR: true });
+      this.hairTail = tail;
+    } else if (style === 'pigtails') {
+      top();
+      this.bx(h, 1.4, 0.8, 0.3, c, 0, 0.98, -0.62, { r: 0.12 });
+      this.bx(h, 1.32, 0.28, 0.22, c, 0, 1.12, 0.56, { r: 0.1 });
+      for (const sx of [-1, 1]) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 10), mat(c)); m.position.set(sx * 0.86, 1.0, -0.2); m.scale.set(0.9, 1.3, 0.9); m.castShadow = true; h.add(m);
+      }
+    } else if (style === 'bangs') {
+      // long straight hair with a full fringe
+      top();
+      this.bx(h, 1.46, 2.0, 0.4, c, 0, 0.42, -0.62, { r: 0.16 });
+      this.bx(h, 0.3, 1.6, 1.2, c, -0.72, 0.5, -0.08, { r: 0.12 });
+      this.bx(h, 0.3, 1.6, 1.2, c, 0.72, 0.5, -0.08, { r: 0.12 });
+      for (let k = 0; k < 5; k++) this.bx(h, 0.3, 0.42 + (k % 2) * 0.1, 0.22, c, -0.56 + k * 0.28, 1.08 - (k % 2) * 0.05, 0.58, { r: 0.08 });
+    } else if (style === 'messy') {
+      this.bx(h, 1.38, 0.34, 1.36, c, 0, 1.3, 0, { r: 0.12 });
+      this.bx(h, 1.38, 0.66, 0.26, c, 0, 1.0, -0.6, { r: 0.1 });
+      const tufts = [[-0.45, 1.52, 0.35, 0.3], [0.05, 1.58, 0.42, -0.2], [0.48, 1.5, 0.3, 0.25], [-0.2, 1.55, -0.2, 0.1], [0.32, 1.56, -0.3, -0.3]];
+      for (const [x, y, z, rz] of tufts) { const m = this.bx(h, 0.46, 0.3, 0.46, c, x, y, z, { r: 0.1 }); m.rotation.set(0.2, 0.3, rz); }
+      for (let k = 0; k < 3; k++) this.bx(h, 0.38, 0.32, 0.2, c, -0.4 + k * 0.4, 1.12, 0.58, { r: 0.07 });
+    } else if (style === 'afro') {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1.0, 20, 14), mat(c, { roughness: 0.95 })); m.position.set(0, 1.35, -0.12); m.scale.set(1.05, 0.85, 1.0); m.castShadow = true; h.add(m);
+    } else if (style === 'buzz') {
+      this.bx(h, 1.33, 0.14, 1.3, c, 0, 1.27, 0, { r: 0.06 });
+      this.bx(h, 1.33, 0.4, 0.14, c, 0, 1.08, -0.6, { r: 0.05 });
+    } else if (style === 'bald') {
+      // nothing
     } else if (style === 'bun') {
       top();
       this.bx(h, 1.4, 0.8, 0.3, c, 0, 0.95, -0.62, { r: 0.12 });
