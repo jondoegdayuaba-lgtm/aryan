@@ -212,12 +212,13 @@ export class Bolt {
     this.toast.children.forEach((t, i) => { t.position.y = 1.55 + pop * (1.5 + i * 0.25); t.rotation.z = pop * (i ? 0.12 : -0.08); });
     const lk = p.look || [0, 0];
     for (const e of this.eyes) { e.look.rotation.set(-lk[1] * 0.5, lk[0] * 0.6, 0); e.stalk.rotation.z = -e.s * (p.eyeSpread || 0.08) + Math.sin(p.wobble || 0) * 0.08 * e.s; }
-    const aL = p.armL || [0.15, 0, 0.35], aR = p.armR || [0.15, 0, -0.35];
+    const aL = p.armL || [0.1, 0, -0.18], aR = p.armR || [0.1, 0, 0.18];
     this.arms[0].sh.rotation.set(aL[0], aL[1], aL[2]);
     this.arms[1].sh.rotation.set(aR[0], aR[1], aR[2]);
     this.knob.rotation.z = Math.PI * 0.75 - (p.dial ?? 0.3) * Math.PI * 1.5;
     this.lever.position.y = 1.5 - (p.lever || 0) * 0.8;
     this.extras.visible = !!p.extras; this.umbrella.visible = !!p.extras;
+    this.umbrella.rotation.order = 'ZYX'; this.umbrella.rotation.set(-aL[0], 0, -aL[2]);   // keep the umbrella upright
     this.tapes.forEach((m) => { m.visible = !!p.extras; });
     this.blades.rotation.z = p.fan || 0;
     return this;
