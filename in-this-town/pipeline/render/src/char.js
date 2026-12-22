@@ -185,6 +185,10 @@ export class Character {
     this.o = Object.assign({ skin: 0xf0c49a, hair: 0x4a2c1d, hairStyle: 'short', shirt: 0x3b82c4, pants: 0x34405e,
       shoes: 0xf4f4f4, sole: 0xd94a3d, hoodie: false, glasses: false, scale: 1, sleeve: null }, o);
     const O = this.o;
+    // Roblox look: crisp corners instead of the soft toy bevels; 'tee' gives bare arms with short sleeves
+    this.bx = O.roblox
+      ? (p, w, h, d, c, x, y, z, o = {}) => box(p, w, h, d, c, x, y, z, { ...o, r: Math.min(o.r ?? 0.1, o.keepR ? 9 : 0.045) })
+      : box;
     const root = (this.root = new THREE.Group());
     const body = (this.body = new THREE.Group());
     root.add(body);
@@ -193,42 +197,47 @@ export class Character {
     this.hipL = new THREE.Group(); this.hipL.position.set(-0.5, 2, 0);
     this.hipR = new THREE.Group(); this.hipR.position.set(0.5, 2, 0);
     for (const hip of [this.hipL, this.hipR]) {
-      box(hip, 0.98, 1.75, 0.98, O.pants, 0, -0.88, 0, { r: 0.1 });
-      box(hip, 1.02, 0.42, 1.12, O.shoes, 0, -1.79, 0.05, { r: 0.12 });
-      box(hip, 1.04, 0.1, 1.14, O.sole, 0, -1.96, 0.05, { r: 0.04 });
+      this.bx(hip, 0.98, 1.75, 0.98, O.pants, 0, -0.88, 0, { r: 0.1 });
+      this.bx(hip, 1.02, 0.42, 1.12, O.shoes, 0, -1.79, 0.05, { r: 0.12 });
+      this.bx(hip, 1.04, 0.1, 1.14, O.sole, 0, -1.96, 0.05, { r: 0.04 });
       body.add(hip);
     }
     // torso (pivot at hips)
     const torso = (this.torso = new THREE.Group());
     torso.position.set(0, 2, 0);
     body.add(torso);
-    box(torso, 2, 2, 1, O.shirt, 0, 1, 0, { r: 0.14 });
+    this.bx(torso, 2, 2, 1, O.shirt, 0, 1, 0, { r: 0.14 });
     if (O.hoodie) {
       const dark = shade(O.shirt, 0.82);
-      box(torso, 1.75, 0.62, 0.6, dark, 0, 1.98, -0.52, { r: 0.22 });
-      box(torso, 1.05, 0.22, 0.95, dark, 0, 2.02, 0.04, { r: 0.08 });
-      box(torso, 1.35, 0.6, 0.08, dark, 0, 0.5, 0.5, { r: 0.04 });
-      box(torso, 0.09, 0.62, 0.09, 0xf5f5f5, -0.26, 1.55, 0.54, { r: 0.03 });
-      box(torso, 0.09, 0.62, 0.09, 0xf5f5f5, 0.26, 1.55, 0.54, { r: 0.03 });
+      this.bx(torso, 1.75, 0.62, 0.6, dark, 0, 1.98, -0.52, { r: 0.22 });
+      this.bx(torso, 1.05, 0.22, 0.95, dark, 0, 2.02, 0.04, { r: 0.08 });
+      this.bx(torso, 1.35, 0.6, 0.08, dark, 0, 0.5, 0.5, { r: 0.04 });
+      this.bx(torso, 0.09, 0.62, 0.09, 0xf5f5f5, -0.26, 1.55, 0.54, { r: 0.03 });
+      this.bx(torso, 0.09, 0.62, 0.09, 0xf5f5f5, 0.26, 1.55, 0.54, { r: 0.03 });
     }
-    if (O.collar) box(torso, 0.9, 0.16, 0.06, O.collar, 0, 1.86, 0.52, { r: 0.03 });
-    if (O.bowtie) { box(torso, 0.34, 0.3, 0.12, O.bowtie, -0.2, 1.78, 0.54, { r: 0.05 }); box(torso, 0.34, 0.3, 0.12, O.bowtie, 0.2, 1.78, 0.54, { r: 0.05 }); box(torso, 0.16, 0.18, 0.14, O.bowtie, 0, 1.78, 0.56, { r: 0.04 }); }
-    if (O.apron) { box(torso, 1.7, 1.5, 0.06, O.apron, 0, 0.78, 0.53, { r: 0.04 }); box(torso, 1.0, 0.5, 0.06, O.apron, 0, 1.68, 0.53, { r: 0.04 }); }
-    if (O.star) box(torso, 0.6, 0.6, 0.05, O.star, 0, 1.15, 0.52, { r: 0.08 });
+    if (O.collar) this.bx(torso, 0.9, 0.16, 0.06, O.collar, 0, 1.86, 0.52, { r: 0.03 });
+    if (O.bowtie) { this.bx(torso, 0.34, 0.3, 0.12, O.bowtie, -0.2, 1.78, 0.54, { r: 0.05 }); this.bx(torso, 0.34, 0.3, 0.12, O.bowtie, 0.2, 1.78, 0.54, { r: 0.05 }); this.bx(torso, 0.16, 0.18, 0.14, O.bowtie, 0, 1.78, 0.56, { r: 0.04 }); }
+    if (O.apron) { this.bx(torso, 1.7, 1.5, 0.06, O.apron, 0, 0.78, 0.53, { r: 0.04 }); this.bx(torso, 1.0, 0.5, 0.06, O.apron, 0, 1.68, 0.53, { r: 0.04 }); }
+    if (O.star) this.bx(torso, 0.6, 0.6, 0.05, O.star, 0, 1.15, 0.52, { r: 0.08 });
     // arms (pivot at shoulders)
     const sleeve = O.sleeve ?? O.shirt;
     this.shL = new THREE.Group(); this.shL.position.set(-1.5, 1.9, 0);
     this.shR = new THREE.Group(); this.shR.position.set(1.5, 1.9, 0);
     for (const sh of [this.shL, this.shR]) {
-      box(sh, 0.96, 1.5, 0.96, sleeve, 0, -0.72, 0, { r: 0.12 });
-      box(sh, 0.9, 0.55, 0.9, O.skin, 0, -1.68, 0, { r: 0.14 });
+      if (O.tee) {
+        this.bx(sh, 1.0, 0.62, 1.0, sleeve, 0, -0.27, 0, { r: 0.12 });
+        this.bx(sh, 0.94, 1.98, 0.94, O.skin, 0, -0.98, 0, { r: 0.12 });
+      } else {
+        this.bx(sh, 0.96, 1.5, 0.96, sleeve, 0, -0.72, 0, { r: 0.12 });
+        this.bx(sh, 0.9, 0.55, 0.9, O.skin, 0, -1.68, 0, { r: 0.14 });
+      }
       torso.add(sh);
     }
     // head
     const head = (this.head = new THREE.Group());
     head.position.set(0, 2.0, 0);
     torso.add(head);
-    box(head, 1.28, 1.22, 1.22, O.skin, 0, 0.64, 0, { r: 0.2, seg: 3 });
+    this.bx(head, 1.28, 1.22, 1.22, O.skin, 0, 0.64, 0, { r: O.roblox ? 0.3 : 0.2, keepR: true, seg: 3 });
     this.faceMat = new THREE.MeshStandardMaterial({ transparent: false, alphaTest: 0.35, roughness: 0.55,
       emissive: new THREE.Color(0x9ff3ff), emissiveIntensity: 0 });
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 1.12), this.faceMat);
@@ -237,52 +246,52 @@ export class Character {
     this.setFace('neutral');
     this.buildHair(O.hairStyle, O.hair);
     if (O.hat === 'paper') {
-      box(head, 1.5, 0.55, 1.1, 0xffffff, 0, 1.6, 0, { r: 0.08 });
-      box(head, 1.52, 0.14, 1.12, O.hatColor ?? 0xd94a3d, 0, 1.47, 0, { r: 0.04 });
+      this.bx(head, 1.5, 0.55, 1.1, 0xffffff, 0, 1.6, 0, { r: 0.08 });
+      this.bx(head, 1.52, 0.14, 1.12, O.hatColor ?? 0xd94a3d, 0, 1.47, 0, { r: 0.04 });
     } else if (O.hat === 'cap') {
-      box(head, 1.46, 0.42, 1.42, O.hatColor ?? 0xd94a3d, 0, 1.48, -0.02, { r: 0.16 });
-      box(head, 1.2, 0.1, 0.7, O.hatColor ?? 0xd94a3d, 0, 1.3, 0.92, { r: 0.04 });
-      box(head, 0.3, 0.16, 0.3, 0xffffff, 0, 1.72, 0, { r: 0.06 });
+      this.bx(head, 1.46, 0.42, 1.42, O.hatColor ?? 0xd94a3d, 0, 1.48, -0.02, { r: 0.16 });
+      this.bx(head, 1.2, 0.1, 0.7, O.hatColor ?? 0xd94a3d, 0, 1.3, 0.92, { r: 0.04 });
+      this.bx(head, 0.3, 0.16, 0.3, 0xffffff, 0, 1.72, 0, { r: 0.06 });
     }
     if (O.glasses) {
       const gm = { r: 0.02 };
       for (const x of [-0.3, 0.3]) {
-        box(head, 0.46, 0.06, 0.05, 0x151515, x, 0.84, 0.64, gm);
-        box(head, 0.46, 0.06, 0.05, 0x151515, x, 0.42, 0.64, gm);
-        box(head, 0.06, 0.46, 0.05, 0x151515, x - 0.2, 0.63, 0.64, gm);
-        box(head, 0.06, 0.46, 0.05, 0x151515, x + 0.2, 0.63, 0.64, gm);
+        this.bx(head, 0.46, 0.06, 0.05, 0x151515, x, 0.84, 0.64, gm);
+        this.bx(head, 0.46, 0.06, 0.05, 0x151515, x, 0.42, 0.64, gm);
+        this.bx(head, 0.06, 0.46, 0.05, 0x151515, x - 0.2, 0.63, 0.64, gm);
+        this.bx(head, 0.06, 0.46, 0.05, 0x151515, x + 0.2, 0.63, 0.64, gm);
       }
-      box(head, 0.16, 0.05, 0.05, 0x151515, 0, 0.72, 0.64, gm);
+      this.bx(head, 0.16, 0.05, 0.05, 0x151515, 0, 0.72, 0.64, gm);
     }
     root.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   }
 
   buildHair(style, c) {
     const h = this.head;
-    const top = () => box(h, 1.4, 0.34, 1.38, c, 0, 1.3, -0.02, { r: 0.14 });
+    const top = () => this.bx(h, 1.4, 0.34, 1.38, c, 0, 1.3, -0.02, { r: 0.14 });
     if (style === 'bob') {
       top();
-      box(h, 1.4, 1.1, 0.32, c, 0, 0.78, -0.62, { r: 0.12 });
-      box(h, 0.26, 1.0, 1.3, c, -0.7, 0.8, -0.02, { r: 0.1 });
-      box(h, 0.26, 1.0, 1.3, c, 0.7, 0.8, -0.02, { r: 0.1 });
-      box(h, 1.36, 0.3, 0.24, c, 0, 1.1, 0.56, { r: 0.1 });
-      box(h, 0.5, 0.22, 0.24, c, -0.38, 0.95, 0.57, { r: 0.08 });
+      this.bx(h, 1.4, 1.1, 0.32, c, 0, 0.78, -0.62, { r: 0.12 });
+      this.bx(h, 0.26, 1.0, 1.3, c, -0.7, 0.8, -0.02, { r: 0.1 });
+      this.bx(h, 0.26, 1.0, 1.3, c, 0.7, 0.8, -0.02, { r: 0.1 });
+      this.bx(h, 1.36, 0.3, 0.24, c, 0, 1.1, 0.56, { r: 0.1 });
+      this.bx(h, 0.5, 0.22, 0.24, c, -0.38, 0.95, 0.57, { r: 0.08 });
     } else if (style === 'long') {
       top();
-      box(h, 1.42, 2.3, 0.34, c, 0, 0.25, -0.64, { r: 0.14 });
-      box(h, 0.26, 1.55, 1.1, c, -0.71, 0.5, -0.1, { r: 0.1 });
-      box(h, 0.26, 1.55, 1.1, c, 0.71, 0.5, -0.1, { r: 0.1 });
-      box(h, 0.9, 0.32, 0.24, c, 0.22, 1.1, 0.56, { r: 0.1 });
-      box(h, 0.5, 0.22, 0.22, c, -0.4, 1.16, 0.56, { r: 0.08 });
+      this.bx(h, 1.42, 2.3, 0.34, c, 0, 0.25, -0.64, { r: 0.14 });
+      this.bx(h, 0.26, 1.55, 1.1, c, -0.71, 0.5, -0.1, { r: 0.1 });
+      this.bx(h, 0.26, 1.55, 1.1, c, 0.71, 0.5, -0.1, { r: 0.1 });
+      this.bx(h, 0.9, 0.32, 0.24, c, 0.22, 1.1, 0.56, { r: 0.1 });
+      this.bx(h, 0.5, 0.22, 0.22, c, -0.4, 1.16, 0.56, { r: 0.08 });
     } else if (style === 'short') {
-      box(h, 1.36, 0.3, 1.34, c, 0, 1.28, 0, { r: 0.12 });
-      box(h, 1.36, 0.62, 0.26, c, 0, 1.0, -0.6, { r: 0.1 });
-      box(h, 1.3, 0.2, 0.2, c, 0, 1.17, 0.57, { r: 0.07 });
-      box(h, 0.14, 0.4, 0.5, c, -0.66, 0.95, 0.2, { r: 0.05 });
-      box(h, 0.14, 0.4, 0.5, c, 0.66, 0.95, 0.2, { r: 0.05 });
+      this.bx(h, 1.36, 0.3, 1.34, c, 0, 1.28, 0, { r: 0.12 });
+      this.bx(h, 1.36, 0.62, 0.26, c, 0, 1.0, -0.6, { r: 0.1 });
+      this.bx(h, 1.3, 0.2, 0.2, c, 0, 1.17, 0.57, { r: 0.07 });
+      this.bx(h, 0.14, 0.4, 0.5, c, -0.66, 0.95, 0.2, { r: 0.05 });
+      this.bx(h, 0.14, 0.4, 0.5, c, 0.66, 0.95, 0.2, { r: 0.05 });
     } else if (style === 'spiky') {
-      box(h, 1.36, 0.26, 1.34, c, 0, 1.26, 0, { r: 0.1 });
-      box(h, 1.36, 0.55, 0.26, c, 0, 1.0, -0.6, { r: 0.1 });
+      this.bx(h, 1.36, 0.26, 1.34, c, 0, 1.26, 0, { r: 0.1 });
+      this.bx(h, 1.36, 0.55, 0.26, c, 0, 1.0, -0.6, { r: 0.1 });
       const cone = new THREE.ConeGeometry(0.28, 0.55, 4);
       const spikes = [[-0.45, 0.35], [0, 0.4], [0.45, 0.35], [-0.25, -0.15], [0.25, -0.15], [0, -0.45]];
       for (const [x, z] of spikes) {
@@ -290,15 +299,15 @@ export class Character {
         m.castShadow = true; h.add(m);
       }
     } else if (style === 'curly') {
-      box(h, 1.36, 0.3, 1.34, c, 0, 1.26, 0, { r: 0.12 });
+      this.bx(h, 1.36, 0.3, 1.34, c, 0, 1.26, 0, { r: 0.12 });
       const s = new THREE.SphereGeometry(0.33, 14, 10);
       const pts = [[-0.45, 1.45, 0.3], [0, 1.52, 0.35], [0.45, 1.45, 0.3], [-0.5, 1.5, -0.2], [0, 1.6, -0.1],
         [0.5, 1.5, -0.2], [-0.3, 1.4, -0.55], [0.3, 1.4, -0.55], [-0.62, 1.15, -0.45], [0.62, 1.15, -0.45]];
       for (const p of pts) { const m = new THREE.Mesh(s, mat(c)); m.position.set(...p); m.castShadow = true; h.add(m); }
     } else if (style === 'bun') {
       top();
-      box(h, 1.4, 0.8, 0.3, c, 0, 0.95, -0.62, { r: 0.12 });
-      box(h, 1.32, 0.28, 0.22, c, 0, 1.12, 0.56, { r: 0.1 });
+      this.bx(h, 1.4, 0.8, 0.3, c, 0, 0.95, -0.62, { r: 0.12 });
+      this.bx(h, 1.32, 0.28, 0.22, c, 0, 1.12, 0.56, { r: 0.1 });
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), mat(c)); m.position.set(0, 1.55, -0.45);
       m.castShadow = true; h.add(m);
     }

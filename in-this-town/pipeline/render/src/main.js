@@ -62,6 +62,8 @@ const makers = {
 function getSet(name) { if (!sets[name]) sets[name] = makers[name](); return sets[name]; }
 
 let TL, SHOTS, WORDS;
+// caption look; an episode can override it by exporting captionStyle from its shots.js
+let CAP = { size: 118, weight: 900, stroke: 0.17, shadow: 0.45, y: 0.7, color: null };
 
 function activeWord(T) {
   let cur = null, next = null;
@@ -87,21 +89,21 @@ function drawCaption(T) {
   if (age < 0.07) sc = 0.72 + (1.12 - 0.72) * (age / 0.07);
   else if (age < 0.16) sc = 1.12 - 0.12 * ((age - 0.07) / 0.09);
   const text = captionText(w);
-  let size = 118;
-  octx.font = `900 ${size}px Montserrat`;
+  let size = CAP.size;
+  octx.font = `${CAP.weight} ${size}px Montserrat`;
   const tw = octx.measureText(text).width;
-  if (tw > 900) { size = Math.floor(size * 900 / tw); octx.font = `900 ${size}px Montserrat`; }
+  if (tw > 900) { size = Math.floor(size * 900 / tw); octx.font = `${CAP.weight} ${size}px Montserrat`; }
   octx.save();
-  octx.translate(W / 2, H * 0.7);
+  octx.translate(W / 2, H * CAP.y);
   octx.scale(sc, sc);
   octx.textAlign = 'center'; octx.textBaseline = 'middle';
   octx.lineJoin = 'round'; octx.miterLimit = 2;
-  octx.fillStyle = 'rgba(0,0,0,0.45)';
-  octx.lineWidth = size * 0.2; octx.strokeStyle = 'rgba(0,0,0,0.45)';
-  octx.strokeText(text, 0, 9); octx.fillText(text, 0, 9);
-  octx.lineWidth = size * 0.17; octx.strokeStyle = '#000';
+  octx.fillStyle = `rgba(0,0,0,${CAP.shadow})`;
+  octx.lineWidth = size * (CAP.stroke + 0.03); octx.strokeStyle = `rgba(0,0,0,${CAP.shadow})`;
+  octx.strokeText(text, 0, size * 0.08); octx.fillText(text, 0, size * 0.08);
+  octx.lineWidth = size * CAP.stroke; octx.strokeStyle = '#000';
   octx.strokeText(text, 0, 0);
-  octx.fillStyle = w.white ? '#ffffff' : '#ffe11f';
+  octx.fillStyle = CAP.color || (w.white ? '#ffffff' : '#ffe11f');
   octx.fillText(text, 0, 0);
   octx.restore();
 }
@@ -115,6 +117,7 @@ window.init = async () => {
     const mod = await import(`/ep/${EP}/shots.js`);
     buildShots = mod.buildShots; base = `/ep/${EP}`;
     if (mod.makers) Object.assign(makers, mod.makers);
+    if (mod.captionStyle) Object.assign(CAP, mod.captionStyle);
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
   WORDS = TL.lines.flatMap((l) => l.words).sort((a, b) => a.s - b.s);
