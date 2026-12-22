@@ -1,0 +1,190 @@
+"""Synthesize the narration with Kokoro and estimate per-word timings.
+
+Outputs build/narration.wav (24 kHz mono) and build/timeline.json.
+Word timing: synthesize each prefix of a line on its own; the prefix's length marks
+where the next word starts in the full line, then snap that onto the next speech onset.
+"""
+import json
+import os
+import re
+
+import numpy as np
+import soundfile as sf
+from kokoro_onnx import Kokoro
+
+import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+EPDIR = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else HERE
+sys.path.insert(0, EPDIR)
+from script import CAPTION_MERGE, LINES, TAIL_SECONDS, VOICE, WHITE_WORDS  # noqa: E402
+try:
+    from script import EXTRA_WORDS  # noqa: E402
+except ImportError:
+    EXTRA_WORDS = {}
+from pocketsphinx import Decoder  # noqa: E402
+from scipy.signal import resample_poly  # noqa: E402
+
+OUT = os.path.join(EPDIR, "build")
+os.makedirs(OUT, exist_ok=True)
+
+k = Kokoro(os.path.join(HERE, "tts/kokoro-v1.0.onnx"), os.path.join(HERE, "tts/voices-v1.0.bin"))
+SR = 24000
+_cache = {}
+
+
+def synth(text, speed):
+    key = (text, speed)
+    if key not in _cache:
+        a, sr = k.create(text, voice=VOICE, speed=speed, lang="en-us")
+        assert sr == SR
+        _cache[key] = a.astype(np.float32)
+    return _cache[key]
+
+
+def envelope(a, hop=240):
+    n = len(a) // hop
+    frames = a[: n * hop].reshape(n, hop)
+    rms = np.sqrt((frames ** 2).mean(axis=1) + 1e-12)
+    return rms, hop
+
+
+def word_starts(words, full, speed):
+    """Start time (s) of each word inside the synthesized full line."""
+    rms, hop = envelope(full)
+    thr = rms.max() * 10 ** (-32 / 20)  # -32 dB below the line's peak counts as speech
+    total = len(full) / SR
+    starts = [0.0]
+    for i in range(1, len(words)):
+        prefix = " ".join(words[:i])
+        d = len(synth(prefix, speed)) / SR
+        d = min(d * 0.97, total - 0.05)
+        # snap onto the next onset if we landed in a pause (e.g. after a comma)
+        f0 = int(d * SR / hop)
+        f = f0
+        limit = min(len(rms) - 1, f0 + int(0.7 * SR / hop))
+        while f < limit and rms[f] < thr:
+            f += 1
+        t = f * hop / SR if f != f0 else d
+        starts.append(max(t, starts[-1] + 0.08))
+    return starts
+
+
+EXTRA_DICT = {"hoodie": "HH UH D IY", **EXTRA_WORDS}
+
+
+def norm_words(text):
+    return re.sub(r"[^a-z' ]", " ", text.lower()).split()
+
+
+def align(audio24, start, end, text):
+    """Forced-align text inside audio24[start:end] (seconds); returns word start times or None."""
+    s0 = max(0, int((start - 0.05) * SR))
+    s1 = min(len(audio24), int((end + 0.12) * SR))
+    a16 = resample_poly(audio24[s0:s1], 2, 3)
+    pcm = (np.clip(a16, -1, 1) * 32767).astype(np.int16)
+    d = Decoder(lm=None)
+    for word, phones in EXTRA_DICT.items():
+        d.add_word(word, phones, False)
+    try:
+        d.set_align_text(" ".join(norm_words(text)))
+    except RuntimeError as exc:
+        print("alignment setup failed:", exc)
+        return None
+    d.start_utt()
+    d.process_raw(pcm.tobytes(), full_utt=True)
+    d.end_utt()
+    segs = [(seg.word, seg.start_frame / 100 + s0 / SR) for seg in d.seg()
+            if not seg.word.startswith("<") and seg.word != "</s>"]
+    if len(segs) != len(norm_words(text)):
+        return None
+    return [t for _, t in segs]
+
+
+def clean_caption(w):
+    return re.sub(r"[\.\,\!\?]+$", "", w)
+
+
+def main():
+    cursor = 0.0
+    pieces = []  # (start_sample, audio)
+    lines_out = []
+    events = []
+    for lid, text, pause, opt in LINES:
+        cursor += pause
+        if opt.get("kind") == "sfx":
+            n, gap = opt["knocks"], opt["gap"]
+            words = text.split()
+            ws = []
+            for i in range(n):
+                t = cursor + i * gap
+                events.append({"type": opt.get("sfx", "knock"), "t": round(t, 3), "soft": bool(opt.get("soft")), "line": lid})
+                ws.append({"w": clean_caption(words[i]), "s": round(t, 3), "e": round(t + gap, 3),
+                           "white": True})
+            end = cursor + (n - 1) * gap + 0.45
+            lines_out.append({"id": lid, "text": text, "s": round(cursor, 3), "e": round(end, 3),
+                              "words": ws, "sfx": True})
+            cursor = end
+            continue
+        speed = opt.get("speed", 1.0)
+        full = synth(text, speed)
+        words = text.split()
+        starts = word_starts(words, full, speed)
+        dur = len(full) / SR
+        ws = []
+        for i, w in enumerate(words):
+            s = cursor + starts[i]
+            e = cursor + (starts[i + 1] if i + 1 < len(words) else dur)
+            cap = clean_caption(w)
+            ws.append({"w": cap, "s": round(s, 3), "e": round(e, 3),
+                       "white": w.lower() in WHITE_WORDS or cap.lower() in WHITE_WORDS})
+        pieces.append((int(round(cursor * SR)), full))
+        lines_out.append({"id": lid, "text": text, "s": round(cursor, 3), "e": round(cursor + dur, 3),
+                          "words": ws})
+        print(f"{lid} {cursor:6.2f}-{cursor + dur:6.2f}  {text}")
+        cursor += dur
+
+    total = cursor + TAIL_SECONDS
+    audio = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    for st, a in pieces:
+        audio[st:st + len(a)] += a
+    audio = audio[: int(total * SR)]
+    peak = np.abs(audio).max()
+    audio = audio / peak * 0.89
+    sf.write(os.path.join(OUT, "narration.wav"), audio, SR)
+    for l in lines_out:
+        if l.get("sfx"):
+            continue
+        ts = align(audio, l["s"], l["e"], l["text"])
+        if ts is None:
+            print("alignment failed, keeping estimate:", l["id"])
+            continue
+        if len(ts) != len(l["words"]):
+            print("word count mismatch after caption merge, keeping estimate:", l["id"])
+            continue
+        for i, w in enumerate(l["words"]):
+            w["s"] = round(ts[i], 3)
+            w["e"] = round(ts[i + 1], 3) if i + 1 < len(ts) else l["e"]
+    # caption merges happen after alignment so the aligner still sees every spoken word
+    for l in lines_out:
+        if l.get("sfx") or l["id"] not in CAPTION_MERGE:
+            continue
+        specs = CAPTION_MERGE[l["id"]]
+        if len(specs) == 2 and isinstance(specs[1], str):
+            specs = [specs]
+        ws = l["words"]
+        for seq, rep in specs:
+            caps = [x["w"] for x in ws]
+            for i in range(len(caps) - len(seq) + 1):
+                if tuple(caps[i:i + len(seq)]) == tuple(seq):
+                    merged = {"w": rep, "s": ws[i]["s"], "e": ws[i + len(seq) - 1]["e"], "white": True}
+                    ws = ws[:i] + [merged] + ws[i + len(seq):]
+                    break
+        l["words"] = ws
+    tl = {"fps": 30, "duration": round(total, 3), "lines": lines_out, "events": events}
+    with open(os.path.join(OUT, "timeline.json"), "w") as f:
+        json.dump(tl, f, indent=1)
+    print("total", round(total, 2), "s")
+
+
+if __name__ == "__main__":
+    main()

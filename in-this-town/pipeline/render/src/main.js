@@ -1,0 +1,150 @@
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import * as SETS from './sets.js';
+import { buildShots as buildDefaultShots } from './shots.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const SCALE = +(params.get('scale') || 1);
+const RW = Math.round(W * SCALE), RH = Math.round(H * SCALE);
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
+renderer.setSize(RW, RH);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 2000);
+const rt = new THREE.WebGLRenderTarget(RW, RH, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+const renderPass = new RenderPass(new THREE.Scene(), camera);
+const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.5, 0.5, 0.8);
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.4 }, sat: { value: 1 }, sepia: { value: 0 }, fade: { value: 0 }, flash: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette, sat, sepia, fade, flash; varying vec2 vUv;
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float l = dot(c, vec3(0.299, 0.587, 0.114));
+      c = mix(vec3(l), c, sat);
+      vec3 sp = vec3(dot(c, vec3(0.393,0.769,0.189)), dot(c, vec3(0.349,0.686,0.168)), dot(c, vec3(0.272,0.534,0.131)));
+      c = mix(c, sp, sepia);
+      vec2 d = (vUv - 0.5) * vec2(1.0, 1.25);
+      float v = smoothstep(0.95, 0.3, length(d));
+      c *= mix(1.0, v, vignette);
+      c = mix(c, vec3(0.0), fade) + flash;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+composer.addPass(renderPass);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+composer.addPass(grade);
+
+const out = document.createElement('canvas');
+out.width = W; out.height = H;
+const octx = out.getContext('2d');
+
+const sets = {};
+const EP = params.get('ep');
+const makers = {
+  streetDay: () => SETS.makeStreet(false), streetNight: () => SETS.makeStreet(true), hall: () => SETS.makeHall(),
+  bedroom: () => SETS.makeBedroom(), parents: () => SETS.makeBedroom({ parents: true }), living: () => SETS.makeLiving(),
+  kitchen: () => SETS.makeKitchen(), void: () => SETS.makeVoid(),
+};
+function getSet(name) { if (!sets[name]) sets[name] = makers[name](); return sets[name]; }
+
+let TL, SHOTS, WORDS;
+
+function activeWord(T) {
+  let cur = null, next = null;
+  for (let i = 0; i < WORDS.length; i++) {
+    if (WORDS[i].s <= T) { cur = WORDS[i]; next = WORDS[i + 1] || null; } else break;
+  }
+  if (!cur) return null;
+  const until = Math.min(next ? next.s : Infinity, cur.e + 0.35);
+  return T < until ? cur : null;
+}
+
+function captionText(w) {
+  if (w.w === 'KNOCK') return 'KNOCK!';
+  if (/^I('|$)/.test(w.w)) return w.w;
+  return w.w.toLowerCase();
+}
+
+function drawCaption(T) {
+  const w = activeWord(T);
+  if (!w) return;
+  const age = T - w.s;
+  let sc = 1;
+  if (age < 0.07) sc = 0.72 + (1.12 - 0.72) * (age / 0.07);
+  else if (age < 0.16) sc = 1.12 - 0.12 * ((age - 0.07) / 0.09);
+  const text = captionText(w);
+  let size = 118;
+  octx.font = `900 ${size}px Montserrat`;
+  const tw = octx.measureText(text).width;
+  if (tw > 900) { size = Math.floor(size * 900 / tw); octx.font = `900 ${size}px Montserrat`; }
+  octx.save();
+  octx.translate(W / 2, H * 0.7);
+  octx.scale(sc, sc);
+  octx.textAlign = 'center'; octx.textBaseline = 'middle';
+  octx.lineJoin = 'round'; octx.miterLimit = 2;
+  octx.fillStyle = 'rgba(0,0,0,0.45)';
+  octx.lineWidth = size * 0.2; octx.strokeStyle = 'rgba(0,0,0,0.45)';
+  octx.strokeText(text, 0, 9); octx.fillText(text, 0, 9);
+  octx.lineWidth = size * 0.17; octx.strokeStyle = '#000';
+  octx.strokeText(text, 0, 0);
+  octx.fillStyle = w.white ? '#ffffff' : '#ffe11f';
+  octx.fillText(text, 0, 0);
+  octx.restore();
+}
+
+window.init = async () => {
+  const f = new FontFace('Montserrat', 'url(/assets/Montserrat.ttf)', { weight: '100 900' });
+  await f.load(); document.fonts.add(f);
+  let buildShots = buildDefaultShots, base = '';
+  if (EP) {
+    // an episode folder brings its own shot list and (optionally) extra sets
+    const mod = await import(`/ep/${EP}/shots.js`);
+    buildShots = mod.buildShots; base = `/ep/${EP}`;
+    if (mod.makers) Object.assign(makers, mod.makers);
+  }
+  TL = await (await fetch(`${base}/build/timeline.json`)).json();
+  WORDS = TL.lines.flatMap((l) => l.words).sort((a, b) => a.s - b.s);
+  SHOTS = buildShots(TL).shots;
+  for (const n of new Set(SHOTS.map((s) => s.set))) getSet(n);
+  return { duration: TL.duration, fps: TL.fps, shots: SHOTS.map((s) => +s.start.toFixed(3)) };
+};
+
+window.renderFrame = (T, quality = 0.9) => {
+  let i = 0;
+  while (i + 1 < SHOTS.length && SHOTS[i + 1].start <= T) i++;
+  const shot = SHOTS[i];
+  const end = i + 1 < SHOTS.length ? SHOTS[i + 1].start : TL.duration;
+  const t = T - shot.start, u = Math.min(1, Math.max(0, t / (end - shot.start)));
+  const S = getSet(shot.set);
+  for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); }
+  const fx = { ...shot.fx, fade: 0, flash: 0 };
+  shot.run(T, t, u, S, camera, fx);
+  S.scene.traverse((o) => { if (o.userData.update) o.userData.update(T); });
+  renderer.toneMappingExposure = fx.exposure ?? 1;
+  [bloom.strength, bloom.radius, bloom.threshold] = fx.bloom || [0.4, 0.5, 0.8];
+  grade.uniforms.vignette.value = fx.vignette ?? 0.4;
+  grade.uniforms.sat.value = fx.sat ?? 1;
+  grade.uniforms.sepia.value = fx.sepia ?? 0;
+  grade.uniforms.fade.value = fx.fade ?? 0;
+  grade.uniforms.flash.value = fx.flash ?? 0;
+  renderPass.scene = S.scene;
+  composer.render();
+  octx.drawImage(renderer.domElement, 0, 0, W, H);
+  drawCaption(T);
+  return out.toDataURL('image/jpeg', quality);
+};
+window.ready = true;

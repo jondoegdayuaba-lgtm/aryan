@@ -1,0 +1,151 @@
+{
+ "hashtags": "#inthistown #scarystories #creepy #horrorstory #animation #shorts",
+ "youtube_account": "245734",
+ "rule": "One YouTube upload a day (Windsor free plan). Each episode uploads public on its upload_date.",
+ "episodes": [
+  {
+   "part": 1,
+   "title": "The Grey Door",
+   "emoji": "🚪",
+   "ep_folder": "grey door",
+   "file": "part01-the-grey-door.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part01-the-grey-door.mp4",
+   "yt_title": "In This Town: The Grey Door 🚪 (Part 1) #shorts",
+   "description": "In this town, every house has two front doors. One is normal. The other one is grey, and it has no handle. And there's only one rule: never, ever knock on the grey door. 🚪",
+   "upload_date": "2026-12-22",
+   "youtube_id": "ftFl1A7uvdM"
+  },
+  {
+   "part": 2,
+   "title": "The Midnight Ice Cream Truck",
+   "emoji": "🍦",
+   "ep_folder": "icecream",
+   "file": "part02-the-midnight-ice-cream-truck.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part02-the-midnight-ice-cream-truck.mp4",
+   "yt_title": "In This Town: The Midnight Ice Cream Truck 🍦 (Part 2) #shorts",
+   "description": "In this town, the ice cream truck only comes at midnight. Every kid knows the rules. Never go alone. 🍦",
+   "upload_date": "2026-12-23",
+   "youtube_id": null
+  },
+  {
+   "part": 3,
+   "title": "One Second Late",
+   "emoji": "🪞",
+   "ep_folder": "mirror",
+   "file": "part03-one-second-late.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part03-one-second-late.mp4",
+   "yt_title": "In This Town: One Second Late 🪞 (Part 3) #shorts",
+   "description": "In this town, every mirror is one second late. You wave, and your reflection waves back, one second later. 🪞",
+   "upload_date": "2026-12-24",
+   "youtube_id": null
+  },
+  {
+   "part": 4,
+   "title": "The 3AM Call",
+   "emoji": "📞",
+   "ep_folder": "phone",
+   "file": "part04-the-3am-call.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part04-the-3am-call.mp4",
+   "yt_title": "In This Town: The 3AM Call 📞 (Part 4) #shorts",
+   "description": "In this town, nobody answers the phone at 3 AM. Not the house phone. Not your cell. Nobody. Because at 3 AM, it's never a wrong number. 📞",
+   "upload_date": "2026-12-25",
+   "youtube_id": null
+  },
+  {
+   "part": 5,
+   "title": "Don't Wave Back",
+   "emoji": "👋",
+   "ep_folder": "wave",
+   "file": "part05-dont-wave-back.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part05-dont-wave-back.mp4",
+   "yt_title": "In This Town: Don't Wave Back 👋 (Part 5) #shorts",
+   "description": "In this town, at nine o'clock every night, the lady across the street waves at you from her window. There's only one rule. Never wave back. 👋",
+   "upload_date": "2026-12-26",
+   "youtube_id": null
+  },
+  {
+   "part": 6,
+   "title": "The Snowman",
+   "emoji": "☃️",
+   "ep_folder": "snow",
+   "file": "part06-the-snowman.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part06-the-snowman.mp4",
+   "yt_title": "In This Town: The Snowman ☃️ (Part 6) #shorts",
+   "description": "In this town, if a snowman shows up in your yard overnight, you leave it alone. You don't touch it. You never knock it down. ☃️",
+   "upload_date": "2026-12-27",
+   "youtube_id": null
+  },
+  {
+   "part": 7,
+   "title": "The Saturday Bus",
+   "emoji": "🚌",
+   "ep_folder": "bus",
+   "file": "part07-the-saturday-bus.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part07-the-saturday-bus.mp4",
+   "yt_title": "In This Town: The Saturday Bus 🚌 (Part 7) #shorts",
+   "description": "In this town, if a school bus stops at your house on a Saturday, you don't get on. You don't even look at it. 🚌",
+   "upload_date": "2026-12-28",
+   "youtube_id": null
+  },
+  {
+   "part": 8,
+   "title": "The Extra Candle",
+   "emoji": "🎂",
+   "ep_folder": "cake",
+   "file": "part08-the-extra-candle.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part08-the-extra-candle.mp4",
+   "yt_title": "In This Town: The Extra Candle 🎂 (Part 8) #shorts",
+   "description": "In this town, if your birthday cake has one extra candle, you don't blow it out. You just let it burn. 🎂",
+   "upload_date": "2026-12-29",
+   "youtube_id": null
+  },
+  {
+   "part": 9,
+   "title": "The Tube Slide",
+   "emoji": "🛝",
+   "ep_folder": "slide",
+   "file": "part09-the-tube-slide.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part09-the-tube-slide.mp4",
+   "yt_title": "In This Town: The Tube Slide 🛝 (Part 9) #shorts",
+   "description": "In this town, you never go down the tube slide after the streetlights come on. Not even once. 🛝",
+   "upload_date": "2026-12-30",
+   "youtube_id": null
+  },
+  {
+   "part": 10,
+   "title": "The Second Plate",
+   "emoji": "🍪",
+   "ep_folder": "xmas",
+   "file": "part10-the-second-plate.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part10-the-second-plate.mp4",
+   "yt_title": "In This Town: The Second Plate 🍪 (Part 10) #shorts",
+   "description": "In this town, on Christmas Eve, you leave out two plates of cookies. One for Santa. And one for the thing that follows him. 🍪🎄",
+   "upload_date": "2026-12-31",
+   "youtube_id": null
+  },
+  {
+   "part": 11,
+   "title": "Never Say Zero",
+   "emoji": "🎆",
+   "ep_folder": "newyear",
+   "file": "part11-never-say-zero.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part11-never-say-zero.mp4",
+   "yt_title": "In This Town: Never Say Zero 🎆 (Part 11) #shorts",
+   "description": "In this town, when you count down to New Year's, you never say zero. You stop at one. Everybody does. 🎆",
+   "upload_date": "2027-01-01",
+   "youtube_id": null
+  },
+  {
+   "part": 12,
+   "title": "The Quiet Rule",
+   "emoji": "📚",
+   "ep_folder": "library",
+   "file": "part12-the-quiet-rule.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/733854b6ce59945ab00f4f97144bc16e120ca62a/in-this-town/part12-the-quiet-rule.mp4",
+   "yt_title": "In This Town: The Quiet Rule 📚 (Part 12) #shorts",
+   "description": "In this town, when the library lights flicker, you stop making noise. Not a whisper. Not a sound. 🤫📚",
+   "upload_date": "2027-01-02",
+   "youtube_id": null
+  }
+ ]
+}

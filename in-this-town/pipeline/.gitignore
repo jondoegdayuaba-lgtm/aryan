@@ -1,0 +1,9 @@
+venv/
+tts/*.onnx
+tts/*.bin
+render/node_modules/
+build/
+out/
+__pycache__/
+*.log
+!render/ep/pfp/build/
