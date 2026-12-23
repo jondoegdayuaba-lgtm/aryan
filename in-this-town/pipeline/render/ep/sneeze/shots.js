@@ -264,7 +264,8 @@ export function buildShots(TL) {
     S.reset(); S.light(KIT[0], KIT[1]);
     S.put(S.mom, MOMK[0], MOMK[1], face(MOMK[0], MOMK[1], MIAK[0], MIAK[1]), CROSS(), 'annoyed');
     S.put(S.mia, MIAK[0], MIAK[1], face(MIAK[0], MIAK[1], MOMK[0] - 3, MOMK[1] - 1.4), PLEAD({ head: [-0.25, 0, Math.sin(T * 5) * 0.12], bob: Math.abs(Math.sin(T * 6)) * 0.1 }), T < w('mi1', 1) ? 'shy' : talk(T, 'mi1', 'happy', 'shy'));
-    cam(C, T, u, [MOMK[0] - 3.4, 6.4, MOMK[1] - 1.6], [MOMK[0] - 2.8, 6.0, MOMK[1] - 1.2], [MIAK[0], 3.4, MIAK[1] + 0.4], null, 40, 0.012);
+    // over Mom's shoulder, from the side, so her head sits at the frame edge and Mia fills the middle
+    cam(C, T, u, [MOMK[0] - 2.4, 6.9, MOMK[1] - 2.4], [MOMK[0] - 1.9, 6.6, MOMK[1] - 2.1], [MIAK[0] + 0.3, 2.9, MIAK[1] + 0.2], null, 33, 0.012);
   }, { chip: 'PLEEEASE?' });
   // 16. "Mia, you're allergic!": Mom points; Mia pouts
   add(ls('mo1') - 0.1, 'home', HOME, (T, t, u, S, C) => {
