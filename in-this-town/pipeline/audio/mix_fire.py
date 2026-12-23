@@ -320,6 +320,7 @@ CH.update({'C7': ['C2', 'G2', 'E3', 'A#3', 'C4'], 'A': ['A1', 'E2', 'C#3', 'E3',
 # ---- fire ----
 def crackle(d, seed=0, rate=55):
     """burning pants: a soft roar under dry little pops"""
+    d = max(d, 0.35)   # the faster ElevenLabs timing can leave almost no gap
     r = np.random.default_rng(seed); n = secs(d)
     roar = lp(noise(d), 380) * 0.5 + bp(noise(d), 600, 2000) * 0.12
     x = np.zeros(n); t = r.uniform(0, 0.02)
