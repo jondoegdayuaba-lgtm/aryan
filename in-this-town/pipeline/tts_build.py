@@ -143,6 +143,14 @@ def synth(text, speed, voice=None, fx=None, emo=None, post=None):
             for _ in range(3):
                 r[d:] += 0.45 * r[:-d]
             a = (r / (np.abs(r).max() + 1e-9) * pk).astype(np.float32)
+        if fx and fx.get("shaky"):
+            # an old, shaky voice: a slow pitch wobble (a moving delay) and a little tremolo
+            pk = float(np.abs(a).max()); f = fx["shaky"]
+            t = np.arange(len(a)) / sr
+            d = 0.0016 * sr * (1 + np.sin(2 * np.pi * f * t))
+            a = np.interp(np.arange(len(a)) - d, np.arange(len(a)), a).astype(np.float32)
+            a = a * (1 - 0.18 * (0.5 + 0.5 * np.sin(2 * np.pi * f * t + 1.3))).astype(np.float32)
+            a = (a / (np.abs(a).max() + 1e-9) * pk).astype(np.float32)
         if emo and (abs(emo[0]) > 1e-3 or abs(emo[1] - 1) > 1e-3):
             a = emote(a, *emo)
         if post:
