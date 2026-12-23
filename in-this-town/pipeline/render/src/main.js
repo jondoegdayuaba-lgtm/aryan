@@ -8,8 +8,8 @@ import * as SETS from './sets.js';
 import { STYLE } from './char.js';
 import { buildShots as buildDefaultShots } from './shots.js';
 
-const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
+const W = +(params.get('w') || 1080), H = +(params.get('h') || 1920);   // ?w=&h= for banners and other non-Shorts sizes
 const SCALE = +(params.get('scale') || 1);
 const RW = Math.round(W * SCALE), RH = Math.round(H * SCALE);
 

@@ -7,6 +7,8 @@ const serve = require('./server.js');
   const argv = process.argv.slice(2);
   const epIdx = argv.indexOf('--ep');
   const EP = epIdx >= 0 ? argv.splice(epIdx, 2)[1] : null;
+  const szIdx = argv.indexOf('--size');   // e.g. --size 2560x1440 (default: 1080x1920 Shorts)
+  const SIZE = szIdx >= 0 ? argv.splice(szIdx, 2)[1].split('x').map(Number) : null;
   const [mode, a, b, outFile] = argv;
   const stillDir = EP ? `ep/${EP}/out/stills` : 'out/stills';
   fs.mkdirSync(stillDir, { recursive: true });
@@ -16,7 +18,7 @@ const serve = require('./server.js');
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('console:', m.text().slice(0, 300)); });
-  await page.goto(`http://127.0.0.1:${port}/index.html${EP ? `?ep=${EP}` : ''}`);
+  await page.goto(`http://127.0.0.1:${port}/index.html?${EP ? `ep=${EP}` : ''}${SIZE ? `&w=${SIZE[0]}&h=${SIZE[1]}` : ''}${process.env.QS ? '&' + process.env.QS : ''}`);
   await page.waitForFunction('window.ready === true', null, { timeout: 60000 });
   const info = await page.evaluate(() => window.init());
   console.log('duration', info.duration, 'shots', info.shots.length);
