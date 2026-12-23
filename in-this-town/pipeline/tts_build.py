@@ -526,7 +526,7 @@ def main():
                 full, starts = el_synth(el_text, speed, voice, fx, opt.get("el_role"), opt.get("el"))
             if len(TAG.sub(" ", el_text).split()) != len(words):   # spoken words differ from the captions: spread them
                 starts = [len(full) / SR * i / len(words) for i in range(len(words))]
-            if os.environ.get("SQUEEZE"):
+            if os.environ.get("SQUEEZE") and not opt.get("keep_pauses"):   # keep_pauses: e.g. a spoken countdown
                 full, starts = squeeze(full, starts, float(os.environ["SQUEEZE"]))
             full = level(full)
             if fx and fx.get("robot"):

@@ -62,7 +62,7 @@ const makers = {
 };
 function getSet(name) { if (!sets[name]) sets[name] = makers[name](); return sets[name]; }
 
-let TL, SHOTS, WORDS;
+let TL, SHOTS, WORDS, OVERLAY = null;
 // caption look; an episode can override it by exporting captionStyle from its shots.js
 let GRADE = null;  // optional per-frame grade tweak from an episode's style
 let CAP = { size: 118, weight: 900, stroke: 0.17, shadow: 0.45, y: 0.7, color: null };
@@ -198,12 +198,13 @@ window.init = async () => {
     if (mod.makers) Object.assign(makers, mod.makers);
     if (mod.captionStyle) Object.assign(CAP, mod.captionStyle);
     if (mod.chipStyle) Object.assign(CHIP, mod.chipStyle);
+    if (mod.overlay) OVERLAY = mod.overlay;   // optional 2D graphics drawn over every frame: overlay(ctx, T, W, H, shotIndex)
     if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
   WORDS = TL.lines.flatMap((l) => l.words.map((w) => (l.voice ? { ...w, voice: l.voice } : w))).sort((a, b) => a.s - b.s);
   SHOTS = buildShots(TL).shots;
-  for (const n of new Set(SHOTS.map((s) => s.set))) getSet(n);
+  for (const n of new Set(SHOTS.flatMap((s) => [s.set, ...(s.split || []).map((h) => h.set)]))) getSet(n);
   return { duration: TL.duration, fps: TL.fps, shots: SHOTS.map((s) => +s.start.toFixed(3)) };
 };
 
@@ -214,24 +215,37 @@ window.renderFrame = (T, quality = 0.9) => {
   const end = i + 1 < SHOTS.length ? SHOTS[i + 1].start : TL.duration;
   const t = T - shot.start, u = Math.min(1, Math.max(0, t / (end - shot.start)));
   const S = getSet(shot.set);
-  for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); if (c._ghosted) c.ghost(0); }
-  const fx = { ...shot.fx, fade: 0, flash: 0 };
-  shot.run(T, t, u, S, camera, fx);
-  if (GRADE) GRADE(fx, shot, T);
-  S.scene.traverse((o) => { if (o.userData.update) o.userData.update(T); });
-  renderer.toneMappingExposure = fx.exposure ?? 1;
-  [bloom.strength, bloom.radius, bloom.threshold] = fx.bloom || [0.4, 0.5, 0.8];
-  grade.uniforms.vignette.value = fx.vignette ?? 0.4;
-  grade.uniforms.sat.value = fx.sat ?? 1;
-  grade.uniforms.sepia.value = fx.sepia ?? 0;
-  grade.uniforms.fade.value = fx.fade ?? 0;
-  grade.uniforms.flash.value = fx.flash ?? 0;
-  renderPass.scene = S.scene;
-  composer.render();
-  octx.drawImage(renderer.domElement, 0, 0, W, H);
+  const draw = (S, run, fx0) => {
+    for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); if (c._ghosted) c.ghost(0); }
+    const fx = { ...fx0, fade: 0, flash: 0 };
+    run(T, t, u, S, camera, fx);
+    if (GRADE) GRADE(fx, shot, T);
+    S.scene.traverse((o) => { if (o.userData.update) o.userData.update(T); });
+    renderer.toneMappingExposure = fx.exposure ?? 1;
+    [bloom.strength, bloom.radius, bloom.threshold] = fx.bloom || [0.4, 0.5, 0.8];
+    grade.uniforms.vignette.value = fx.vignette ?? 0.4;
+    grade.uniforms.sat.value = fx.sat ?? 1;
+    grade.uniforms.sepia.value = fx.sepia ?? 0;
+    grade.uniforms.fade.value = fx.fade ?? 0;
+    grade.uniforms.flash.value = fx.flash ?? 0;
+    renderPass.scene = S.scene;
+    composer.render();
+  };
+  if (shot.split) {
+    // split screen: each half is its own scene; the middle band of a full-height render fills each half
+    shot.split.forEach((h, k) => {
+      draw(getSet(h.set), h.run, h.fx || shot.fx);
+      const c = renderer.domElement, sh = c.height / 2;
+      octx.drawImage(c, 0, c.height / 4, c.width, sh, 0, k * H / 2, W, H / 2);
+    });
+  } else {
+    draw(S, shot.run, shot.fx);
+    octx.drawImage(renderer.domElement, 0, 0, W, H);
+  }
   drawChip(i, T);
   drawHud(i, T);
   drawCaption(T);
+  if (OVERLAY) OVERLAY(octx, T, W, H, i);
   return out.toDataURL('image/jpeg', quality);
 };
 window.ready = true;
