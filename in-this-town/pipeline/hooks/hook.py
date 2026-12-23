@@ -4,8 +4,9 @@ The first second decides whether people swipe away (TikTok's retention for Parts
 1 s). So the video opens on its best moment (picture and sound) with a big two-line hook, rewinds in a blur with a tape
 rewind sound, and then plays from the start as before.
 
-Usage: python3 hooks/hook.py in.mp4 out.mp4 AT DUR "LINE ONE|LINE TWO"
+Usage: python3 hooks/hook.py in.mp4 out.mp4 AT DUR "LINE ONE|LINE TWO" [YPOS]
   AT, DUR: the moment to open on, in seconds of in.mp4.
+  YPOS: where the text starts, as a fraction of the height (default 0.17; 0.55 keeps a face at the top clear).
 """
 import os, subprocess, sys, tempfile, wave
 import numpy as np
@@ -26,10 +27,10 @@ def font(size):
     return f
 
 
-def text_png(lines, path):
-    """two lines: white, then yellow; a thick black outline and a soft shadow, in the top third"""
+def text_png(lines, path, ypos=0.17):
+    """two lines: white, then yellow; a thick black outline and a soft shadow (in the top third, unless a face is there)"""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    y = int(H * 0.17)
+    y = int(H * ypos)
     layers = []
     for i, line in enumerate(lines):
         size = 118
@@ -70,9 +71,10 @@ def rewind_wav(path, d=REW):
 
 def main():
     src, out, at, dur, text = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
+    ypos = float(sys.argv[6]) if len(sys.argv) > 6 else 0.17
     tmp = tempfile.mkdtemp()
     png, wav = os.path.join(tmp, 'hook.png'), os.path.join(tmp, 'rew.wav')
-    text_png(text.split('|'), png)
+    text_png(text.split('|'), png, ypos)
     rewind_wav(wav)
     e = at + dur
     sp = dur / REW
