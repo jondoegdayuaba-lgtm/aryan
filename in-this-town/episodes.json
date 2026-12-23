@@ -318,7 +318,7 @@
    "emoji": "🪙",
    "ep_folder": "coins",
    "file": "part22-the-worst-joke.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0ab32205e82f6c6b62612b74762cc50ba348233c/in-this-town/part22-the-worst-joke.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/3fdaa005adf5517b9fbffe70c8216e91e012877a/in-this-town/part22-the-worst-joke.mp4",
    "yt_title": "In This Town, every laugh drops a gold coin 🪙 (Part 22) #roblox #shorts",
    "description": "In this town, every time someone laughs at your joke, a gold coin falls from the sky. Funny people are rich. My dad tells the worst jokes in town — and his jar was almost empty. Until the grumpiest man in town showed up… 🪙😂\n\n#inthistown #roblox #story #animation #viral #shorts",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
@@ -326,7 +326,8 @@
    "upload_date": "2027-01-12",
    "youtube_id": null,
    "remade": true,
-   "voice": "elevenlabs"
+   "voice": "elevenlabs",
+   "hook": true
   },
   {
    "part": 23,
