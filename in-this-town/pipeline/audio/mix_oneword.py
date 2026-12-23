@@ -351,8 +351,8 @@ crowd([("Pickles!", 'af_sky', 270, 1.12), ("Say something!", 'am_puck', 245, 1.1
 sfx.add(engine(1.6), VAN - 0.3, 0.12, 0.4)
 sfx.add(brake(0.55), VAN + 0.9, 0.04, 0.4)
 sfx.add(lp(noise(0.12), 600), VAN + 1.35, 0.1, 0.3)    # door
-for i in range(8): sfx.add(step_sound(i + 3, False), REPORTER + 0.05 + i * 0.3, 0.06, -0.1)
-sfx.add(soft_kick(0.1, 200, 120), REPORTER + 1.9, 0.1)    # mic bump
+for i in range(8): sfx.add(step_sound(i + 3, False), REPORTER + 0.05 + i * 0.3, 0.035, -0.1)
+sfx.add(soft_kick(0.1, 200, 120), REPORTER + 1.9, 0.05)    # mic bump
 # every time he opened his mouth: a hush, an 'ooh', then dead silence ... yawn ... groan
 crowd(GASPS, OPENED - 0.1, 0.035, 0.1)
 amb.add(wind(1.8, 400), SILENT + 0.1, 0.04)
@@ -382,10 +382,10 @@ t = NINEY + 0.1; i = 0
 while t < ANDSAID - 0.4:
     sfx.add(step_sound(20 + i, True), t, 0.06, 0.0); t += 0.42; i += 1
 # the burp, the crowd loses it
-sfx.add(burp(1.2), BURP - 0.02, 0.5, 0.0)
+sfx.add(burp(1.2), BURP - 0.02, 0.14, 0.0)
 sfx.add(lp(noise(0.4), 500) * fade(np.ones(secs(0.4)), 0.02, 0.3), BURP + 0.05, 0.08)
-crowd(LAUGHS, BIG + 0.1, 0.06, 0.12)
-crowd(LAUGHS[2:], BIG + 0.9, 0.045, 0.18)
+crowd(LAUGHS, le('l21') - 0.2, 0.05, 0.12)
+crowd(LAUGHS[2:], le('l21') + 0.5, 0.04, 0.18)
 # grandma: ticket sparkle, ka-ching, money rain, cheering
 sfx.add(twinkle(2093), GRANDMA + 0.05, 0.08)
 sfx.add(ka_ching(), WON + 0.1, 0.18, 0.0)
@@ -411,10 +411,10 @@ duck = np.repeat(duck, 48)[:n]
 mus = reverb(music.buf[:n], wet=0.2, length=1.6, decay=3.0)[:n]
 fx = reverb(sfx.buf[:n], wet=0.14, length=1.2, decay=3.4)[:n]
 am = amb.buf[:n]
-bed = mus * 0.55 + am * 0.6
-out = bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.9 + to_st(vo, 0) * 0.92
+bed = mus * 0.45 + am * 0.5
+out = bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.78 + to_st(vo, 0) * 0.92
 if os.environ.get('STEMS'):
-    sf.write(f"{B}/stem_bed.wav", (bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.9).astype(np.float32), SR)
+    sf.write(f"{B}/stem_bed.wav", (bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.78).astype(np.float32), SR)
     sf.write(f'{B}/stem_vo.wav', (to_st(vo, 0) * 0.92).astype(np.float32), SR)
 out = master(out, 0.97)
 fo = secs(0.6)

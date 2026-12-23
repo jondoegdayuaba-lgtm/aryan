@@ -18,7 +18,7 @@ LINES = [
     ("l04b", "My teacher's goldfish said,", 0.6, {"el_text": "[cheerfully] My teacher's goldfish said,"}),
     ("c5", "Glub.", 0.3, {**FISH, "el_text": '[curious] Glub.', "el_role": "kid_girl"}),
     ("l04c", "We still don't know what it means.", 0.35, {"el_text": "[laughing] We still don't know what it means!"}),
-    ("l05", "And the mayor's dog waited for the big speech, on live TV, and said,", 0.6, {"el_text": "[excited] And the mayor's dog waited for the big speech, on live TV, and said,"}),
+    ("l05", "And the mayor's dog waited for the big speech, on live TV, and said,", 0.6, {"el_text": "[excited] And the mayor's dog waited for the big speech, on live TV, and said,", "el": {"seed": 7}}),
     ("c3", "Boring.", 0.35, {**MAYORDOG, "el_text": '[bored] Boring.', "el_role": "man"}),
     ("l06", "But my dog Pickles? Nine years old. Not one single word.", 0.7, {"el_text": '[playfully] But my dog Pickles? Nine years old. Not one single word!'}),
     ("l07", "So the whole town started betting on what it would be.", 0.35, {"el_text": '[excited] So the whole town started betting on what it would be!'}),

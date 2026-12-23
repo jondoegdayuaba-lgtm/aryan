@@ -169,6 +169,11 @@ def synth(text, speed, voice=None, fx=None, emo=None, post=None):
 # gives exact per-character timings, so no aligner is needed. Each reply is cached on disk (build/el_cache) by its
 # request, so re-running a build spends no characters. Voices and settings: el_voices.json next to this file.
 ENGINE = os.environ.get("TTS_ENGINE", "kokoro")
+if ENGINE == "elevenlabs":
+    # the series sound the user picked (Dec 23): one flowing take per narrator stretch, dead air cut out, tight joins
+    os.environ.setdefault("EL_BLOCKS", "1")
+    os.environ.setdefault("SQUEEZE", "0.07")
+    os.environ.setdefault("PAUSE_SCALE", "0.2")
 EL_CFG = None
 
 
@@ -378,13 +383,118 @@ def clean_caption(w):
     return re.sub(r"[\.\,\!\?]+$", "", w)
 
 
+def squeeze(a, starts, keep=0.07, thr_db=-34.0):
+    """SQUEEZE=<s>: cut every pause inside a line down to `keep` seconds (fast, no-dead-air narration, the way the
+    short-video storytellers edit theirs). Word start times are moved with the audio."""
+    hop = 120
+    rms, _ = envelope(a, hop)
+    if not len(rms):
+        return a, starts
+    quiet = 20 * np.log10(rms / (rms.max() + 1e-12) + 1e-12) < thr_db
+    kept, removed = [], []   # removed: (start_s, length_s) in the original timeline
+    i, n = 0, len(quiet)
+    pieces, last = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            run = (j - i) * hop / SR
+            edge = i == 0 or j == n
+            lim = keep / 2 if edge else keep
+            if run > lim + 0.02:
+                cut0 = i * hop + int(lim / 2 * SR) if i else 0
+                cut1 = j * hop - int(lim / 2 * SR) if j < n else len(a)
+                if i == 0: cut1 = j * hop - int(lim * SR)
+                if j == n: cut0 = i * hop + int(lim * SR)
+                if cut1 > cut0:
+                    pieces.append(a[last:cut0]); removed.append((cut0 / SR, (cut1 - cut0) / SR)); last = cut1
+            i = j
+        else:
+            i += 1
+    pieces.append(a[last:])
+    xf = int(0.004 * SR)
+    out = pieces[0].copy()
+    for p_ in pieces[1:]:
+        if len(out) > xf and len(p_) > xf:
+            ramp = np.linspace(0, 1, xf, dtype=np.float32)
+            out[-xf:] = out[-xf:] * (1 - ramp) + p_[:xf] * ramp
+            out = np.concatenate([out, p_[xf:]])
+        else:
+            out = np.concatenate([out, p_])
+    def remap(t):
+        sh = 0.0
+        for r0, rl in removed:
+            if t >= r0 + rl: sh += rl
+            elif t > r0: sh += t - r0
+        return t - sh
+    return out.astype(np.float32), [remap(t) for t in starts]
+
+
+def level(a, target=0.13, lo=0.6, hi=2.2):
+    """even out how loud each line is (a soft phrase in a one-take block comes out as loud as the rest)"""
+    rms, hop = envelope(a, 240)
+    if not len(rms):
+        return a
+    act = rms[rms > rms.max() * 10 ** (-30 / 20)]
+    g = float(np.clip(target / (np.sqrt((act ** 2).mean()) + 1e-9), lo, hi))
+    y = a * g
+    pk = np.abs(y).max()
+    if pk > 0.95:   # soft-limit the loudest peaks instead of turning the whole line down
+        y = np.where(np.abs(y) > 0.8, np.sign(y) * (0.8 + 0.18 * np.tanh((np.abs(y) - 0.8) / 0.18)), y)
+    return y.astype(np.float32)
+
+
+def el_blocks(lines):
+    """EL_BLOCKS=1: the narrator's consecutive lines are spoken in ONE ElevenLabs request, so the story flows like one
+    breath (natural, quick joins, no dead air), then cut back into lines at the quietest point between them.
+    Returns {line id: (audio, word starts)} and the set of ids that follow on directly from the line before."""
+    out, joined = {}, set()
+    groups, cur = [], []
+    for lid, text, pause, opt in lines:
+        narr = opt.get("kind") != "sfx" and opt.get("voice") is None and not opt.get("el_solo")
+        if narr:
+            cur.append((lid, text, pause, opt))
+        else:
+            if cur: groups.append(cur)
+            cur = []
+    if cur: groups.append(cur)
+    for g in groups:
+        if len(g) == 1:
+            continue
+        el_texts = [o.get("el_text", t) for _, t, _, o in g]
+        nwords = [len(TAG.sub(" ", e).split()) for e in el_texts]
+        settings = {}
+        for _, _, _, o in g: settings.update(o.get("el") or {})
+        pcm, starts = el_synth(" ".join(el_texts), 1.0, None, None, None, settings or None)
+        rms, hop = envelope(pcm, 120)
+        first = [sum(nwords[:i]) for i in range(len(g))]
+        cuts = [0]
+        for i in range(1, len(g)):
+            nxt = starts[first[i]]
+            lo = max(starts[first[i] - 1] + 0.12, nxt - 0.45)
+            a, b = int(lo * SR / hop), max(int(lo * SR / hop) + 1, int((nxt - 0.015) * SR / hop))
+            k = a + int(np.argmin(rms[a:b])) if b > a else int(nxt * SR / hop)
+            cuts.append(k * hop)
+        cuts.append(len(pcm))
+        for i, (lid, text, pause, opt) in enumerate(g):
+            seg = pcm[cuts[i]:cuts[i + 1]]
+            st = [max(0.0, x - cuts[i] / SR) for x in starts[first[i]:first[i] + nwords[i]]]
+            out[lid] = (seg, st)
+            if i:
+                joined.add(lid)
+    return out, joined
+
+
 def main():
     cursor = 0.0
     pieces = []  # (start_sample, audio)
     lines_out = []
     events = []
+    pause_scale = float(os.environ.get("PAUSE_SCALE", "1.0"))   # < 1 keeps the story moving (no dead air between lines)
+    blocks, joined = el_blocks(LINES) if ENGINE == "elevenlabs" and os.environ.get("EL_BLOCKS") else ({}, set())
     for lid, text, pause, opt in LINES:
-        cursor += pause
+        cursor += 0.0 if lid in joined else pause * pause_scale
         if opt.get("kind") == "sfx":
             n, gap = opt["knocks"], opt["gap"]
             words = text.split()
@@ -410,9 +520,15 @@ def main():
         words = text.split()
         if ENGINE == "elevenlabs":
             el_text = opt.get("el_text", text)
-            full, starts = el_synth(el_text, speed, voice, fx, opt.get("el_role"), opt.get("el"))
+            if lid in blocks:
+                full, starts = blocks[lid]
+            else:
+                full, starts = el_synth(el_text, speed, voice, fx, opt.get("el_role"), opt.get("el"))
             if len(TAG.sub(" ", el_text).split()) != len(words):   # spoken words differ from the captions: spread them
                 starts = [len(full) / SR * i / len(words) for i in range(len(words))]
+            if os.environ.get("SQUEEZE"):
+                full, starts = squeeze(full, starts, float(os.environ["SQUEEZE"]))
+            full = level(full)
             if fx and fx.get("robot"):
                 full = synth_fx_only(full, fx)
             if opt.get("post"):
