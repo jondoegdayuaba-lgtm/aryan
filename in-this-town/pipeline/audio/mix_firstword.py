@@ -1403,7 +1403,7 @@ D1T = ls('d1') - 0.12; M1T = ls('m1') - 0.1; G1T = ls('g1') - 0.1; SAM0 = ls('l0
 LOOK0 = ls('l10') - 0.12; tRas = w('l10', 9) - 0.05
 PARK0 = ls('l11') - 0.12; ICE0 = w('l11', 7) - 0.1; tSnap = w('l11', 11) - 0.02; tBroke = w('l11', 11) + 0.1
 ROLL0 = ls('l12') - 0.05; tGot = w('d2', 0); tJ = w('l13', 1); tMiss = w('l13', 3)
-PT0 = ls('l14') - 0.08; tSee = 50.7
+PT0 = ls('l14') - 0.08; tSee = w('l14', 3)   # from "pointed" to "NO!"
 tNo = w('r1', 0); tFz = tNo + 0.1
 tGig = w('l18', 2); tGo = w('l18', 5) - 0.05
 tClonk = tGo + 0.11; tLand = tJ + 6.26 + (tGo - tFz)
