@@ -207,6 +207,10 @@ def align(audio24, start, end, text):
     for word, phones in EXTRA_DICT.items():
         if d.lookup_word(word) is None:
             d.add_word(word, phones, False)
+    # possessives the dictionary lacks (shadow's, Pratt's): the base word plus a Z
+    for word in set(norm_words(text)):
+        if word.endswith("'s") and d.lookup_word(word) is None and d.lookup_word(word[:-2]):
+            d.add_word(word, d.lookup_word(word[:-2]) + " Z", False)
     try:
         d.set_align_text(" ".join(norm_words(text)))
     except RuntimeError as exc:
