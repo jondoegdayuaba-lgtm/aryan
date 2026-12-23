@@ -239,7 +239,9 @@ export function buildShots(TL) {
     const shut = smooth(w('e1', 2) + 0.1, le('e1') + 0.05, T);
     S.mail.door.rotation.x = 1.3 * (1 - shut);
     S.put(S.lee, MAILBOX[0], MAILBOX[1] + 1.1, 0, { armR: [-1.3, 0, -0.3] }, 'angry', 2.0).root.scale.setScalar(0.62);
-    cam(C, T, u, [MAILBOX[0] + 0.4, 5.0, MAILBOX[1] + 6.2], [MAILBOX[0] + 0.3, 4.95, MAILBOX[1] + 5.6], [MAILBOX[0], 4.85, MAILBOX[1] + 1.5], null, 40, 0.01);
+    // pull back as she slams the door, so the door shutting reads as a door (not a full-screen blue wall)
+    const back = smooth(w('e1', 2) - 0.25, le('e1') - 0.1, T);
+    cam(C, T, u, [MAILBOX[0] + 0.4, 5.0 - back * 0.5, MAILBOX[1] + 6.0 + back * 6.5], null, [MAILBOX[0], 4.85 - back * 0.55, MAILBOX[1] + 1.5], null, 40, 0.01);
   }, { chip: 'FOUND!', hud: (T) => ({ icon: '🔍', text: '2', pop: T - ls('e1') }) });
   // 22. "Then the tree.": I squint up at the tree with my glass
   add(ls('l12') - 0.1, 'town', DAY, (T, t, u, S, C) => {
