@@ -455,14 +455,16 @@
    "emoji": "👶",
    "ep_folder": "firstword",
    "file": "part30-poppys-first-word.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/76e8dde712b794d6428941acf82baa54561bdcc5/in-this-town/part30-poppys-first-word.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/ed8c8d2eb701707b306077c45fbfbe13489e833f/in-this-town/part30-poppys-first-word.mp4",
    "yt_title": "In This Town, your first word becomes your superpower ⚡ (Part 30) #roblox #shorts",
    "description": "In this town, the first word you ever say becomes your superpower. Dad's was \"car\". Mom's was \"hot\". My baby sister Poppy hadn't said a single word... until the ice cream truck's brakes broke. 👶🛑\n\n#inthistown #roblox #story #animation #viral #shorts",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
    "genre": "comedy/action/heartfelt",
    "upload_date": "2027-01-20",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "hook": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 31,
