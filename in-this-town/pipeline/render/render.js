@@ -12,8 +12,12 @@ const serve = require('./server.js');
   const [mode, a, b, outFile] = argv;
   const stillDir = EP ? `ep/${EP}/out/stills` : 'out/stills';
   fs.mkdirSync(stillDir, { recursive: true });
-  const port = 8800 + Math.floor(Math.random() * 100);
-  const srv = await serve(port);
+  // a random port; if another render or stills run already has it, try another
+  let port, srv;
+  for (let i = 0; ; i++) {
+    port = 8800 + Math.floor(Math.random() * 400);
+    try { srv = await serve(port); break; } catch (e) { if (e.code !== 'EADDRINUSE' || i > 30) throw e; }
+  }
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
