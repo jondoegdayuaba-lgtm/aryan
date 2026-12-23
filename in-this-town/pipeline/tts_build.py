@@ -292,8 +292,13 @@ def main():
             print("alignment failed, keeping estimate:", l["id"])
             continue
         if len(ts) != len(l["words"]):
-            print("word count mismatch after caption merge, keeping estimate:", l["id"])
-            continue
+            # hyphenated words (T-rex, grown-ups) are several aligner tokens: use each caption word's first token
+            counts = [max(1, len(norm_words(w["w"]))) for w in l["words"]]
+            if sum(counts) != len(ts):
+                print("word count mismatch after caption merge, keeping estimate:", l["id"])
+                continue
+            idx = [sum(counts[:i]) for i in range(len(counts))]
+            ts = [ts[i] for i in idx]
         for i, w in enumerate(l["words"]):
             w["s"] = round(ts[i], 3)
             w["e"] = round(ts[i + 1], 3) if i + 1 < len(ts) else l["e"]
