@@ -294,7 +294,7 @@ export function buildShots(TL) {
     const up = smooth(tMew - 0.15, tMew + 0.1, T);
     S.kit.root.visible = true; S.kit.at(pp.x + 0.05, pp.y - 0.95 + up * 0.55, pp.z, E).pose({ sit: true, head: [0, Math.sin(T * 4) * 0.3, 0] }).setFace(T > tMew ? 'happy' : 'neutral');
     S.word('MEW!', [pp.x + 0.4, pp.y + 1.5, pp.z + 0.9], T, tMew, { size: 0.6, dur: 0.9, rise: 0.3 });
-    orbit(C, T, u, [pp.x, pp.y + 0.5, pp.z], [E + 0.5, E + 0.4], [7.2, 6.4], [0.8, 0.6], 40, 0.01);
+    orbit(C, T, u, [pp.x, pp.y + 0.5, pp.z], [E + 0.5, E + 0.4], [6.2, 5.6], [0.8, 0.6], 40, 0.01);
   }, { chip: 'IN HER BACKPACK' });
 
   // ===== MATH CLASS: ACHOO =====

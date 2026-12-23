@@ -271,7 +271,7 @@ export function buildShots(TL) {
     S.put(S.ruby, DG[0] + 4.6, DG[1] - 0.6, W + 0.5, { armR: [-1.4, 0, -0.2] }, 'proud');
     const hips = [-1.4, -0.75, -0.1, 0.55, 1.15];
     hips.forEach((hx, k) => { const t0 = w('l05', 3) + k * 0.13; if (T > t0) S.word(k < 4 ? String(k + 1) : '5?!', [DG[0] + hx, k < 4 ? 0.55 : 0.75, DG[1] + 0.9], T, t0, { size: k < 4 ? 0.42 : 0.55, dur: 1.4, rise: 0.25 }); });
-    cam(C, T, u, [DG[0] + 1.4, 2.8, DG[1] + 12.5], [DG[0] + 1.2, 2.6, DG[1] + 11.6], [DG[0] + 1.2, 1.8, DG[1]], null, 46, 0.006);
+    cam(C, T, u, [DG[0] + 0.8, 2.7, DG[1] + 11.3], [DG[0] + 0.7, 2.5, DG[1] + 10.4], [DG[0] + 0.6, 1.8, DG[1]], null, 46, 0.006);
   }, { chip: 'HER DOG = FIVE LEGS 🐶' });
   // 12. "...and it can never decide which one to use.": every leg goes its own way; it tips over on its nose
   const tFall = w('l05', 11) - 0.05;
