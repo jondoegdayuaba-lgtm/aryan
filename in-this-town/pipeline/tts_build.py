@@ -125,7 +125,13 @@ def synth(text, speed, voice=None, fx=None, emo=None, post=None):
             import parselmouth
             from parselmouth.praat import call
             snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=sr)
-            out = call(snd, "Change gender", 60, 600, fx.get("formant", 1.0), fx["median"], fx.get("range", 1.0), fx.get("dur", 1.0))
+            for floor in (60, 75, 90):  # praat's pitch analysis now and then fails on a clip at one floor and not another
+                try:
+                    out = call(snd, "Change gender", floor, 600, fx.get("formant", 1.0), fx["median"], fx.get("range", 1.0), fx.get("dur", 1.0))
+                    break
+                except parselmouth.PraatError:
+                    if floor == 90:
+                        raise
             y = out.values[0].astype(np.float32)
             a = y / (np.abs(y).max() + 1e-9) * float(np.abs(a).max())
         if fx and fx.get("robot"):
