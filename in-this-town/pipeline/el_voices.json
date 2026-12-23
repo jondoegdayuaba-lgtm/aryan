@@ -1,0 +1,87 @@
+{
+ "model": "eleven_v3",
+ "notes": "Voices for TTS_ENGINE=elevenlabs. eleven_v3 reads audio tags in the text ([excited], [whispers], [laughs], [sighs], [gasps], [shouting], [nervous], [sad], [curious], [giggles], [sarcastic]) and acts the line. stability: 0.0 creative (most emotional), 0.5 natural, 1.0 robust. fx (optional): a praat pitch change {formant, median, range} applied after, e.g. to make a young adult voice into a kid. tempo: speed the voice up (or down) after, pitch kept.",
+ "roles": {
+  "default": {
+   "stability": 0.5,
+   "similarity": 0.8,
+   "style": 0.4,
+   "speed": 1.0
+  },
+  "narrator": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "name": "Liam",
+   "stability": 0.5,
+   "tempo": 1.1
+  },
+  "kid_boy": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "name": "Liam",
+   "fx": {
+    "formant": 1.1,
+    "median": 230,
+    "range": 1.2
+   }
+  },
+  "kid_boy2": {
+   "voice_id": "bIHbv24MWmeRgasZH58o",
+   "name": "Will",
+   "fx": {
+    "formant": 1.1,
+    "median": 225,
+    "range": 1.2
+   }
+  },
+  "kid_girl": {
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "name": "Jessica",
+   "fx": {
+    "formant": 1.08,
+    "median": 310,
+    "range": 1.2
+   }
+  },
+  "toddler": {
+   "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+   "name": "Lily",
+   "fx": {
+    "formant": 1.15,
+    "median": 380,
+    "range": 1.3
+   }
+  },
+  "teen": {
+   "voice_id": "bIHbv24MWmeRgasZH58o",
+   "name": "Will"
+  },
+  "woman": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "name": "Sarah"
+  },
+  "old_woman": {
+   "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+   "name": "Laura",
+   "fx": {
+    "formant": 0.98,
+    "median": 190,
+    "range": 1.1
+   }
+  },
+  "man": {
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "name": "Brian"
+  },
+  "dad": {
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "name": "Eric"
+  },
+  "old_man": {
+   "voice_id": "pqHfZKP75CvOlQylNhV4",
+   "name": "Bill"
+  },
+  "mayor": {
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "name": "George"
+  }
+ }
+}

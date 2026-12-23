@@ -413,6 +413,9 @@ fx = reverb(sfx.buf[:n], wet=0.14, length=1.2, decay=3.4)[:n]
 am = amb.buf[:n]
 bed = mus * 0.55 + am * 0.6
 out = bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.9 + to_st(vo, 0) * 0.92
+if os.environ.get('STEMS'):
+    sf.write(f"{B}/stem_bed.wav", (bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 0.9).astype(np.float32), SR)
+    sf.write(f'{B}/stem_vo.wav', (to_st(vo, 0) * 0.92).astype(np.float32), SR)
 out = master(out, 0.97)
 fo = secs(0.6)
 out[-fo:] *= np.linspace(1, 0, fo)[:, None]

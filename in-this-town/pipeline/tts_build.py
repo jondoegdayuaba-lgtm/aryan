@@ -203,16 +203,24 @@ def el_role(voice, fx):
     return "man"
 
 
-def el_synth(text, speed, voice, fx, role=None):
-    """(audio at SR, word start offsets in s) for one line"""
-    import base64, hashlib, urllib.request
+TAG = re.compile(r"\[[^\]]*\]")
+
+
+def el_synth(text, speed, voice, fx, role=None, settings=None):
+    """(audio at SR, word start offsets in s) for one line. `text` may carry eleven_v3 audio tags ([excited],
+    [whispers], [laughs] ...): they are acted, not spoken, and they get no caption word."""
+    import base64, hashlib, urllib.request, urllib.error
     cfg = el_cfg()
     role = role or el_role(voice, fx)
-    r = {**cfg["roles"]["default"], **cfg["roles"][role]}
+    r = {**cfg["roles"]["default"], **cfg["roles"][role], **(settings or {})}
     model = r.get("model", cfg.get("model", "eleven_multilingual_v2"))
     vs = {"stability": r.get("stability", 0.4), "similarity_boost": r.get("similarity", 0.8), "style": r.get("style", 0.35),
-          "use_speaker_boost": True, "speed": float(min(1.2, max(0.7, speed * r.get("speed", 1.0))))}
+          "use_speaker_boost": True}
+    if model != "eleven_v3":
+        vs["speed"] = float(min(1.2, max(0.7, speed * r.get("speed", 1.0))))
     body = {"text": text, "model_id": model, "voice_settings": vs}
+    if r.get("seed") is not None:
+        body["seed"] = int(r["seed"])
     key = hashlib.sha1(json.dumps([r["voice_id"], body], sort_keys=True).encode()).hexdigest()[:20]
     cdir = os.path.join(OUT, "el_cache"); os.makedirs(cdir, exist_ok=True)
     cpath = os.path.join(cdir, key + ".json")
@@ -226,7 +234,7 @@ def el_synth(text, speed, voice, fx, role=None):
         import time
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(req, timeout=120) as resp:
+                with urllib.request.urlopen(req, timeout=180) as resp:
                     d = json.loads(resp.read())
                 break
             except urllib.error.HTTPError as e:
@@ -238,15 +246,23 @@ def el_synth(text, speed, voice, fx, role=None):
             json.dump(d, f)
     pcm = np.frombuffer(base64.b64decode(d["audio_base64"]), dtype="<i2").astype(np.float32) / 32768.0
     al = d.get("alignment") or d.get("normalized_alignment")
-    chars, st = al["characters"], al["character_start_times_seconds"]
-    # word starts: the first character of each space-separated word
-    starts, i = [], 0
-    joined = "".join(chars)
-    for w in text.split():
-        j = joined.find(w[0], i) if w else i
-        j = i if j < 0 else j
-        starts.append(float(st[min(j, len(st) - 1)]))
-        i = j + len(w)
+    words = TAG.sub(" ", text).split()
+    starts = None
+    if al and al.get("characters"):
+        chars, st = al["characters"], al["character_start_times_seconds"]
+        joined = "".join(chars)
+        # the spoken words: the text with its [tags] blanked out (same length, so positions still match)
+        spoken = TAG.sub(lambda m: " " * len(m.group(0)), text)
+        if len(joined) == len(text):
+            starts = [float(st[m.start()]) for m in re.finditer(r"\S+", spoken)]
+        else:   # the alignment's characters differ from the input: find each word in order
+            starts, i = [], 0
+            for w in words:
+                j = joined.find(w, i)
+                j = joined.find(w[0], i) if j < 0 else j
+                j = i if j < 0 else j
+                starts.append(float(st[min(j, len(st) - 1)]))
+                i = j + len(w)
     # trim leading/trailing silence a little so lines join as tightly as Kokoro's
     env = np.abs(pcm)
     nz = np.nonzero(env > env.max() * 0.02)[0]
@@ -254,9 +270,27 @@ def el_synth(text, speed, voice, fx, role=None):
     tail = min(len(pcm), int(nz[-1]) + int(0.12 * SR)) if len(nz) else len(pcm)
     pcm = pcm[lead:tail]
     off = lead / SR
-    starts = [max(0.0, s - off) for s in starts]
+    if starts is None or len(starts) != len(words):
+        ts = align(pcm, 0.0, len(pcm) / SR, " ".join(words))
+        starts = ts if ts is not None else [len(pcm) / SR * i / max(1, len(words)) for i in range(len(words))]
+    else:
+        starts = [max(0.0, s - off) for s in starts]
     for k in range(1, len(starts)):
         starts[k] = max(starts[k], starts[k - 1] + 0.06)
+    if r.get("tempo") and abs(r["tempo"] - 1) > 1e-3:   # faster or slower, same pitch
+        import parselmouth
+        from parselmouth.praat import call
+        snd = parselmouth.Sound(pcm.astype(np.float64), sampling_frequency=SR)
+        y = call(snd, "Lengthen (overlap-add)", 75, 600, 1.0 / r["tempo"]).values[0]
+        pcm = y.astype(np.float32)
+        starts = [s_ / r["tempo"] for s_ in starts]
+    if r.get("fx"):
+        import parselmouth
+        from parselmouth.praat import call
+        f_ = r["fx"]
+        snd = parselmouth.Sound(pcm.astype(np.float64), sampling_frequency=SR)
+        y = call(snd, "Change gender", 75, 600, f_.get("formant", 1.0), f_["median"], f_.get("range", 1.0), 1.0).values[0]
+        pcm = y[: len(pcm)].astype(np.float32)
     pcm = pcm / (np.abs(pcm).max() + 1e-9) * 0.89
     return pcm.astype(np.float32), starts
 
@@ -375,8 +409,9 @@ def main():
             emo = (float(opt.get("pitch", 0.0)), float(opt.get("range", 1.0)))
         words = text.split()
         if ENGINE == "elevenlabs":
-            full, starts = el_synth(opt.get("el_text", text), speed, voice, fx, opt.get("el_role"))
-            if opt.get("el_text"):   # spoken text differs from the caption text (a stage direction): spread the captions
+            el_text = opt.get("el_text", text)
+            full, starts = el_synth(el_text, speed, voice, fx, opt.get("el_role"), opt.get("el"))
+            if len(TAG.sub(" ", el_text).split()) != len(words):   # spoken words differ from the captions: spread them
                 starts = [len(full) / SR * i / len(words) for i in range(len(words))]
             if fx and fx.get("robot"):
                 full = synth_fx_only(full, fx)
