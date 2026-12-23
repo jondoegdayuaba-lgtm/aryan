@@ -472,14 +472,16 @@
    "emoji": "🖍️",
    "ep_folder": "drawings",
    "file": "part31-rubys-drawings.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/b18ee3cbe317167d156c441b34b6e83115b072af/in-this-town/part31-rubys-drawings.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/43252a3fa8d18c9502c9be5ce7eb6c309076102b/in-this-town/part31-rubys-drawings.mp4",
    "yt_title": "In This Town, everything you draw comes to life 🖍️ (Part 31) #roblox #shorts",
    "description": "In this town, everything you draw comes to life... until sunset. Tyler drew a perfect T-rex, and it ate the whole Art Fair. Then my little sister Ruby drew a really bad one. 🖍️🦖\n\n#inthistown #roblox #story #animation #viral #shorts",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
    "genre": "comedy/heartfelt",
    "upload_date": "2027-01-21",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "hook": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 32,
