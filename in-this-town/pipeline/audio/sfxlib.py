@@ -28,6 +28,8 @@ def env_adsr(n, a=0.01, d=0.1, s=0.7, r=0.2):
 def fade(x, fi=0.01, fo=0.05):
     x = x.copy()
     a, b = secs(fi), secs(fo)
+    if a + b > len(x):   # a sound squeezed shorter than its fades (tighter narration): shrink the fades to fit
+        k = len(x) / max(1, a + b); a, b = int(a * k), int(b * k)
     if a: x[:a] *= np.linspace(0, 1, a)
     if b: x[-b:] *= np.linspace(1, 0, b)
     return x
