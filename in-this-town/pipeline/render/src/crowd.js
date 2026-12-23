@@ -59,7 +59,7 @@ export class Crowd {
     this.look = look;
     this.update(0, {});
   }
-  // mode: 'idle' | 'cheer' | 'laugh' | 'gasp' | 'point' | 'lean' | 'walk'
+  // mode: 'idle' | 'cheer' | 'laugh' | 'gasp' | 'point' | 'clap' | 'walk', or a function of the person giving one
   // look: [x, z] everyone faces; face: expression (one of faces) or null for the random mix; vis: 0..1 keep fraction
   update(T, { mode = 'idle', look = this.look, face = null, faceMix = null, lean = 0, walk = null, keep = null } = {}) {
     const P = this._p, L = this._l, M = this._m, q = this._q, e = this._e, v = this._v, sc = this._s;
@@ -85,12 +85,13 @@ export class Crowd {
       if (look) ry = Math.atan2(look[0] - p.x, look[1] - p.z) + Math.sin(p.ph * 3) * 0.12;
       let bob = 0, armL = 0, armR = 0, armLz = 0, armRz = 0, headX = Math.sin(t * 0.6) * 0.06, headY = Math.sin(t * 0.45) * 0.15, legA = 0, lz = 0;
       let px = p.x, pz = p.z;
-      if (mode === 'cheer') { bob = Math.abs(Math.sin(t * 6.5)) * 0.45; armL = -2.8 + Math.sin(t * 6.5) * 0.3; armR = -2.8 + Math.sin(t * 6.5 + 1) * 0.3; armLz = -0.35; armRz = 0.35; }
-      else if (mode === 'laugh') { bob = Math.abs(Math.sin(t * 9)) * 0.22; lz = Math.sin(t * 9) * 0.1; armL = -0.4; armR = -0.4; armLz = 0.45; armRz = -0.45; headX = -0.25; }
-      else if (mode === 'gasp') { armL = -1.6; armR = -1.6; armLz = 0.5; armRz = -0.5; headX = -0.08; }
-      else if (mode === 'point') { armR = -1.5 + Math.sin(t * 5) * 0.08; }
-      else if (mode === 'clap') { armL = -1.2; armR = -1.2; armLz = 0.75 + Math.sin(t * 14) * 0.2; armRz = -0.75 - Math.sin(t * 14) * 0.2; bob = Math.abs(Math.sin(t * 7)) * 0.1; }
-      else if (mode === 'walk' && walk) { const d = walk(p, T); px = d[0]; pz = d[1]; ry = d[2]; legA = Math.sin(T * 7 + p.ph) * 0.6; armL = -legA * 0.8; armR = legA * 0.8; bob = Math.abs(Math.cos(T * 7 + p.ph)) * 0.15; }
+      const md = typeof mode === 'function' ? mode(p) : mode;   // a mode per person
+      if (md === 'cheer') { bob = Math.abs(Math.sin(t * 6.5)) * 0.45; armL = -2.8 + Math.sin(t * 6.5) * 0.3; armR = -2.8 + Math.sin(t * 6.5 + 1) * 0.3; armLz = -0.35; armRz = 0.35; }
+      else if (md === 'laugh') { bob = Math.abs(Math.sin(t * 9)) * 0.22; lz = Math.sin(t * 9) * 0.1; armL = -0.4; armR = -0.4; armLz = 0.45; armRz = -0.45; headX = -0.25; }
+      else if (md === 'gasp') { armL = -1.6; armR = -1.6; armLz = 0.5; armRz = -0.5; headX = -0.08; }
+      else if (md === 'point') { armR = -1.5 + Math.sin(t * 5) * 0.08; }
+      else if (md === 'clap') { armL = -1.2; armR = -1.2; armLz = 0.75 + Math.sin(t * 14) * 0.2; armRz = -0.75 - Math.sin(t * 14) * 0.2; bob = Math.abs(Math.sin(t * 7)) * 0.1; }
+      else if (md === 'walk' && walk) { const d = walk(p, T); px = d[0]; pz = d[1]; ry = d[2]; legA = Math.sin(T * 7 + p.ph) * 0.6; armL = -legA * 0.8; armR = legA * 0.8; bob = Math.abs(Math.cos(T * 7 + p.ph)) * 0.15; }
       else { armL = Math.sin(t * 0.9) * 0.06; armR = -Math.sin(t * 0.8) * 0.06; }
       // person matrix
       e.set(lean, ry, lz); q.setFromEuler(e);
