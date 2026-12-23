@@ -233,10 +233,16 @@ window.renderFrame = (T, quality = 0.9) => {
   };
   if (shot.split) {
     // split screen: each half is its own scene; the middle band of a full-height render fills each half
+    const only = params.get('half');   // debug: ?half=0|1 shows one half as a full frame
     shot.split.forEach((h, k) => {
+      if (only !== null && +only !== k) return;
       draw(getSet(h.set), h.run, h.fx || shot.fx);
-      const c = renderer.domElement, sh = c.height / 2;
-      octx.drawImage(c, 0, c.height / 4, c.width, sh, 0, k * H / 2, W, H / 2);
+      const c = renderer.domElement, cy = h.cy ?? 0.5;   // cy: where the band is centred
+      // zoom: a slow push-in on the band, h.zoom = [t0, t1, from, to] (keeps a held frame alive)
+      const z = h.zoom ? h.zoom[2] + (h.zoom[3] - h.zoom[2]) * Math.min(1, Math.max(0, (T - h.zoom[0]) / (h.zoom[1] - h.zoom[0]))) : 1;
+      const sw = c.width / z, sh = c.height / 2 / z;
+      if (only !== null) octx.drawImage(c, 0, 0, W, H);
+      else octx.drawImage(c, (c.width - sw) / 2, c.height * cy - sh / 2, sw, sh, 0, k * H / 2, W, H / 2);
     });
   } else {
     draw(S, shot.run, shot.fx);

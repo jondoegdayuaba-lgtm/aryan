@@ -1,0 +1,70 @@
+"""Pick what to post next on one platform, rotating the three series, and print its payload.
+
+Usage: python3 in-this-town/next_post.py <tiktok|youtube|instagram> < posted.json
+posted.json: a JSON list of the captions / titles already on that account (and its successful posts from the action
+history), NEWEST FIRST. Only items with a marker count:
+  "(Part 12)" -> In This Town part 12;  "(Would You Rather #3)" -> wyr 3;  "(POV #2)" -> pov 2.
+Rotation (the user, Dec 23: "make a equal amount of each"): after In This Town comes Would You Rather, then POV, then
+In This Town again. If the series whose turn it is has nothing ready, the next one in that order goes instead.
+Within a series, the lowest number not posted yet goes first (In This Town on Instagram counts from Part 13).
+An In This Town part from 15 up waits until it has its ElevenLabs voice ("voice": "elevenlabs").
+Prints the payload JSON (as post_payload.py does), or {"none": true, ...} if nothing is ready.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+platform = sys.argv[1]
+posted = json.load(sys.stdin) if not sys.stdin.isatty() else []
+d = json.load(open(os.path.join(HERE, 'episodes.json')))
+
+ORDER = ['itt', 'wyr', 'pov']
+PAT = {'itt': re.compile(r'part\s*0*(\d+)\)?', re.I),
+       'wyr': re.compile(r'would you rather\s*#\s*(\d+)', re.I),
+       'pov': re.compile(r'\bpov\s*#\s*(\d+)', re.I)}
+
+
+def series_of(text):
+    for s in ('wyr', 'pov', 'itt'):   # the new series first: their captions never say "Part"
+        m = PAT[s].search(text or '')
+        if m:
+            return s, int(m.group(1))
+    return None
+
+
+have = {s: set() for s in ORDER}
+last = None
+for text in posted:
+    hit = series_of(text)
+    if hit:
+        have[hit[0]].add(hit[1])
+        if last is None:
+            last = hit[0]
+
+ready = {'itt': [], 'wyr': [], 'pov': []}
+start = 13 if platform == 'instagram' else 1
+for e in d['episodes']:
+    if e['part'] >= start and e['part'] not in have['itt'] and (e['part'] < 15 or e.get('voice') == 'elevenlabs'):
+        ready['itt'].append(e['part'])
+for e in d.get('shorts', []):
+    if e['number'] not in have[e['series']] and e.get('url'):
+        ready[e['series']].append(e['number'])
+
+nxt = ORDER[(ORDER.index(last) + 1) % 3] if last else 'itt'
+for k in range(3):
+    s = ORDER[(ORDER.index(nxt) + k) % 3]
+    if ready[s]:
+        n = min(ready[s])
+        arg = str(n) if s == 'itt' else f'{s}{n}'
+        out = subprocess.run([sys.executable, os.path.join(HERE, 'post_payload.py'), platform, arg],
+                             capture_output=True, text=True, check=True).stdout
+        p = json.loads(out)
+        p['series'] = s
+        p['turn_was'] = nxt
+        print(json.dumps(p, indent=1, ensure_ascii=False))
+        sys.exit(0)
+held = [e['part'] for e in d['episodes'] if e['part'] >= 15 and e['part'] not in have['itt'] and e.get('voice') != 'elevenlabs']
+print(json.dumps({'none': True, 'waiting_for_new_voice': held[:5]}))
