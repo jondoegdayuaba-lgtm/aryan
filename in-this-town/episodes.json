@@ -219,14 +219,15 @@
    "emoji": "🍞",
    "ep_folder": "toaster",
    "file": "part16-the-toaster-robot.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/1103670f7ffbe7f4cc56c118226f1cfc6d73b4ba/in-this-town/part16-the-toaster-robot.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/bf0bf65f1e707db22bfef0dce1c2a85de1ab0e69/in-this-town/part16-the-toaster-robot.mp4",
    "yt_title": "In This Town, every kid gets a robot 🤖 (Part 16) #roblox #shorts",
    "description": "In this town, every kid gets a robot on their tenth birthday. Jake's can fly. Brad's is the size of a house. Mine? Grandpa built it in his garage... out of a toaster. 🍞🤖",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
    "genre": "heartfelt/funny",
    "upload_date": "2027-01-06",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 17,
