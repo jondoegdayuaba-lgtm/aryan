@@ -506,14 +506,16 @@
    "emoji": "🗺️",
    "ep_folder": "map",
    "file": "part33-the-blank-map.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/f8afadbc23350b6f4a46c54f7d3d3247e66be919/in-this-town/part33-the-blank-map.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/1bcd51f2932b952c8bbb068b0d9c7be0793aeb6a/in-this-town/part33-the-blank-map.mp4",
    "yt_title": "In This Town, on your 10th birthday a treasure map falls from the sky 🗺️ (Part 33) #roblox #shorts",
    "description": "In this town, on your tenth birthday, a treasure map falls out of the sky. My sister's led to a golden yo-yo. Tyler's led to a chest full of candy. Mine was blank... 🗺️\n\n#inthistown #roblox #story #animation #viral #shorts",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
    "genre": "adventure/heartfelt",
    "upload_date": "2027-01-23",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "hook": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 34,
