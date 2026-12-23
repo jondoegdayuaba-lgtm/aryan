@@ -214,7 +214,7 @@ window.renderFrame = (T, quality = 0.9) => {
   const end = i + 1 < SHOTS.length ? SHOTS[i + 1].start : TL.duration;
   const t = T - shot.start, u = Math.min(1, Math.max(0, t / (end - shot.start)));
   const S = getSet(shot.set);
-  for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); }
+  for (const c of Object.values(S.chars)) { c.root.visible = false; c.root.scale.setScalar(c.o.scale); c.root.rotation.set(0, 0, 0); if (c._ghosted) c.ghost(0); }
   const fx = { ...shot.fx, fade: 0, flash: 0 };
   shot.run(T, t, u, S, camera, fx);
   if (GRADE) GRADE(fx, shot, T);

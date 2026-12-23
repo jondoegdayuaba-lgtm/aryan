@@ -134,8 +134,8 @@ export class Pet {
     }
     // collar + tag
     if (O.collar) {
-      box(neck, 1.5, 0.3, 1.3, O.collar, 0, 0.25, 0.2, { r: 0.12 });
-      if (O.tag) { const tg = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 16), mat(O.tag, { metalness: 0.7, roughness: 0.25 })); tg.rotation.x = Math.PI / 2; tg.position.set(0, -0.05, 0.88); neck.add(tg); }
+      box(neck, 1.5, 0.3, 1.3, O.collar, 0, 0.25, 0.2, { r: 0.12 }).userData.keep = true;   // the collar and tag stay when a pet turns invisible
+      if (O.tag) { const tg = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 16), mat(O.tag, { metalness: 0.7, roughness: 0.25 })); tg.rotation.x = Math.PI / 2; tg.position.set(0, -0.05, 0.88); tg.userData.keep = true; neck.add(tg); }
     }
     // a held item goes here (ball, paper...)
     this.mouth = new THREE.Group(); this.mouth.position.set(0, -0.55, 1.35); head.add(this.mouth);
@@ -176,6 +176,23 @@ export class Pet {
     return this;
   }
   at(x, y, z, ry = 0) { this.root.position.set(x, y, z); this.root.rotation.set(0, ry, 0); return this; }
+  // turning invisible (Part 28): k = 0 seen .. 1 gone; the collar and tag stay
+  ghost(k = 1, floor = 0.04) {
+    this._ghosted = k > 0;
+    this.root.traverse((o) => {
+      if (!o.isMesh || o.userData.keep) return;
+      const u = o.userData;
+      if (!u.m0) { u.m0 = o.material; u.cs0 = o.castShadow; }
+      if (k <= 0.001) { o.material = u.m0; o.castShadow = u.cs0; o.visible = true; return; }
+      if (!u.gm) { u.gm = u.m0.clone(); u.gm.transparent = true; u.gm.depthWrite = false; }
+      const g = u.gm;
+      if (g.map !== u.m0.map) { g.map = u.m0.map; g.needsUpdate = true; }
+      const op = 1 - (1 - floor) * Math.min(1, k);
+      g.opacity = op; if (u.m0.alphaTest) g.alphaTest = u.m0.alphaTest * op;
+      o.material = g; o.castShadow = u.cs0 && k < 0.5; o.visible = op > 0.004;
+    });
+    return this;
+  }
 }
 
 // a round little hamster (about 1.2 units long before scaling); faces +z

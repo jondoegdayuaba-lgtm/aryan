@@ -64,6 +64,16 @@ function drawFace(g, W, expr, glowLayer) {
     angry: { eyes: 'narrow', brows: 'angry', mouth: 'o', blush: false },
     furious: { eyes: 'narrow', brows: 'angry', mouth: 'scream', blush: false },
     chew: { eyes: 'happyClosed', brows: 'up', mouth: 'chew', blush: true },
+    tired: { eyes: 'droop', brows: 'worried', mouth: 'flatSmall', blush: false, bags: true },
+    tiredSmile: { eyes: 'droop', brows: 'up', mouth: 'smallSmile', blush: true, bags: true },
+    tiredCry: { eyes: 'closed', brows: 'worried', mouth: 'wavy', blush: true, tears: true, bags: true },
+    sleepy: { eyes: 'halfLid', brows: 'relaxed', mouth: 'smallSmile', blush: true },
+    sleepyYawn: { eyes: 'halfLid', brows: 'relaxed', mouth: 'o', blush: true },
+    tiredTalk: { eyes: 'droop', brows: 'worried', mouth: 'open', blush: false, bags: true },
+    tiredShh: { eyes: 'droop', brows: 'worried', mouth: 'tinyO', blush: false, bags: true },
+    sleepSmile: { eyes: 'closed', brows: 'relaxed', mouth: 'smallSmile', blush: true },
+    sleepBags: { eyes: 'closed', brows: 'relaxed', mouth: 'tinyO', blush: false, bags: true },
+    holdIn: { eyes: 'wide', brows: 'worried', mouth: 'flatSmall', blush: true, blushBig: true, sweat: true },
   }[expr];
   const E = { ...E0, px: px || E0.px || 0, py };
   const ink = '#1c1a24';
@@ -212,6 +222,10 @@ function drawFace(g, W, expr, glowLayer) {
     g.beginPath(); g.ellipse(395, 440, 20, 12, -0.3, 0, Math.PI * 2); g.fill();
     g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.ellipse(170, 410, 8, 4, 0.3, 0, Math.PI * 2); g.fill();
   }
+  if (E.bags) {
+    g.strokeStyle = 'rgba(120,80,160,0.75)'; g.lineWidth = 9;
+    for (const x of [lx, rx]) { g.beginPath(); g.arc(x, ey + 26, 34, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); g.beginPath(); g.arc(x, ey + 42, 28, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); }
+  }
   if (E.tears) {
     g.fillStyle = 'rgba(90,180,255,0.9)';
     for (const x of [lx, rx]) {
@@ -328,6 +342,7 @@ export class Character {
         this.bx(hip, 1.02, 0.42, 1.12, O.shoes, 0, -1.79, 0.05, { r: 0.12 });
         this.bx(hip, 1.04, 0.1, 1.14, O.sole, 0, -1.96, 0.05, { r: 0.04 });
       }
+      hip.children.slice(1).forEach((m) => { m.userData.keep = true; m.userData.shoe = true; }); // shoes stay when you turn invisible
       body.add(hip);
     }
     // torso (pivot at hips)
@@ -409,6 +424,7 @@ export class Character {
     }
     if (O.beard) this.bx(head, 1.2, 0.5, 0.3, O.beard, 0, 0.22, 0.5, { r: 0.12 });
     this.buildHair(O.hairStyle, O.hair);
+    const nHat = head.children.length;
     if (O.hat === 'paper') {
       this.bx(head, 1.5, 0.55, 1.1, 0xffffff, 0, 1.6, 0, { r: 0.08 });
       this.bx(head, 1.52, 0.14, 1.12, O.hatColor ?? 0xd94a3d, 0, 1.47, 0, { r: 0.04 });
@@ -458,6 +474,7 @@ export class Character {
       }
       this.bx(head, 0.16, 0.05, 0.05, 0x151515, 0, 0.72, 0.64, gm);
     }
+    head.children.slice(nHat).forEach((m) => m.traverse((q) => (q.userData.keep = true))); // hats and glasses stay too
     root.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   }
 
@@ -577,6 +594,40 @@ export class Character {
   }
 
   at(x, y, z, ry = 0) { this.root.position.set(x, y, z); this.root.rotation.set(0, ry, 0); return this; }
+
+  // Turning invisible (Part 28): k = 0 seen .. 1 gone. parts = {legs, arms, body, head, shoes} fades parts on their
+  // own (any part left out uses k). Meshes marked userData.keep (shoes, hats, glasses, a backpack) stay, except
+  // that the shoes go too when parts names them; floor is the faint shimmer left of a gone body.
+  ghost(k = 1, parts = null, floor = 0.04) {
+    this._ghosted = k > 0 || !!parts;
+    const partOf = (o) => {
+      for (let q = o; q && q !== this.root; q = q.parent) {
+        if (q === this.hipL || q === this.hipR) return 'legs';
+        if (q === this.shL || q === this.shR) return 'arms';
+        if (q === this.head) return 'head';
+      }
+      return 'body';
+    };
+    this.root.traverse((o) => {
+      if (!o.isMesh) return;
+      const u = o.userData;
+      if (u.keep && !(u.shoe && parts && parts.shoes !== undefined)) { if (u.m0 && o.material !== u.m0) { o.material = u.m0; o.castShadow = u.cs0; o.visible = true; } return; }
+      if (!u.m0) { u.m0 = o.material; u.cs0 = o.castShadow; u.part = u.shoe ? 'shoes' : partOf(o); }
+      const kk = Math.min(1, Math.max(0, parts ? (parts[u.part] ?? k) : k));
+      if (kk <= 0.001) { o.material = u.m0; o.castShadow = u.cs0; o.visible = true; return; }
+      if (!u.gm) { u.gm = u.m0.clone(); u.gm.transparent = true; u.gm.depthWrite = false; }
+      const g = u.gm, m0 = u.m0;
+      if (g.map !== m0.map || g.emissiveMap !== m0.emissiveMap) { g.map = m0.map; g.emissiveMap = m0.emissiveMap; g.needsUpdate = true; }
+      g.emissiveIntensity = m0.emissiveIntensity;
+      const op = 1 - (1 - floor) * kk;
+      g.opacity = op;
+      if (m0.alphaTest) g.alphaTest = m0.alphaTest * op;
+      o.material = g;
+      o.castShadow = u.cs0 && kk < 0.5;
+      o.visible = op > 0.004;
+    });
+    return this;
+  }
 }
 
 // Cast of the story.

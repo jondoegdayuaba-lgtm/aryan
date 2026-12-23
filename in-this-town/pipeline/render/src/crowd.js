@@ -91,6 +91,9 @@ export class Crowd {
       else if (md === 'gasp') { armL = -1.6; armR = -1.6; armLz = 0.5; armRz = -0.5; headX = -0.08; }
       else if (md === 'point') { armR = -1.5 + Math.sin(t * 5) * 0.08; }
       else if (md === 'clap') { armL = -1.2; armR = -1.2; armLz = 0.75 + Math.sin(t * 14) * 0.2; armRz = -0.75 - Math.sin(t * 14) * 0.2; bob = Math.abs(Math.sin(t * 7)) * 0.1; }
+      else if (md === 'sleep') { const b = Math.sin(t * 1.6); headX = 0.62 + b * 0.04; headY = Math.sin(p.ph * 5) * 0.35; lz = Math.sin(p.ph * 7) * 0.12; armL = 0.05; armR = 0.05; armLz = 0.12; armRz = -0.12; bob = -0.12 + b * 0.03; }
+      else if (md === 'yawn') { armL = -2.9; armR = -2.9; armLz = -0.25; armRz = 0.25; headX = -0.3; }
+      else if (md === 'coffee') { armR = -1.9 + Math.max(0, Math.sin(t * 0.9)) * -0.5; armRz = 0.45; headX = -0.1 - Math.max(0, Math.sin(t * 0.9)) * 0.3; }
       else if (md === 'walk' && walk) { const d = walk(p, T); px = d[0]; pz = d[1]; ry = d[2]; legA = Math.sin(T * 7 + p.ph) * 0.6; armL = -legA * 0.8; armR = legA * 0.8; bob = Math.abs(Math.cos(T * 7 + p.ph)) * 0.15; }
       else { armL = Math.sin(t * 0.9) * 0.06; armR = -Math.sin(t * 0.8) * 0.06; }
       // person matrix
