@@ -54,7 +54,7 @@ export function buildShots(TL) {
   const pin = (text, t0 = null) => (T) => ({ icon: '📍', text, pop: t0 != null && T >= t0 && T - t0 < 1 ? T - t0 : null });
   const CHEER = (T, ph = 0, x = {}) => ({ armR: [-2.7 + Math.sin(T * 9 + ph) * 0.2, 0, 0.42], armL: [-2.7 + Math.sin(T * 9 + ph + 1) * 0.2, 0, -0.42], bob: Math.abs(Math.sin(T * 7 + ph)) * 0.3, ...x });
   const SIT = (x = {}) => ({ sit: true, armL: [-0.55, 0, 0.12], armR: [-0.55, 0, -0.12], ...x });
-  const R = (S, T) => { S.reset(); S.tick(T); };
+  const R = (S, T) => { S.reset(); S.tick(T); if (S.bunt) S.bunt.visible = true; };
   const fore = (S, c, d, dy = 0, side = 0, up = 0.45) => { const h = S.headAt(c, up, 0), ry = c.root.rotation.y; return [h[0] + Math.sin(ry) * d + Math.cos(ry) * side, h[1] + dy, h[2] + Math.cos(ry) * d - Math.sin(ry) * side]; };
   const head = (S, c, up = 0.45) => S.headAt(c, up, 0);
   const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -517,9 +517,10 @@ export function buildShots(TL) {
     R(S, T); S.sunAt(FX, FZ - 10);
     S.crowdDo(T, 'cheer');
     const [bz, top] = S.BLEACH(0);
-    S.put(S.dad, DADSEAT[0], bz - 0.3, 0, { armR: [-2.9 + Math.sin(T * 8) * 0.15, 0, -0.1], armL: [-0.4, 0, -0.2], bob: Math.abs(Math.sin(T * 7)) * 0.25 }, 'laugh', top); S.finger.visible = true;
+    S.put(S.dad, DADSEAT[0], bz - 0.3, 0, CHEER(T, 1), 'laugh', top); S.finger.visible = true;   // cheering like Mom, foam finger up
     S.put(S.mom, DADSEAT[0] + 2.4, bz - 0.3, -0.1, CHEER(T, 2), 'hugeGrin', top);
-    cam(C, T, u, [DADSEAT[0] + 0.6, top + 1.8, bz + 10.5], [DADSEAT[0] + 0.6, top + 1.8, bz + 9.6], [DADSEAT[0] + 1.0, top + 2.6, bz], null, 46, 0.012);
+    S.bunt.visible = false;   // the bunting hangs right across their faces from here
+    cam(C, T, u, [DADSEAT[0] - 3.6, top + 3.9, bz + 9.4], [DADSEAT[0] - 3.2, top + 3.8, bz + 8.7], [DADSEAT[0] + 0.9, top + 3.5, bz - 0.3], null, 44, 0.012);
   }, { chip: 'DAD: SANDALS TODAY 😂' });
   // 35. "We won anyway.": the shot, the net bulges, GOAL; the team piles on me; confetti
   const tKick = ls('l16') + 0.02;

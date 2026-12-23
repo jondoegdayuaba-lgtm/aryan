@@ -53,7 +53,7 @@ LINES = [
     ("l21", "On the next picture day, Theo had the biggest smile in the whole yearbook.", 0.55, {"range": 1.3, "pitch": 0.2, "el_text": "[proudly] On the next picture day, Theo had the biggest smile in the whole yearbook!"}),
     ("l22", "And when the big kid tried to scare him again...", 0.45, {"range": 1.2, "el_text": "[mischievously] And when the big kid tried to scare him again..."}),
     ("k2", "Boo!", 0.2, {**BULLY, "el_text": "[smugly] Boo!"}),
-    ("th4", "BOO!", 0.25, {**THEO_BOO, "el_text": "[shouting] BOO!"}),
+    ("th4", "BOO!", 0.25, {"hold": 0.45, **THEO_BOO, "el_text": "[shouting] BOO!"}),
     ("l23", "Who's Ghost Boy now?", 0.5, {"range": 1.4, "pitch": 0.4, "el_text": "[laughing] Who's Ghost Boy now?"}),
 ]
 

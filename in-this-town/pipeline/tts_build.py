@@ -495,6 +495,7 @@ def main():
     blocks, joined = el_blocks(LINES) if ENGINE == "elevenlabs" and os.environ.get("EL_BLOCKS") else ({}, set())
     for lid, text, pause, opt in LINES:
         cursor += 0.0 if lid in joined else pause * pause_scale
+        cursor += opt.get("hold", 0.0)   # hold: silence the picture needs (a wordless shot), never scaled or joined away
         if opt.get("kind") == "sfx":
             n, gap = opt["knocks"], opt["gap"]
             words = text.split()

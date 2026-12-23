@@ -28,7 +28,7 @@ LINES = [
     ("l04", "So I built one. Mom's laundry basket, my skateboard, and a pizza box for a spoiler.", 0.5, {"range": 1.3, "pitch": 0.2, "el_text": "[giggles] So I built one. Mom's laundry basket, my skateboard, and a pizza box for a spoiler!"}),
     ("l05", "Chad's kart had rockets.", 0.5, {"range": 1.1, "speed": 0.94, "el_text": "[nervously] Chad's kart had rockets."}),
     ("c1", "Nice basket, loser.", 0.25, {**CHAD, "el_text": "[mocking] Nice basket, loser."}),
-    ("a0", "Three! Two! One! GO!", 0.45, {**ANNOUNCER, "el_text": "[shouting] Three! Two! One! GO!", "el_role": "mayor"}),
+    ("a0", "Three! Two! One! GO!", 0.45, {"hold": 0.5, **ANNOUNCER, "el_text": "[shouting] Three! Two! One! GO!", "el_role": "mayor"}),
     ("l06", "Chad blasted off. I... rolled.", 0.3, {"range": 1.2, "speed": 0.95, "el_text": "[excited] Chad blasted off. [deadpan] I... rolled."}),
     ("l07", "But the hill is really steep. And laundry baskets are really light.", 0.45, {"range": 1.35, "pitch": 0.3, "el_text": "[mischievously] But the hill is really steep. And laundry baskets are really light."}),
     ("l08", "I flew past the bakery. The mailman. A very confused cow.", 0.4, {"range": 1.4, "pitch": 0.3, "el_text": "[excited] I flew past the bakery. The mailman. [laughs] A very confused cow!"}),

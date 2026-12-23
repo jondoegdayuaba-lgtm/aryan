@@ -1407,7 +1407,7 @@ PT0 = ls('l14') - 0.08; tSee = w('l14', 3)   # from "pointed" to "NO!"
 tNo = w('r1', 0); tFz = tNo + 0.1
 tGig = w('l18', 2); tGo = w('l18', 5) - 0.05
 tClonk = tGo + 0.11; tLand = tJ + 6.26 + (tGo - tFz)
-HERO0 = ls('l19') - 0.08; FREE0 = ls('l20') - 0.12; BATH0 = w('l20', 8) - 0.1; tCup = w('l20', 10); tNo2 = w('r1b', 0)
+HERO0 = w('l19', 4) - 0.1; FREE0 = ls('l20') - 0.12; BATH0 = w('l20', 8) - 0.1; tCup = w('l20', 10); tNo2 = w('r1b', 0)
 NIGHT0 = ls('l21') - 0.12; tSam = w('r2', 0); tFav = w('l22', 4)
 tRock = w('l17', 13); tPil = w('l17', 20)
 

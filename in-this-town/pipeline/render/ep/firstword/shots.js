@@ -659,7 +659,8 @@ export function buildShots(TL) {
     cam(C, T, u, [D1[0] + 11.0, 7.2, D1[2] + 9.5], [D1[0] + 10.2, 6.9, D1[2] + 8.8], [D1[0], 3.9, D1[2] + 0.6], null, 46, 0.01 + shake(T, tLand, 0.1, 0.4));
   }, { chip: 'POOF 🛏️' });
   // 43. "Her first word was no. She can stop anything.": Poppy, the hero of the park
-  add(ls('l19') - 0.08, 'town', DAY, (T, t, u, S, C) => {
+  // (Dad's pillow landing plays under "Her first word was..."; the cut to Poppy lands on "no")
+  add(w('l19', 4) - 0.1, 'town', DAY, (T, t, u, S, C) => {
     S.reset(); S.light(px, 0); truck(S, T);
     const sx = px - 3.5, sz = 23.0, ry = 0.15;
     stroll(S, sx, sz, ry, 'proud', { armL: [-2.6, 0, 0.4], armR: [-2.6, 0, -0.4] });

@@ -33,7 +33,7 @@ LINES = [
     ("l03", "The bus driver needs a lawnmower to get to work.", 0.4, {"range": 1.25, "el_text": "[giggles] The bus driver needs a lawnmower to get to work!"}),
     ("l04", "And on Mother's Day, you can't even see the houses.", 0.4, {"range": 1.3, "el_text": "[amazed] And on Mother's Day, you can't even see the houses!"}),
     ("l05", "Every yard on our street was full of flowers. Except one.", 0.5, {"range": 1.2, "el_text": "[playfully] Every yard on our street was full of flowers. [mischievously] Except one."}),
-    ("l06", "Mr. Grumble's.", 0.25, {"range": 1.1, "speed": 0.92, "el_text": "[whispers] Mr. Grumble's."}),
+    ("l06", "Mr. Grumble's.", 0.25, {"hold": 0.5, "range": 1.1, "speed": 0.92, "el_text": "[whispers] Mr. Grumble's."}),
     ("l07", "He had never said thank you. Not once. Not even to the mailman.", 0.45, {"range": 1.2, "el_text": "[deadpan] He had never said thank you. Not once. Not even to the mailman."}),
     ("m1", "Here's your mail, Mr. Grumble!", 0.3, {**MAIL, "el_text": "[cheerfully] Here's your mail, Mr. Grumble!", "el_role": "man"}),
     ("g1", "Hmph.", 0.25, {**GRUMBLE, "el_text": "[grumpy] Hmph."}),

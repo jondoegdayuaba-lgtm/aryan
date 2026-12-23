@@ -26,13 +26,13 @@ PRINCIPAL = ch("am_onyx", 0.97, 104, 0.92, 1.5, 1.25)
 
 LINES = [
     ("l01", "In this town, your shadow does whatever you secretly want to do.", 0.15, {"range": 1.3, "pitch": 0.3, "el_text": "[mischievously] In this town, your shadow does whatever you secretly want to do!"}),
-    ("l02", "My teacher, Mrs. Pratt, smiles all day long.", 0.5, {"range": 1.3, "pitch": 0.2, "el_text": "[cheerfully] My teacher, Mrs. Pratt, smiles all day long."}),
+    ("l02", "My teacher, Mrs. Pratt, smiles all day long.", 0.5, {"hold": 0.6, "range": 1.3, "pitch": 0.2, "el_text": "[cheerfully] My teacher, Mrs. Pratt, smiles all day long."}),
     ("p1", "Wonderful work, everyone!", 0.2, {**PRATT, "el_text": "[sweetly] Wonderful work, everyone!"}),
     ("l03", "Her shadow screams into a pillow.", 0.35, {"range": 1.25, "el_text": "[whispers] Her shadow screams into a pillow."}),
     ("l04", "My dad says he's on a diet. His shadow lives in the fridge.", 0.6, {"range": 1.3, "pitch": 0.2, "el_text": "[giggles] My dad says he's on a diet. [laughs] His shadow lives in the fridge!"}),
     ("l05", "And the mailman says he loves dogs. His shadow? Not so much.", 0.55, {"range": 1.3, "pitch": 0.2, "el_text": "[playfully] And the mailman says he loves dogs. [deadpan] His shadow? Not so much."}),
     ("l06", "Me? I'm the quiet kid. I never raise my hand. I never dance. Ever.", 0.8, {"range": 1.1, "speed": 0.95, "el_text": "[shyly] Me? I'm the quiet kid. I never raise my hand. I never dance. Ever."}),
-    ("l07", "But my shadow does. All. The. Time.", 0.5, {"range": 1.3, "pitch": 0.2, "el_text": "[excited] But my shadow does. All. The. Time!"}),
+    ("l07", "But my shadow does. All. The. Time.", 0.5, {"hold": 0.5, "range": 1.3, "pitch": 0.2, "el_text": "[excited] But my shadow does. All. The. Time!"}),
     ("l08", "In class. In the lunch line. In the middle of the spelling test.", 0.35, {"range": 1.3, "pitch": 0.2, "el_text": "[laughs] In class. In the lunch line. In the middle of the spelling test!"}),
     ("t0", "Dude, your shadow's doing the worm again!", 0.25, {**TYLER, "el_text": "[laughing] Dude, your shadow's doing the worm again!"}),
     ("l09", "Everybody could see what I wanted. Everybody except me.", 0.6, {"range": 1.1, "speed": 0.95, "el_text": "[sighs] Everybody could see what I wanted. Everybody except me."}),

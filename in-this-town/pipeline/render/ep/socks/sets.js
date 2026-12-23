@@ -1013,7 +1013,7 @@ function field(p, S) {
   const sb = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 4.8), S.scoreM); sb.position.set(cx + W / 2 + 8, 13.5, cz - 5.68); p.add(sb);
   S.setScore = (a, b) => { const t = scoreTex(a, b); if (S.scoreM.map !== t) { S.scoreM.map = t; S.scoreM.needsUpdate = true; } };
   K.signBoard(p, 'BIG GAME TODAY!', cx - 10, 7.6, bz - 7.2, 14, 1.6, { bg: '#ffd34d', fg: '#c0303a', border: '#e0453a' });
-  K.bunting(p, [cx - 15, 7.0, bz + 1.0], [cx + 15, 7.0, bz + 1.0], { n: 18, sag: 1.0 });
+  S.bunt = K.bunting(p, [cx - 15, 7.0, bz + 1.0], [cx + 15, 7.0, bz + 1.0], { n: 18, sag: 1.0 });
   S.ball = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14), new THREE.MeshStandardMaterial({ map: soccerTex(), roughness: 0.5 })); S.ball.castShadow = true; p.add(S.ball);
   S.ball.position.set(cx, 0.75, cz);
 }

@@ -51,7 +51,7 @@ LINES = [
     ("l16", "Everything except me. Because Poppy was holding my finger.", 0.45, {"range": 1.15, "speed": 0.95, "el_text": "[surprised] Everything except me. [proudly] Because Poppy was holding my finger."}),
     ("l17", "So I moved the little kids out of the way, put a rock under the wheel, and gave Dad a pillow.", 0.45, {"range": 1.3, "pitch": 0.2, "el_text": "[excited] So I moved the little kids out of the way, put a rock under the wheel, and gave Dad a pillow!"}),
     ("l18", "Then Poppy giggled, and everything started again.", 0.45, {"range": 1.25, "el_text": "[cheerfully] Then Poppy giggled, and everything started again."}),
-    ("l19", "Her first word was no. She can stop anything.", 0.6, {"range": 1.25, "el_text": "[proudly] Her first word was no. She can stop anything!"}),
+    ("l19", "Her first word was no. She can stop anything.", 0.6, {"hold": 1.0, "range": 1.25, "el_text": "[proudly] Her first word was no. She can stop anything!"}),
     ("l20", "Which is great for runaway ice cream trucks. And terrible for bath time.", 0.4, {"range": 1.3, "pitch": 0.3, "el_text": "[laughs] Which is great for runaway ice cream trucks. [deadpan] And terrible for bath time."}),
     ("r1b", "No.", 0.3, {**POPPY, "el_text": "[stubbornly] No."}),
     ("l21", "But last night, she said her second word.", 0.7, {"range": 1.1, "speed": 0.94, "el_text": "[whispers] But last night, she said her second word."}),
