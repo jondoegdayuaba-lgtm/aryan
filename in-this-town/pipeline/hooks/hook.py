@@ -79,7 +79,7 @@ def main():
     e = at + dur
     sp = dur / REW
     fc = (
-        f"[0:v]trim={at}:{e},setpts=PTS-STARTPTS,split[h0][r0];"
+        f"[3:v]trim=0:{dur},setpts=PTS-STARTPTS,split[h0][r0];"
         # the hook: the text pops in (scale 1.25 -> 1 over 0.12 s)
         f"[2:v]format=rgba,split[t0][t1];"
         f"[t0]scale=w='iw*(1+0.25*max(0,1-t/0.12))':h='ih*(1+0.25*max(0,1-t/0.12))':eval=frame[tp];"
@@ -90,12 +90,14 @@ def main():
         f"[t1]fade=t=out:st=0:d={REW}:alpha=1[tf];"
         f"[rb][tf]overlay=0:0:shortest=1,format=yuv420p,trim=0:{REW},setpts=PTS-STARTPTS[r];"
         f"[0:v]setpts=PTS-STARTPTS,format=yuv420p[m];"
-        f"[0:a]atrim={at}:{e},asetpts=PTS-STARTPTS,afade=t=out:st={dur - 0.08}:d=0.08[ha];"
+        f"[3:a]atrim=0:{dur},asetpts=PTS-STARTPTS,afade=t=out:st={dur - 0.08}:d=0.08[ha];"
         f"[1:a]aresample=48000,aformat=channel_layouts=stereo[ra];"
         f"[0:a]asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03[ma];"
         f"[h][ha][r][ra][m][ma]concat=n=3:v=1:a=1[v][a]"
     )
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', wav, '-loop', '1', '-framerate', '30', '-t', str(dur + 1), '-i', png,
+           # the hook moment as its own input, so ffmpeg never has to hold the whole video up to it in memory
+           '-ss', f'{at:.3f}', '-t', f'{dur + 0.3:.3f}', '-i', src,
            '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-r', '30',
            '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', out]
