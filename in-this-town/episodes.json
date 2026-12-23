@@ -438,14 +438,16 @@
    "emoji": "🌸",
    "ep_folder": "thanks",
    "file": "part29-mr-grumbles-garden.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/9b038c4f70904c684ca7b54afa764633f9a2e4c4/in-this-town/part29-mr-grumbles-garden.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0245e69700792d5e23794acbcc4bc541b90da7b2/in-this-town/part29-mr-grumbles-garden.mp4",
    "yt_title": "In This Town, every time you say thank you a flower grows 🌸 (Part 29) #roblox #shorts",
    "description": "In this town, every time you say thank you, a flower grows right where you stand. Mr. Grumble never said it once. Not even to the mailman. So my little sister Lily decided to do something about it. 🌸🎂\n\n#inthistown #roblox #story #animation #viral #shorts",
    "hashtags": "#inthistown #roblox #story #animation #viral #shorts",
    "genre": "heartfelt/comedy",
    "upload_date": "2027-01-19",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "hook": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 30,
