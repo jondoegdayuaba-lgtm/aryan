@@ -91,9 +91,11 @@ export async function makeWYR(cfg) {
 
   // ---------- graphics ----------
   const font = (px, w = 900) => `${w} ${px}px Montserrat, sans-serif`;
-  const pill = (g, x, y, text, { px = 54, bg = RED, fg = '#fff', scale = 1, alpha = 1, padX = 34, padY = 18, stroke = NAVY, rot = 0 } = {}) => {
+  const pill = (g, x, y, text, { px = 54, bg = RED, fg = '#fff', scale = 1, alpha = 1, padX = 34, padY = 18, stroke = NAVY, rot = 0, maxW = 1000 } = {}) => {
     g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(rot); g.scale(scale, scale);
-    g.font = font(px); const w = g.measureText(text).width + padX * 2, h = px + padY * 2;
+    g.font = font(px); let w = g.measureText(text).width + padX * 2;
+    if (w > maxW) { px *= (maxW - padX * 2) / (w - padX * 2); g.font = font(px); w = g.measureText(text).width + padX * 2; }
+    const h = px + padY * 2;
     g.lineJoin = 'round';
     g.fillStyle = stroke; rr(g, -w / 2 - 7, -h / 2 - 7 + 8, w + 14, h + 14, (h + 14) / 2); g.fill();   // drop
     g.fillStyle = stroke; rr(g, -w / 2 - 7, -h / 2 - 7, w + 14, h + 14, (h + 14) / 2); g.fill();

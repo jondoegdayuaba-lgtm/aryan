@@ -593,6 +593,52 @@
     "siblings",
     "pause remote"
    ]
+  },
+  {
+   "series": "wyr",
+   "number": 2,
+   "title": "Balloons or Coins?",
+   "ep_folder": "wyr2",
+   "file": "wyr02-balloons-or-coins.mp4",
+   "url": null,
+   "voice": "elevenlabs",
+   "headline": "Would You Rather...? 🎈💰 (Would You Rather #2)",
+   "description": "A balloon for every compliment, or a gold coin for every laugh? Shrink when you complain, or get older every time you check your phone? A talking pet, or a shadow that does whatever it wants? Comment A or B! 👇",
+   "tiktok_tags": "#wouldyourather #roblox #animation #fyp #viral",
+   "ig_tags": "#wouldyourather #roblox #animation #reels #viral",
+   "yt_title": "Would You Rather...? 🎈 or 💰 (Would You Rather #2) #shorts",
+   "yt_tags": "#wouldyourather #roblox #animation #shorts",
+   "tags": [
+    "would you rather",
+    "roblox",
+    "animation",
+    "shorts",
+    "this or that"
+   ]
+  },
+  {
+   "series": "pov",
+   "number": 2,
+   "title": "Day One",
+   "ep_folder": "pov2",
+   "file": "pov02-day-one.mp4",
+   "url": null,
+   "voice": "elevenlabs",
+   "headline": "POV: you just moved to a town where everything has a rule 🏘️ (POV #2)",
+   "description": "A balloon for every compliment. A rain cloud for every lie. A flower for every thank-you. And Friday at 3... the floor is lava. 🌋 Which rule would YOU break first? 👇",
+   "tiktok_tags": "#pov #roblox #animation #funny #inthistown #fyp",
+   "ig_tags": "#pov #roblox #animation #funny #inthistown #reels",
+   "yt_title": "POV: You Moved to a Town Where Everything Has a Rule 🏘️ (POV #2) #shorts",
+   "yt_tags": "#pov #roblox #animation #shorts",
+   "tags": [
+    "pov",
+    "roblox",
+    "animation",
+    "shorts",
+    "funny",
+    "in this town",
+    "floor is lava"
+   ]
   }
  ]
 }
