@@ -87,6 +87,19 @@
   "mayor": {
    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
    "name": "George"
+  },
+  "storyteller": {
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "name": "George (warm storyteller, for Town Legends)",
+   "stability": 0.45,
+   "style": 0.5,
+   "tempo": 1.06
+  },
+  "shopkeeper": {
+   "voice_id": "pqHfZKP75CvOlQylNhV4",
+   "name": "Bill (Mr. Bramble)",
+   "stability": 0.4,
+   "style": 0.55
   }
  }
 }

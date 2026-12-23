@@ -21,14 +21,17 @@ platform = sys.argv[1]
 posted = json.load(sys.stdin) if not sys.stdin.isatty() else []
 d = json.load(open(os.path.join(HERE, 'episodes.json')))
 
-ORDER = ['itt', 'wyr', 'pov']
+# Town Legends (storyteller mysteries) and Explained (3D 'why you should never...' explainers) joined on Dec 23
+ORDER = ['itt', 'explained', 'wyr', 'legend', 'pov']
 PAT = {'itt': re.compile(r'part\s*0*(\d+)\)?', re.I),
        'wyr': re.compile(r'would you rather\s*#\s*(\d+)', re.I),
-       'pov': re.compile(r'\bpov\s*#\s*(\d+)', re.I)}
+       'pov': re.compile(r'\bpov\s*#\s*(\d+)', re.I),
+       'explained': re.compile(r'\bexplained\s*#\s*(\d+)', re.I),
+       'legend': re.compile(r'town legends?\s*#\s*(\d+)', re.I)}
 
 
 def series_of(text):
-    for s in ('wyr', 'pov', 'itt'):   # the new series first: their captions never say "Part"
+    for s in ('wyr', 'pov', 'explained', 'legend', 'itt'):   # the new series first: their captions never say "Part"
         m = PAT[s].search(text or '')
         if m:
             return s, int(m.group(1))
@@ -44,7 +47,7 @@ for text in posted:
         if last is None:
             last = hit[0]
 
-ready = {'itt': [], 'wyr': [], 'pov': []}
+ready = {s: [] for s in ORDER}
 start = 13 if platform == 'instagram' else 1
 for e in d['episodes']:
     if e['part'] >= start and e['part'] not in have['itt'] and (e['part'] < 15 or e.get('voice') == 'elevenlabs'):
@@ -53,9 +56,9 @@ for e in d.get('shorts', []):
     if e['number'] not in have[e['series']] and e.get('url'):
         ready[e['series']].append(e['number'])
 
-nxt = ORDER[(ORDER.index(last) + 1) % 3] if last else 'itt'
-for k in range(3):
-    s = ORDER[(ORDER.index(nxt) + k) % 3]
+nxt = ORDER[(ORDER.index(last) + 1) % len(ORDER)] if last else 'itt'
+for k in range(len(ORDER)):
+    s = ORDER[(ORDER.index(nxt) + k) % len(ORDER)]
     if ready[s]:
         n = min(ready[s])
         arg = str(n) if s == 'itt' else f'{s}{n}'

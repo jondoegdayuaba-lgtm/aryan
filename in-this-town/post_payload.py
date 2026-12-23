@@ -14,7 +14,7 @@ platform, arg = sys.argv[1], sys.argv[2]
 d = json.load(open(os.path.join(HERE, 'episodes.json')))
 
 # the other two series ("wyr3" = Would You Rather #3, "pov2" = POV #2) live in d['shorts']
-m = re.fullmatch(r'(wyr|pov)(\d+)', arg)
+m = re.fullmatch(r'(wyr|pov|explained|legend)(\d+)', arg)
 if m:
     hit = [e for e in d.get('shorts', []) if e['series'] == m.group(1) and e['number'] == int(m.group(2))]
     if not hit:
