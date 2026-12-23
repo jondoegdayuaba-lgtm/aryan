@@ -10,9 +10,10 @@ def protect(bed, vo, sr, margin_db=12.0, floor_db=-15.0, win=0.3, hop=0.02, atta
     v = vo.mean(1) if vo.ndim > 1 else vo
     h, w = int(hop * sr), int(win * sr)
     m = len(b) // h
-    def rms_db(x):
-        p = np.convolve(np.pad(x ** 2, (w // 2, w // 2)), np.ones(w) / w, mode='valid')[: len(x)]
-        return 10 * np.log10(p[::h][:m] + 1e-12)
+    def rms_db(x):   # moving mean of x^2 over `win`, sampled every `hop` (cumulative sum: fast on long mixes)
+        c = np.concatenate([[0.0], np.cumsum(np.pad(x.astype(np.float64) ** 2, (w // 2, w - w // 2)))])
+        p = (c[w:] - c[:-w])[: len(x)] / w
+        return 10 * np.log10(np.maximum(p[::h][:m], 0) + 1e-12)
     vd, bd = rms_db(v), rms_db(b)
     need = np.where(vd > -42, np.minimum(0.0, vd - margin_db - bd), 0.0)
     need = np.maximum(need, floor_db)
