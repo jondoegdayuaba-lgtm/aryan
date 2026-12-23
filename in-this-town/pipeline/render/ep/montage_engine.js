@@ -104,12 +104,13 @@ export async function makeMontage(cfg) {
         const out = clamp((a - 1.75) / 0.4);
         const sc = a < 0.18 ? 1.7 - 0.7 * easeOut(a / 0.18) : 1;
         g.save(); g.globalAlpha = 1 - out;
-        g.translate(W / 2, H * 0.31); g.rotate(-0.04); g.scale(sc * (1 - out * 0.5), sc * (1 - out * 0.5));
+        const ry = r.y ?? 0.31;   // a rule can sit lower when the clip's subject is up top
+        g.translate(W / 2, H * ry); g.rotate(-0.04); g.scale(sc * (1 - out * 0.5), sc * (1 - out * 0.5));
         pill(g, 0, -104, cfg.stampTitle || 'NEW RULE!', { px: 52, bg: GOLD, fg: NAVY, padX: 28, padY: 14 });
         pill(g, 0, 16, `${r.text} ${r.emoji}`, { px: 80, bg: r.color || RED, padX: 40, padY: 24, maxW: W * 0.92 });
         g.restore();
         if (out > 0) {   // the emoji flies to its slot
-          const k = easeOut(out), x0 = W / 2, y0 = H * 0.31, x1 = 78 + i * 92, y1 = 218;
+          const k = easeOut(out), x0 = W / 2, y0 = H * ry, x1 = 78 + i * 92, y1 = 218;
           g.save(); g.font = font(70 - 24 * k, 400); g.textAlign = 'center'; g.textBaseline = 'middle';
           g.fillText(r.emoji, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 120); g.restore();
         }
