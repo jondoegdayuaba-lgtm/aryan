@@ -15,7 +15,7 @@ function petFace(kind, expr) {
         g.beginPath(); g.arc(x, y + 20, 40 * s, 1.12 * Math.PI, 1.88 * Math.PI); g.stroke(); return;
       }
       if (expr === 'sleep' || expr === 'yawn') { g.strokeStyle = ink; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.arc(x, y - 6, 38 * s, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); return; }
-      const big = expr === 'shock' ? 1.15 : 1;
+      const big = expr === 'shock' ? 1.15 : expr === 'puppy' ? 1.2 : 1;
       g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x, y, 60 * s * big, 64 * s * big, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#5a3418'; g.beginPath(); g.ellipse(x + look, y + 4, 46 * s, 50 * s, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = ink; g.beginPath(); g.ellipse(x + look, y + 6, 30 * s, 34 * s, 0, 0, Math.PI * 2); g.fill();
@@ -30,12 +30,19 @@ function petFace(kind, expr) {
         g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(x - 70, y - 80, 140, expr === 'smug' ? 78 : 72); g.restore();
         g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.moveTo(x - 58, y - 4); g.lineTo(x + 58, y - 4); g.stroke();
       }
-      if (expr === 'sad') { g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.moveTo(x - 50, y - 70 + (x < 256 ? 18 : -18) * -1); g.lineTo(x + 40, y - 76 + (x < 256 ? -18 : 18) * -1); g.stroke(); }
+      if (expr === 'puppy') { g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 20, y - 26, 10, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(x - 24, y + 24, 6, 0, Math.PI * 2); g.fill(); }
+      if (expr === 'sad' || expr === 'teary') { g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.moveTo(x - 50, y - 70 + (x < 256 ? 18 : -18) * -1); g.lineTo(x + 40, y - 76 + (x < 256 ? -18 : 18) * -1); g.stroke(); }
     };
     eye(170, 230, 1, expr === 'side' ? 18 : 0); eye(342, 230, 1, expr === 'side' ? 18 : 0);
     if (kind === 'cat') { // whiskers
       g.strokeStyle = 'rgba(30,20,20,0.7)'; g.lineWidth = 5;
       for (const s of [-1, 1]) for (const dy of [-10, 12]) { g.beginPath(); g.moveTo(256 + s * 70, 380 + dy); g.lineTo(256 + s * 200, 370 + dy * 2); g.stroke(); }
+    }
+    if (expr === 'teary') { // wet lower lids and two tears
+      g.strokeStyle = 'rgba(120,190,255,0.95)'; g.lineWidth = 10; g.lineCap = 'round';
+      for (const x of [170, 342]) { g.beginPath(); g.arc(x, 236, 56, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); }
+      g.fillStyle = 'rgba(130,200,255,0.95)';
+      for (const [x, y] of [[132, 318], [380, 330]]) { g.beginPath(); g.moveTo(x, y - 26); g.quadraticCurveTo(x + 18, y, x, y + 16); g.quadraticCurveTo(x - 18, y, x, y - 26); g.fill(); }
     }
     if (expr === 'love') {
       g.fillStyle = 'rgba(255,90,120,0.55)'; for (const x of [110, 402]) { g.beginPath(); g.ellipse(x, 330, 46, 28, 0, 0, Math.PI * 2); g.fill(); }
@@ -142,6 +149,15 @@ export class Pet {
     root.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     this.setFace('neutral');
   }
+  // eyes from one expression, the muzzle (mouth) from another: a talking dog is setFace2(eyes, open ? 'talk' : 'neutral')
+  setFace2(eyes, mouth) {
+    const k = eyes + '|' + mouth;
+    if (this._f === k) return this;
+    this._f = k;
+    this.faceMat.map = petFace(this.o.kind, eyes); this.faceMat.needsUpdate = true;
+    this.muzzleMat.map = muzzleFace(this.o.kind, mouth); this.muzzleMat.needsUpdate = true;
+    return this;
+  }
   setFace(expr) {
     if (this._f === expr) return this;
     this._f = expr;
@@ -172,7 +188,8 @@ export class Pet {
     const hd = p.head || [0, 0, 0];
     this.neck.rotation.set(hd[0] - (p.sit ? -0.45 : 0) * 1 - (p.beg ? -0.9 : 0), hd[1], (hd[2] || 0) + (p.tilt || 0));
     const perk = p.ears ?? 0.5;
-    for (const { g, s } of this.ears) g.rotation.set(0, 0, this.o.kind === 'cat' ? 0 : s * (0.35 - perk * 0.7));
+    const eb = p.earsBack ?? 0;   // 0 .. 1: ears pressed flat back (sad, guilty)
+    for (const { g, s } of this.ears) g.rotation.set(eb * 1.0, 0, this.o.kind === 'cat' ? 0 : s * (0.35 - perk * 0.7) * (1 - eb * 0.6));
     return this;
   }
   at(x, y, z, ry = 0) { this.root.position.set(x, y, z); this.root.rotation.set(0, ry, 0); return this; }

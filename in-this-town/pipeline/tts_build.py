@@ -125,15 +125,19 @@ def synth(text, speed, voice=None, fx=None, emo=None, post=None):
             import parselmouth
             from parselmouth.praat import call
             snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=sr)
-            for floor in (60, 75, 90):  # praat's pitch analysis now and then fails on a clip at one floor and not another
+            out = None
+            for floor in (60, 75, 90, 110):  # praat's pitch analysis now and then fails on a clip at one floor and not another
                 try:
                     out = call(snd, "Change gender", floor, 600, fx.get("formant", 1.0), fx["median"], fx.get("range", 1.0), fx.get("dur", 1.0))
                     break
                 except parselmouth.PraatError:
-                    if floor == 90:
-                        raise
-            y = out.values[0].astype(np.float32)
-            a = y / (np.abs(y).max() + 1e-9) * float(np.abs(a).max())
+                    pass
+            if out is None:
+                # a very short prefix with no voiced frames: keep it as it is (only its length is used, which the change keeps)
+                print("  (pitch change skipped for:", repr(text[:40]), ")")
+            else:
+                y = out.values[0].astype(np.float32)
+                a = y / (np.abs(y).max() + 1e-9) * float(np.abs(a).max())
         if fx and fx.get("robot"):
             # robot: ring-modulate, add a short metallic comb, keep the original peak level
             pk = float(np.abs(a).max())
@@ -159,6 +163,114 @@ def synth(text, speed, voice=None, fx=None, emo=None, post=None):
     return _cache[key]
 
 
+# ---------- ElevenLabs (TTS_ENGINE=elevenlabs) ----------
+# Every spoken line is made by ElevenLabs instead of Kokoro, in a voice picked by the line's role (the narrator, or a
+# character's Kokoro voice + pitch from the script mapped to kid boy / kid girl / mum / dad / old man ...). ElevenLabs
+# gives exact per-character timings, so no aligner is needed. Each reply is cached on disk (build/el_cache) by its
+# request, so re-running a build spends no characters. Voices and settings: el_voices.json next to this file.
+ENGINE = os.environ.get("TTS_ENGINE", "kokoro")
+EL_CFG = None
+
+
+def el_cfg():
+    global EL_CFG
+    if EL_CFG is None:
+        with open(os.path.join(HERE, "el_voices.json")) as f:
+            EL_CFG = json.load(f)
+    return EL_CFG
+
+
+def el_role(voice, fx):
+    """the ElevenLabs role for a line: None/narrator, else from the Kokoro voice and its target pitch"""
+    if voice is None:
+        return "narrator"
+    med = (fx or {}).get("median", 0)
+    female = voice.startswith("af_") or voice.startswith("bf_")
+    if female:
+        if med >= 400:
+            return "toddler"
+        if med >= 290:
+            return "kid_girl"
+        if (fx or {}).get("shaky"):
+            return "old_woman"
+        return "woman"
+    if med >= 200:
+        return "kid_boy2" if voice in ("am_fenrir", "am_eric") else "kid_boy"
+    if med >= 140:
+        return "teen"
+    if (fx or {}).get("shaky") or med and med < 108:
+        return "old_man"
+    return "man"
+
+
+def el_synth(text, speed, voice, fx, role=None):
+    """(audio at SR, word start offsets in s) for one line"""
+    import base64, hashlib, urllib.request
+    cfg = el_cfg()
+    role = role or el_role(voice, fx)
+    r = {**cfg["roles"]["default"], **cfg["roles"][role]}
+    model = r.get("model", cfg.get("model", "eleven_multilingual_v2"))
+    vs = {"stability": r.get("stability", 0.4), "similarity_boost": r.get("similarity", 0.8), "style": r.get("style", 0.35),
+          "use_speaker_boost": True, "speed": float(min(1.2, max(0.7, speed * r.get("speed", 1.0))))}
+    body = {"text": text, "model_id": model, "voice_settings": vs}
+    key = hashlib.sha1(json.dumps([r["voice_id"], body], sort_keys=True).encode()).hexdigest()[:20]
+    cdir = os.path.join(OUT, "el_cache"); os.makedirs(cdir, exist_ok=True)
+    cpath = os.path.join(cdir, key + ".json")
+    if os.path.exists(cpath):
+        with open(cpath) as f:
+            d = json.load(f)
+    else:
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{r['voice_id']}/with-timestamps?output_format=pcm_24000"
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVEN_API_KEY", "proxy-injected")})
+        import time
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    d = json.loads(resp.read())
+                break
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")[:300]
+                if e.code in (429, 500, 502, 503) and attempt < 3:
+                    time.sleep(5 * (attempt + 1)); continue
+                raise RuntimeError(f"ElevenLabs {e.code}: {msg}")
+        with open(cpath, "w") as f:
+            json.dump(d, f)
+    pcm = np.frombuffer(base64.b64decode(d["audio_base64"]), dtype="<i2").astype(np.float32) / 32768.0
+    al = d.get("alignment") or d.get("normalized_alignment")
+    chars, st = al["characters"], al["character_start_times_seconds"]
+    # word starts: the first character of each space-separated word
+    starts, i = [], 0
+    joined = "".join(chars)
+    for w in text.split():
+        j = joined.find(w[0], i) if w else i
+        j = i if j < 0 else j
+        starts.append(float(st[min(j, len(st) - 1)]))
+        i = j + len(w)
+    # trim leading/trailing silence a little so lines join as tightly as Kokoro's
+    env = np.abs(pcm)
+    nz = np.nonzero(env > env.max() * 0.02)[0]
+    lead = max(0, int(nz[0]) - int(0.04 * SR)) if len(nz) else 0
+    tail = min(len(pcm), int(nz[-1]) + int(0.12 * SR)) if len(nz) else len(pcm)
+    pcm = pcm[lead:tail]
+    off = lead / SR
+    starts = [max(0.0, s - off) for s in starts]
+    for k in range(1, len(starts)):
+        starts[k] = max(starts[k], starts[k - 1] + 0.06)
+    pcm = pcm / (np.abs(pcm).max() + 1e-9) * 0.89
+    return pcm.astype(np.float32), starts
+
+
+def synth_fx_only(a, fx):
+    pk = float(np.abs(a).max())
+    t = np.arange(len(a)) / SR
+    r = 0.45 * a + 0.85 * a * np.sin(2 * np.pi * fx["robot"] * t)
+    d = int(0.0045 * SR)
+    for _ in range(3):
+        r[d:] += 0.45 * r[:-d]
+    return (r / (np.abs(r).max() + 1e-9) * pk).astype(np.float32)
+
+
 def envelope(a, hop=240):
     n = len(a) // hop
     frames = a[: n * hop].reshape(n, hop)
@@ -174,10 +286,9 @@ def word_starts(words, full, speed, voice=None, fx=None, emo=None, post=None):
     starts = [0.0]
     for i in range(1, len(words)):
         prefix = " ".join(words[:i])
-        try:
-            d = len(synth(prefix, speed, voice, fx)) / SR  # timing only: the effects keep the length
-        except Exception:  # praat refuses very short clips (a single "Ha"); the unpitched clip has the same length
-            d = len(synth(prefix, speed, voice, None)) / SR
+        # timing only: the pitch change keeps the length, so the prefix is made without it (praat can also hang on a
+        # prefix that ends mid-word, which once stalled a whole build)
+        d = len(synth(prefix, speed, voice, None)) / SR
         d = min(d * 0.97, total - 0.05)
         # snap onto the next onset if we landed in a pause (e.g. after a comma)
         f0 = int(d * SR / hop)
@@ -262,9 +373,19 @@ def main():
             emo = (float(base.get("pitch", 0.0)) + float(opt.get("pitch", 0.0)), float(opt.get("range", base.get("range", 1.0))))
         elif voice is not None and ("pitch" in opt or "range" in opt):
             emo = (float(opt.get("pitch", 0.0)), float(opt.get("range", 1.0)))
-        full = synth(text, speed, voice, fx, emo, opt.get("post")) * opt.get("gain", 1.0)
         words = text.split()
-        starts = word_starts(words, full, speed, voice, fx)
+        if ENGINE == "elevenlabs":
+            full, starts = el_synth(opt.get("el_text", text), speed, voice, fx, opt.get("el_role"))
+            if opt.get("el_text"):   # spoken text differs from the caption text (a stage direction): spread the captions
+                starts = [len(full) / SR * i / len(words) for i in range(len(words))]
+            if fx and fx.get("robot"):
+                full = synth_fx_only(full, fx)
+            if opt.get("post"):
+                full = post_fx(full, opt["post"])
+            full = full * opt.get("gain", 1.0)
+        else:
+            full = synth(text, speed, voice, fx, emo, opt.get("post")) * opt.get("gain", 1.0)
+            starts = word_starts(words, full, speed, voice, fx)
         dur = len(full) / SR
         ws = []
         for i, w in enumerate(words):
@@ -275,7 +396,7 @@ def main():
                        "white": w.lower() in WHITE_WORDS or cap.lower() in WHITE_WORDS})
         pieces.append((int(round(cursor * SR)), full))
         lines_out.append({"id": lid, "text": text, "s": round(cursor, 3), "e": round(cursor + dur, 3),
-                          "words": ws, **({"voice": voice} if voice else {})})
+                          "words": ws, **({"voice": voice} if voice else {}), **({"el": True} if ENGINE == "elevenlabs" else {})})
         print(f"{lid} {cursor:6.2f}-{cursor + dur:6.2f}  {text}")
         cursor += dur
 
@@ -287,9 +408,9 @@ def main():
     peak = np.abs(audio).max()
     audio = audio / peak * 0.89
     # the aligner listens to the plain voice; the file gets the narrator's voice change (same timing)
-    sf.write(os.path.join(OUT, "narration.wav"), voice_fx(audio, SR) if VOICE_FX else audio, SR)
+    sf.write(os.path.join(OUT, "narration.wav"), voice_fx(audio, SR) if VOICE_FX and ENGINE != "elevenlabs" else audio, SR)
     for l in lines_out:
-        if l.get("sfx"):
+        if l.get("sfx") or l.get("el"):   # ElevenLabs lines already have exact word times
             continue
         ts = align(audio, l["s"], l["e"], l["text"])
         if ts is None:
