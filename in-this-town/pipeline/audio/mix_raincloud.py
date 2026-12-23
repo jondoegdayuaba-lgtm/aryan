@@ -491,6 +491,15 @@ fx = reverb(sfx.buf[:n], wet=0.14, length=1.2, decay=3.4)[:n]
 am = amb.buf[:n]
 bed = mus * 1.1 + am * 1.0
 out = bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 1.5 + to_st(vo, 0) * 0.92
+if os.environ.get('STEMS'):
+    sf.write(f"{B}/stem_bed.wav", (bed * duck[:, None] + fx * duck[:, None] ** 0.5 * 1.5).astype(np.float32), SR)
+    sf.write(f'{B}/stem_vo.wav', (to_st(vo, 0) * 0.92).astype(np.float32), SR)
+import protect as _pr   # keep every word on top of the bed (narration is faster now)
+_vo = to_st(vo, 0) * 0.92
+out = _vo + _pr.protect(out - _vo, _vo, SR)
+if os.environ.get('STEMS'):
+    sf.write(f"{B}/stem_bed.wav", (out - _vo).astype(np.float32), SR)
+    sf.write(f'{B}/stem_vo.wav', _vo.astype(np.float32), SR)
 out = master(out, 0.97)
 fo = secs(0.6)
 out[-fo:] *= np.linspace(1, 0, fo)[:, None]
