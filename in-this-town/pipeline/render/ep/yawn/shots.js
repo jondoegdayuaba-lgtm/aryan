@@ -213,8 +213,9 @@ export function buildShots(TL) {
     S.put(S.groom, GRX, CZ, W - 0.45, SNOOZE(T, kG, 1), sFace(T, thG, 'happy'));
     S.put(S.priest, WX, WZ + 2.2, N + 0.0, SNOOZE(T, sleepK(T, thG + 0.05), 3, { armR: [-0.9, 0, 0.3], armL: [-0.9, 0, -0.3] }), sFace(T, thG + 0.05, 'smile'));
     // the bride fights it: nods, catches herself, "I d—" ... and tips onto the groom
-    const nod = T < tFall ? Math.max(0, Math.sin((T - 10.2) * 4.2)) * smooth(10.3, 10.9, T) : 0, kf = sleepK(T, tFall, 0.5);
-    S.put(S.bride, BRX, CZ, E + 0.45, { armR: [-0.95, 0, 0.35], armL: [-0.95, 0, -0.35], head: [0.45 * nod + 0.5 * kf, 0, 0.1 * kf] }, T < 10.5 ? 'happy' : T < tI - 0.05 ? (nod > 0.5 ? 'sleep' : 'sleepy') : T < tFall ? 'sleepyYawn' : 'sleep');
+    const tN = Math.max(thG + 0.2, tI - 1.4);   // she starts nodding off a beat before "I d—"
+    const nod = T < tFall ? Math.max(0, Math.sin((T - tN) * 4.2)) * smooth(tN + 0.1, tN + 0.7, T) : 0, kf = sleepK(T, tFall, 0.5);
+    S.put(S.bride, BRX, CZ, E + 0.45, { armR: [-0.95, 0, 0.35], armL: [-0.95, 0, -0.35], head: [0.45 * nod + 0.5 * kf, 0, 0.1 * kf] }, T < tN + 0.3 ? 'happy' : T < tI - 0.05 ? (nod > 0.5 ? 'sleep' : 'sleepy') : T < tFall ? 'sleepyYawn' : 'sleep');
     tip(S.bride, 0.24 * kf, 0); S.bouquet.visible = true; S.veil.visible = true;
     if (T > tFall) zz(S, S.bride, T, tFall, { cnt: 3, size: 0.7 });
     if (T > thG) zz(S, S.groom, T, thG, { cnt: 2, size: 0.7, seed: 4 });
@@ -361,7 +362,7 @@ export function buildShots(TL) {
     S.put(S.ref, REFP[0], REFP[1], N + 0.3, kR > 0 ? SNOOZE(T, kR, 2, { armR: [-2.15, 0, 0.5], head: [0.35 * kR, 0, 0.1] }) : { armR: [-2.15, 0, 0.5] }, sFace(T, thR, 'serious'));
     S.whistle.visible = true;
     // the ball rolls on by itself, slowly
-    const bt = Math.max(0, T - 27.6);
+    const bt = Math.max(0, T - w('l08', 8));   // from "And the ref..."
     S.ball.position.set(FX + 2 + bt * 2.6, 0.75, 70 + bt * 1.1); S.ball.rotation.z = -bt * 3.4;
     return thR;
   };
@@ -465,10 +466,11 @@ export function buildShots(TL) {
   // 24. "So Leo held in every single yawn.": cheeks puffed, hands clamped over his mouth, shaking
   add(ls('l11') - 0.12, 'home', HOME, (T, t, u, S, C) => {
     S.reset(); S.light(T0X, T0Z);
-    const sh = jit(T, 0.04) * smooth(38.3, 38.8, T);
+    const tH = ls('l11') + 0.25;
+    const sh = jit(T, 0.04) * smooth(tH, tH + 0.5, T);
     leoSit(S, T, { armR: [-2.2, 0, 0.72], armL: [-2.2, 0, -0.72], head: [-0.05 + sh, sh, 0] }, 'holdIn');
     S.leo.root.position.x += sh;
-    S.leo.head.scale.set(1 + 0.08 * smooth(38.3, 39.5, T), 1, 1);
+    S.leo.head.scale.set(1 + 0.08 * smooth(tH, tH + 1.2, T), 1, 1);
     cam(C, T, u, [T0X - 2.7, 5.0, T0Z + 1.6], [T0X - 2.8, 4.8, T0Z + 0.8], [T0X - 3.0, 4.5, T0Z - 3.0], null, 44, 0.012);
   }, { chip: 'HOLD IT IN... HOLD IT IN...' });
 
@@ -580,7 +582,7 @@ export function buildShots(TL) {
   add(ls('le1') - 0.12, 'home', NIGHT, (T, t, u, S, C) => {
     S.reset(); nightRoom(S);
     momRock(S, T, 'tiredCry', { armR: [-2.35, 0, 0.62], armL: [-2.35, 0, -0.62], head: [0.45, 0, 0], lean: 0.25 });
-    const calm = smooth(57.3, 57.7, T);
+    const calm = smooth(w('le1', 0) + 0.2, w('le1', 0) + 0.6, T);
     rosieCrib(S, T, calm > 0.5 ? (T > w('le1', 2) ? 'shock' : 'sob') : 'cry', 1 - calm * 0.85);
     leoStool(S, T, { head: [0.0, 0, 0], lean: 0.12 }, talk(T, 'le1', T > w('le1', 2) ? 'grin' : 'happy', T > w('le1', 2) ? 'smirk' : 'smile'));
     cam(C, T, u, [KX + 2.4, 5.6, KZ - 2.9], [KX + 2.2, 5.5, KZ - 2.6], [KX + 0.5, 4.2, KZ + 3.0], null, 48, 0.012);
@@ -591,10 +593,10 @@ export function buildShots(TL) {
     S.reset(); nightRoom(S);
     momRock(S, T, 'tiredCry', { armR: [-2.35, 0, 0.62], armL: [-2.35, 0, -0.62], head: [0.45, 0, 0], lean: 0.25 });
     rosieCrib(S, T, 'shock', 0.1);
-    const k = smooth(59.6, 61.3, T);
+    const k = smooth(ls('l17') + 0.4, ls('y2') - 0.1, T);
     leoStool(S, T, { armR: [-1.6 + 0.4 * k, 0, 0.3 + 1.0 * k], armL: [-1.6 + 0.4 * k, 0, -0.3 - 1.0 * k], head: [-0.3 * k, 0, 0], lean: 0.28 - 0.4 * k }, k > 0.1 ? 'holdIn' : 'smirk');
     S.leoPJ.root.scale.set(0.72 * (1 + 0.14 * k), 0.72 * (1 + 0.05 * k), 0.72 * (1 + 0.14 * k));
-    cam(C, T, u, [KX - 0.2, 6.6, KZ - 3.2], [KX + 0.0, 6.4, KZ - 2.6], [S.STOOL[0], 5.0, S.STOOL[1] - 0.2], null, 44, 0.012);
+    cam(C, T, u, [KX - 0.2, 6.3, KZ - 3.4], [KX + 0.0, 6.1, KZ - 2.8], [S.STOOL[0], 4.1, S.STOOL[1] - 0.2], null, 44, 0.012);
   }, { chip: 'THE BIGGEST YAWN OF HIS LIFE' });
   // 36. "Haaaaaaah...": the yawn: the ring bursts out of him, through the crib, through the walls
   const bigYawn = (S, T) => {
