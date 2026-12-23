@@ -540,14 +540,16 @@
    "emoji": "🐶",
    "ep_folder": "biscuit",
    "file": "part35-biscuit-talks.mp4",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/f3ebb3a0bffe4516526d8f002499a287261b1ca0/in-this-town/part35-biscuit-talks.mp4",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/50b887c359d15143c1168da875e0449be3fa6136/in-this-town/part35-biscuit-talks.mp4",
    "yt_title": "In This Town, on your birthday your pet can talk for one day 🐶 (Part 35) #roblox #shorts",
    "description": "In this town, on your birthday, your pet can talk. But only for one day. My dog Biscuit's first words were about bacon... then I took him to show and tell. 🐶💬\n\nWhat would YOUR pet say? 👇\n\n#inthistown #roblox #shorts #story #animation",
    "hashtags": "#inthistown #roblox #story #animation #dog #shorts",
    "genre": "comedy/heartfelt",
    "upload_date": "2027-01-25",
    "youtube_id": null,
-   "remade": true
+   "remade": true,
+   "hook": true,
+   "voice": "elevenlabs"
   },
   {
    "part": 36,
