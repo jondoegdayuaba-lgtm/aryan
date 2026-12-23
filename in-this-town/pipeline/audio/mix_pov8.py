@@ -4,8 +4,8 @@ Usage: venv/bin/python audio/mix_pov2.py render/ep/pov8/build
 Writes <build>/mix.wav (48 kHz stereo).
 The POV theme, "Real Life", on brass. Every MAYOR PROBLEMS! is a rubber stamp, a ding and a note up the scale.
 Balloons popping on and the iron boots; thunder and rain on the tent; a sneeze into the microphones, a POOF and a SPLAT;
-a drawing roaring to life and a CRUNCH; a TV click, "boring." and a laugh; the big switch going ZZT and the power dying;
-cheers for the kid mayor, a podium slam and a gasp.
+a drawing roaring to life and a CRUNCH; a megaphone and a balloon popping on; the big switch going ZZT and the power dying;
+karts, cheers and a photo-finish flash for the two kid mayors.
 The instruments and sounds are the shared ones from the In This Town mixers (mix_tooth.py).
 """
 import json, os, sys
@@ -64,7 +64,7 @@ tada(w('p01', 3) - 0.05, 0.6)
 crowd(CHEER, w('p01', 3) + 0.1, gain=0.014, spread=0.08)
 
 # MAYOR PROBLEMS!: a stamp, a ding and a note up the scale
-RULES = [w('p02', 3), w('p03', 4), w('p04', 1), w('p05', 3), w('p06', 6), w('p08', 6)]
+RULES = [w('p02', 3), w('p03', 4), w('p04', 1), w('p05', 3), w('p08', 9)]
 for i, t in enumerate(RULES):
     sfx.add(stamp(i), t - 0.03, 0.05)
     music.add(plus_blip(i), t + 0.02, 0.035)
@@ -92,20 +92,27 @@ appear_fx(w('p05', 3), ('C6', 'E6', 'G6', 'C7'), 0.9, -0.1)
 sfx.add(roar(1.0, 2, 0.7), w('p05', 5) + 0.05, 0.03, 0.2)
 sfx.add(slam(), w('p05', 7) + 0.05, 0.04, 0.1)
 sfx.add(squish(4), w('p05', 10), 0.025, 0.1)
-# live TV: the camera's on (click); one word, ever: "boring." (womp, and the crowd laughs)
-sfx.add(click(2), w('p06', 10) - 0.05, 0.04, 0.3)
-music.add(womp(200, 0.5, 0.8), le('p06') + 0.05, 0.02)
-crowd(LAUGH, le('p06') + 0.25, gain=0.02, spread=0.08)
+# a kid floats away (whoosh up, the wind); the megaphone squeals; "your shoelaces are... very nicely tied!" (pop: another balloon)
+sfx.add(whoosh(0.8), ls('p06') - 0.05, 0.035)
+sfx.add(wind(w('p06', 14) - ls('p06'), 900), ls('p06') + 0.3, 0.02)
+music.add(feedback(0.5, 2300), w('p06', 14) - 0.25, 0.006)
+music.add(drumroll(w('p06', 17) - w('p06', 16)), w('p06', 16), 0.008)
+sfx.add(pop(), w('p06', 19) + 0.15, 0.035, 0.2)
+music.add(plus_blip(5), w('p06', 19) + 0.2, 0.03)
+music.add(womp(200, 0.5, 0.8), le('p06') + 0.15, 0.016)
 # the big switch... ZZT, the power dies (and everybody goes ohhh)
 crowd(OOH, w('p07', 2), gain=0.012, spread=0.1)
 sfx.add(zzt(0.5), w('p07', 13) - 0.05, 0.035, 0.1)
 music.add(power_down(1.2), w('p07', 14), 0.03)
 crowd(GASP, w('p07', 16) + 0.2, gain=0.016, spread=0.08)
-# a kid wins your job (cheers); NO MORE RECESS! (he slams the podium; the crowd gasps)
-crowd(CHEER, w('p08', 6), gain=0.016, spread=0.08)
-sfx.add(slam(), w('p08', 12) - 0.03, 0.04, 0.1)
-crowd(GASP, w('p08', 15) + 0.1, gain=0.02, spread=0.08)
-music.add(womp(180, 0.5, 0.8), le('p08') + 0.1, 0.016)
+# the hill race (karts roaring past); a kid wins your job (cheers); "this year? two of them." (a photo-finish flash, more cheers)
+sfx.add(zoom(1.0), ls('p08') + 0.05, 0.03)
+crowd(CHEER, w('p08', 9), gain=0.016, spread=0.08)
+music.add(flash_whine(0.5), w('p08', 12) - 0.1, 0.012)
+sfx.add(click(3), w('p08', 12), 0.04)
+crowd(CHEER, w('p08', 14) + 0.1, gain=0.02, spread=0.08)
+for i in range(5):
+    sfx.add(pop(), w('p08', 14) + 0.2 + i * 0.1, 0.02, -0.4 + 0.2 * i)
 
 # ================= the end card =================
 sfx.add(whoosh(0.6), tCard - 0.3, 0.04)
