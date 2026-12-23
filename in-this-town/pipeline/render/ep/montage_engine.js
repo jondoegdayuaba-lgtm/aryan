@@ -105,7 +105,7 @@ export async function makeMontage(cfg) {
         const sc = a < 0.18 ? 1.7 - 0.7 * easeOut(a / 0.18) : 1;
         g.save(); g.globalAlpha = 1 - out;
         g.translate(W / 2, H * 0.31); g.rotate(-0.04); g.scale(sc * (1 - out * 0.5), sc * (1 - out * 0.5));
-        pill(g, 0, -104, 'NEW RULE!', { px: 52, bg: GOLD, fg: NAVY, padX: 28, padY: 14 });
+        pill(g, 0, -104, cfg.stampTitle || 'NEW RULE!', { px: 52, bg: GOLD, fg: NAVY, padX: 28, padY: 14 });
         pill(g, 0, 16, `${r.text} ${r.emoji}`, { px: 80, bg: r.color || RED, padX: 40, padY: 24, maxW: W * 0.92 });
         g.restore();
         if (out > 0) {   // the emoji flies to its slot
