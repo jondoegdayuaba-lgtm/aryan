@@ -121,7 +121,7 @@ export async function makeMontage(cfg) {
       g.save(); g.globalAlpha = k; g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.translate(W / 2, H * 0.4); const s = 0.6 + 0.4 * easeOut(clamp((T - P.tCard) / 0.35)); g.scale(s, s);
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-      const line = (t, y, px, fill) => { g.font = font(px); g.lineWidth = px * 0.2; g.strokeStyle = NAVY; g.strokeText(t, 0, y); g.fillStyle = fill; g.fillText(t, 0, y); };
+      const line = (t, y, px, fill) => { g.font = font(px); const tw = g.measureText(t).width; if (tw > W * 0.86) { px *= W * 0.86 / tw; g.font = font(px); } g.lineWidth = px * 0.2; g.strokeStyle = NAVY; g.strokeText(t, 0, y); g.fillStyle = fill; g.fillText(t, 0, y); };
       cfg.end.title.forEach((t, i) => line(t, -260 + i * 135, 118, i === cfg.end.title.length - 1 ? GOLD : '#ffffff'));
       // the rules, one by one
       P.rules.forEach((x, i) => {
