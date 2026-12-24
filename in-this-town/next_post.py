@@ -6,7 +6,8 @@ history), NEWEST FIRST. Only items with a marker count:
   "(Part 12)" -> In This Town part 12;  "(Would You Rather #3)" -> wyr 3;  "(POV #2)" -> pov 2.
 Rotation (the user, Dec 23: "make a equal amount of each"): after In This Town comes Would You Rather, then POV, then
 In This Town again. If the series whose turn it is has nothing ready, the next one in that order goes instead.
-A short with "priority_until" (a holiday video) goes first, whatever the turn, until that time.
+A short with "priority_until" (a holiday video) goes first, whatever the turn, until that time (and, if it has
+"priority_from", only from that time on).
 Within a series, the lowest number not posted yet goes first (In This Town on Instagram counts from Part 13).
 An In This Town part from 15 up waits until it has its ElevenLabs voice ("voice": "elevenlabs").
 Prints the payload JSON (as post_payload.py does), or {"none": true, ...} if nothing is ready.
@@ -62,7 +63,8 @@ nxt = ORDER[(ORDER.index(last) + 1) % len(ORDER)] if last else 'itt'
 import datetime as _dt
 _now = _dt.datetime.now(_dt.timezone.utc)
 for e in d.get('shorts', []):
-    pu = e.get('priority_until')
+    pu, pf = e.get('priority_until'), e.get('priority_from')
+    if pf and _now < _dt.datetime.fromisoformat(pf.replace('Z', '+00:00')): continue
     if pu and e.get('url') and e['number'] not in have[e['series']] and _now < _dt.datetime.fromisoformat(pu.replace('Z', '+00:00')):
         out = subprocess.run([sys.executable, os.path.join(HERE, 'post_payload.py'), platform, f"{e['series']}{e['number']}"],
                              capture_output=True, text=True, check=True).stdout
