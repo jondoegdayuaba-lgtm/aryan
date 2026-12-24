@@ -44,6 +44,9 @@ Every Short that was 1st-3rd of its UTC day got 855-1,344 views; every Short tha
 (Dec 22: 3 good then 2 dead; Dec 23: 3 good then 3 dead). All of them are public. Posting more than 3 a day on YouTube looks
 wasted, and may teach YouTube that the channel posts filler.
 
+Decision (Dec 24, 2026): the user chose to keep the current schedule (5 slots, the rotation as it is, YouTube in every
+slot). Don't propose this change again; the daily research only reports the numbers.
+
 ### Gaps in what has been posted
 - YouTube has never had Parts 12-20, including the two best stories (15 and 19).
 - TikTok has never had Parts 18 and 19 (they went to Instagram before the "same video on all 3" rule).
