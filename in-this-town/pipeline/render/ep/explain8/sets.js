@@ -560,7 +560,7 @@ function makeXray(scene, S) {
   const pr = rng(77); const pd = puffs.map(() => [pr(), pr() * 2 - 1, pr() * 2 - 1, pr() * 2 - 1, pr()]);
   L.air = (mode, T, { n = 16, speed = 0.5, t0 = 0, size = 1.3, ears = 0, color = 0xbfeaff } = {}) => puffs.forEach((s, i) => {
     let show = false, op = 1; const [ph, a, b, c, q] = pd[i];
-    if (mode === 'in' && i < n) { const u = ((T - t0) * speed + i / n) % 1; inPaths[i & 1].getPointAt(u, TMP); show = true; op = Math.min(1, u * 8, (1 - u) * 5); }
+    if (mode === 'in' && i < n) { const u = ((((T - t0) * speed + i / n) % 1) + 1) % 1; inPaths[i & 1].getPointAt(u, TMP); show = true; op = Math.min(1, u * 8, (1 - u) * 5); }
     if (mode === 'out' && i < n) { const u = (T - t0) * speed * (1.3 + q * 0.5) - (i / n) * 0.35; show = u > 0 && u < 1; if (show) { outPaths[i % 4].getPointAt(u, TMP); const ex = Math.max(0, u - 0.62);
       TMP.x += a * ex * 26; TMP.y += b * ex * 18; op = Math.min(1, u * 10, (1 - u) * 3); } }
     if (mode === 'trap' && i < n) { const f = (T - t0) * speed - i * 0.03;
