@@ -11,6 +11,12 @@ A short with "priority_until" (a holiday video) goes first, whatever the turn, u
 Within a series, the lowest number not posted yet goes first (In This Town on Instagram counts from Part 13).
 An In This Town part from 15 up waits until it has its ElevenLabs voice ("voice": "elevenlabs").
 Prints the payload JSON (as post_payload.py does), or {"none": true, ...} if nothing is ready.
+
+One video for every platform (the user, Dec 24: "u need to post the same vid for all 3 platforms not a dif one for
+each"): python3 in-this-town/next_post.py all < posted.json, where posted.json is an object with one newest-first list
+per platform posted this slot, e.g. {"tiktok": [...], "instagram": [...]} (add "youtube": [...] in the YouTube slot),
+and optionally "order": the newest-first list that drives the rotation (default: the Instagram list). It picks one item
+that is on none of those platforms yet and prints {"id", "series", "turn_was", "payloads": {platform: payload}}.
 """
 import json
 import os
@@ -20,7 +26,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 platform = sys.argv[1]
-posted = json.load(sys.stdin) if not sys.stdin.isatty() else []
+raw = json.load(sys.stdin) if not sys.stdin.isatty() else []
+if platform == 'all':
+    targets = [q for q in ('tiktok', 'instagram', 'youtube') if q in raw]
+    posted = raw.get('order') or raw.get('instagram') or raw.get('tiktok') or []
+    elsewhere = [t for q in targets for t in raw[q]]    # an item on any of the platforms doesn't go again
+else:
+    targets, posted, elsewhere = [platform], raw, []
 d = json.load(open(os.path.join(HERE, 'episodes.json')))
 
 # Town Legends (storyteller mysteries) and Explained (3D 'why you should never...' explainers) joined on Dec 23
@@ -67,13 +79,18 @@ for text in posted:
                 last = hit[0]
 if since_exp is None:
     since_exp = n_main
+for text in elsewhere:
+    hit = series_of(text)
+    if hit:
+        have[hit[0]].add(hit[1])
 
 ready = {s: [] for s in SERIES}
-start = 13 if platform == 'instagram' else 1
+start = 13 if platform in ('instagram', 'all') else 1
 for e in d['episodes']:
     if e['part'] >= start and e['part'] not in have['itt'] and (e['part'] < 15 or e.get('voice') == 'elevenlabs'):
         ready['itt'].append(e['part'])
 for e in d.get('shorts', []):
+    if e['series'] not in ready: continue          # a series outside the rotation (the daily glow-up) posts on its own schedule
     if e['number'] not in have[e['series']] and e.get('url'):
         ready[e['series']].append(e['number'])
 
@@ -82,27 +99,36 @@ exp_turn = since_exp >= EXP_EVERY
 # a holiday video ("priority_until": an ISO UTC time) jumps the rotation until then, so it goes out while it's timely
 import datetime as _dt
 _now = _dt.datetime.now(_dt.timezone.utc)
+priority_item = None
 for e in d.get('shorts', []):
     pu, pf = e.get('priority_until'), e.get('priority_from')
+    if e['series'] not in ready: continue
     if pf and _now < _dt.datetime.fromisoformat(pf.replace('Z', '+00:00')): continue
     if pu and e.get('url') and e['number'] not in have[e['series']] and _now < _dt.datetime.fromisoformat(pu.replace('Z', '+00:00')):
-        out = subprocess.run([sys.executable, os.path.join(HERE, 'post_payload.py'), platform, f"{e['series']}{e['number']}"],
-                             capture_output=True, text=True, check=True).stdout
-        p = json.loads(out); p['series'] = e['series']; p['turn_was'] = nxt; p['priority'] = pu
-        print(json.dumps(p, indent=1, ensure_ascii=False))
-        sys.exit(0)
+        priority_item = (f"{e['series']}{e['number']}", e['series'], pu)
+        break
+def emit(arg, series, turn, extra=None):
+    pl = {}
+    for q in targets:
+        pl[q] = json.loads(subprocess.run([sys.executable, os.path.join(HERE, 'post_payload.py'), q, arg],
+                                          capture_output=True, text=True, check=True).stdout)
+    if platform == 'all':
+        out = {'id': arg, 'series': series, 'turn_was': turn, 'payloads': pl}
+    else:
+        out = pl[platform]; out['series'] = series; out['turn_was'] = turn
+    out.update(extra or {})
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+    sys.exit(0)
+
+
+if priority_item:
+    emit(priority_item[0], priority_item[1], nxt, {'priority': priority_item[2]})
+
 turns = [ORDER[(ORDER.index(nxt) + k) % len(ORDER)] for k in range(len(ORDER))]
 turns = (['explained'] + turns) if exp_turn else (turns + ['explained'])
 for s in turns:
     if ready[s]:
         n = min(ready[s])
-        arg = str(n) if s == 'itt' else f'{s}{n}'
-        out = subprocess.run([sys.executable, os.path.join(HERE, 'post_payload.py'), platform, arg],
-                             capture_output=True, text=True, check=True).stdout
-        p = json.loads(out)
-        p['series'] = s
-        p['turn_was'] = 'explained' if exp_turn else nxt
-        print(json.dumps(p, indent=1, ensure_ascii=False))
-        sys.exit(0)
+        emit(str(n) if s == 'itt' else f'{s}{n}', s, 'explained' if exp_turn else nxt)
 held = [e['part'] for e in d['episodes'] if e['part'] >= 15 and e['part'] not in have['itt'] and e.get('voice') != 'elevenlabs']
 print(json.dumps({'none': True, 'waiting_for_new_voice': held[:5]}))
