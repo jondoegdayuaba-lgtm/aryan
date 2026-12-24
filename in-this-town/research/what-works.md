@@ -3,7 +3,7 @@
 Updated every day by the daily episode task. Newest findings at the top of each section. Numbers are lifetime views
 read from the platforms through Windsor.ai; small samples, so read them as tendencies.
 
-## 1. Our own numbers (pulled Dec 24, 2026, about 21:15 UTC)
+## 1. Our own numbers (pulled Dec 24, 2026, about 22:10 UTC)
 
 ### Story episodes beat every other format, on every platform
 
@@ -14,8 +14,8 @@ read from the platforms through Windsor.ai; small samples, so read them as tende
 | Town Legends #1-2 | 61, 113 | 62 | 855 (#2) |
 | Would You Rather #1-3 | 122-175 | 0-1 | not posted |
 | POV #1-2 | 162-187 | 1-3 | not posted |
-| Glow-Up Day 1 | 186 | 53 | 143 (only 1.5 h old) |
-| Pick a Present #1 | 97 | 31 | not posted |
+| Glow-Up Day 1 | 232 | 53 | 179 (only 2.5 h old) |
+| Pick a Present #1 | 139 | 56 | not posted |
 
 Skip rate on Instagram (left in the first 3 s): the best stories are at 22-31 %; WYR/POV/Legends are at 31-50 %.
 

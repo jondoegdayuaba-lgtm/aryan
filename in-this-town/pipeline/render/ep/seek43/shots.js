@@ -286,7 +286,8 @@ export function buildShots(TL) {
   add(ls('l12') - 0.1, 'town', DAY, (T, t, u, S, C) => {
     town(S, CTREE[0], CTREE[1] - 8, 0, 1.3);
     S.put(S.grandmaSeek, GM_TREE[0], GM_TREE[1], Math.PI, { armR: [-0.2, 0, -0.1], armL: [-0.3, 0, 0.15] }, 'sweet');
-    S.crowd.update(T, { mode: 'idle', face: 'nervous', look: GM_TREE });
+    // nobody stands between the camera and Grandma
+    S.crowd.update(T, { mode: 'idle', face: 'nervous', look: GM_TREE, keep: (p) => !(Math.abs(p.x - (GM_TREE[0] - 1.0)) < 3.4 && p.z < GM_TREE[1] - 0.5 && p.z > GM_TREE[1] - 20) });
     cam(C, T, u, [CTREE[0] - 2.5, 12.5, CTREE[1] - 22], [CTREE[0] - 1.8, 11.0, CTREE[1] - 19], [GM_TREE[0], 4.2, GM_TREE[1]], null, 40, 0.01);
   }, { chip: 'COUNT TO 1000?', hud: () => ({ icon: '🙈', text: '1000?' }) });
   // 25. "One.": close on Grandma, one hand up
@@ -455,10 +456,11 @@ export function buildShots(TL) {
     S.paperY.visible = false;
     S.put(S.gpYoung, STAGE[0] + 1.6, STAGE[1] - 3.0, -0.1, { armR: [-2.9 + Math.sin(T * 6) * 0.1, 0, -0.1], armL: [-2.6, 0, 0.3] }, 'laugh', 2.4);
     S.bigTrophy.visible = false;
-    S.crowd.update(T, { mode: 'cheer', look: [STAGE[0], STAGE[1] - 3] });
+    // clear the people between the camera and young Grandma, and right around her
+    S.crowd.update(T, { mode: 'cheer', look: [STAGE[0], STAGE[1] - 3], keep: (p) => !(Math.abs(p.x - (STAGE[0] - 0.7)) < 4.2 && p.z > STAGE[1] + 4.5) });
     S.put(S.gmYoung, STAGE[0] - 0.9, STAGE[1] + 6.5, 0.1, { armL: [-1.25, 0, 0.75 + Math.sin(T * 14) * 0.2], armR: [-1.25, 0, -0.75 - Math.sin(T * 14) * 0.2], head: [0, 0.35, 0] }, T > w('l17', 10) ? 'wink' : 'sweet');
     S.burst2([STAGE[0] + 1.6, 9.0, STAGE[1] - 2.6], 5 + Math.sin(T * 7), 0.45);
-    cam(C, T, u, [STAGE[0] - 0.6, 4.9, STAGE[1] + 14.5], [STAGE[0] - 0.5, 4.9, STAGE[1] + 13.5], [STAGE[0] + 0.2, 5.6, STAGE[1] + 1], null, 44, 0.01);
+    cam(C, T, u, [STAGE[0] - 1.0, 5.0, STAGE[1] + 15.6], [STAGE[0] - 0.9, 5.0, STAGE[1] + 14.6], [STAGE[0] - 0.2, 5.6, STAGE[1] + 1], null, 44, 0.01);
   }, { chip: 'SHE LET HIM WIN' });
   // 42. "You looked so happy on that bench.": back on the bench; Grandpa melts
   add(ls('gm3') - 0.1, 'town', DAY, (T, t, u, S, C) => {
