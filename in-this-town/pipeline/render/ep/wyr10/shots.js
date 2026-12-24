@@ -19,7 +19,7 @@ const W = await makeWYR({
     { a: 'STAY UP TILL MIDNIGHT', b: 'WAKE UP AT 5 AM', ask: ['q3a', 'q3b'], count: 'q3c',
       splitA: [[['legend2', 9, 0, 1, { cy: 0.45 }], 0], [['legend2', 11, 0, 1, { cy: 0.5 }], 'count']],
       splitB: [[['legend8', 8, 0, 1, { cy: 0.45 }], 0], [['legend8', 9, 0, 1, { cy: 0.45 }], 'count']],
-      twistA: [[['legend2', 12], 'q3d'], [['legend2', 13], ['q3d', 10]], [['legend2', 14], ['q3d', 12]], [['legend2', 15], ['q3d', 16]]],
+      twistA: [[['legend2', 11], 'q3d'], [['legend2', 13], ['q3d', 10]], [['legend2', 14], ['q3d', 12]], [['legend2', 15], ['q3d', 16]]],
       twistB: [[['legend8', 13], 'q3e'], [['legend8', 14], ['q3e', 9]], [['legend8', 15], ['q3e', 12]], [['legend8', 11], ['q3e', 14]]] },
   ],
   end: { line: 'end', a: ['legend2', 32, 0, 1, { cy: 0.45 }], b: ['legend8', 32, 0, 1, { cy: 0.45 }] },
