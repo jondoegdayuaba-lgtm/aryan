@@ -107,6 +107,13 @@
    "stability": 0.5,
    "style": 0.35,
    "tempo": 1.08
+  },
+  "announcer": {
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "name": "Liam (hyped race announcer, for Pick Your Racer)",
+   "stability": 0.4,
+   "style": 0.6,
+   "tempo": 1.08
   }
  }
 }
