@@ -42,11 +42,13 @@ def series_of(text):
 
 have = {s: set() for s in ORDER}
 last = None
+# a holiday video that jumped the queue doesn't take a turn: the rotation goes on from the post before it
+JUMPED = {(e['series'], e['number']) for e in d.get('shorts', []) if e.get('priority_until')}
 for text in posted:
     hit = series_of(text)
     if hit:
         have[hit[0]].add(hit[1])
-        if last is None:
+        if last is None and hit not in JUMPED:
             last = hit[0]
 
 ready = {s: [] for s in ORDER}
