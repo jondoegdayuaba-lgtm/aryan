@@ -2,7 +2,7 @@
 # The rule: in this town, on your birthday morning, the clouds write your name across the sky and the whole town looks
 # up and waves. My sister's said LILY with a little heart; Jake's was so big they saw it in the next town. I'm Theo.
 # On my eighth birthday the sky wrote... THEA. On my ninth: TOE ("Happy birthday, Toe!"), and for a whole year everyone
-# called me Toe; even the dog looked at my feet. On my tenth I didn't look up, until Grandpa knocked on my window.
+# called me Toe; even the dog looked at my feet. On my tenth I didn't look up, until Grandpa tapped me on the shoulder.
 # The clouds weren't writing anything: they were drawing, a giant picture of me blowing out ten candles with everyone I
 # love around me. Nobody had ever got a picture. Grandpa: "Names are easy, kiddo. The sky's been practising." Nobody
 # calls me Toe any more. Except Jake. This year the sky spelled his name... JAEK.
@@ -38,7 +38,7 @@ LINES = [
     ("l07", "For a whole year, everybody called me Toe. Even the dog looked at my feet.", 0.5,
      {"range": 1.3, "pitch": 0.2, "el_text": "[sighs] For a whole year, everybody called me Toe. [laughs] Even the dog looked at my feet!"}),
     ("l08", "So on my tenth birthday, I didn't even look up.", 0.6, {"range": 1.05, "speed": 0.93, "el_text": "[quietly] So on my tenth birthday... I didn't even look up."}),
-    ("l09", "Then Grandpa knocked on my window.", 0.6, {"range": 1.2, "speed": 0.95, "el_text": "[curious] Then Grandpa knocked on my window."}),
+    ("l09", "Then Grandpa tapped me on the shoulder.", 0.6, {"range": 1.2, "speed": 0.95, "el_text": "[curious] Then Grandpa tapped me on the shoulder."}),
     ("g0", "Theo. You need to see this.", 0.35, {**GRANDPA, "el_text": "[whispering, amazed] Theo... you need to see this.", "el_role": "old_man"}),
     ("l10", "The clouds weren't writing anything. They were drawing.", 0.6,
      {"range": 1.4, "pitch": 0.4, "el_text": "[amazed] The clouds weren't writing anything... [excited] they were DRAWING!"}),
