@@ -1200,9 +1200,10 @@
     "animation",
     "shorts"
    ],
-   "url": "",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0578c590e6cd3352d91680c3ebc0960f3a821e5e/in-this-town/legend04-clock.mp4",
    "priority_from": "2026-12-26T00:00:00Z",
-   "priority_until": "2027-01-01T12:00:00Z"
+   "priority_until": "2027-01-01T12:00:00Z",
+   "voice": "elevenlabs"
   }
  ]
 }
