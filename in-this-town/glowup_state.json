@@ -16,7 +16,19 @@
     "prompt": "Comment one word: BATH or SIT",
     "comment": "🗳️ VOTE FOR DAY 2! Comment ONE word 👇\n🛁 BATH (her first bath... EVER)\n🐾 SIT (just ONE sit)\nMost votes wins, and Day 2 starts with YOUR choice!"
    },
-   "posts": {},
+   "posts": {
+    "tiktok": {
+     "video_id": "7722943106647215399",
+     "posted_at": "2026-12-24T18:43:15Z",
+     "url": "https://www.tiktok.com/@wuevtoss/video/7722943106647215399"
+    },
+    "instagram": {
+     "media_id": "18121081820110104",
+     "posted_at": "2026-12-24T18:45:03Z",
+     "permalink": "https://www.instagram.com/reel/DhV4DJ9B888/",
+     "poll_comment_id": "17998102640851050"
+    }
+   },
    "result": null
   }
  ]
