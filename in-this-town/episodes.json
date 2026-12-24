@@ -1448,7 +1448,7 @@
    "title": "Christmas Eve Edition",
    "ep_folder": "wyr10",
    "file": "wyr10-christmas.mp4",
-   "url": "",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/ab379ddd71cf0e3083e5a1477e16ce191bdae979/in-this-town/wyr10-christmas.mp4",
    "voice": "elevenlabs",
    "headline": "Would You Rather...? 🎄 Christmas Eve edition (Would You Rather #10)",
    "description": "A snowman that walks around town every night, or a tree that grows brand new mittens every morning? Your dog can talk for a whole day, or your grandpa turns ten again? Stay up till midnight on Christmas Eve, or wake up at five on Christmas morning? Comment A or B! 👇 Merry Christmas! 🎅",
@@ -1490,6 +1490,34 @@
     "animation",
     "shorts"
    ]
+  },
+  {
+   "series": "legend",
+   "number": 9,
+   "title": "The Paper Stars",
+   "ep_folder": "legend9",
+   "file": "legend09-paper-stars.mp4",
+   "headline": "In this town, a paper star appears on every door on the longest night ⭐ (Town Legends #9)",
+   "description": "Inside each one is a note, written just for whoever lives there. Nobody has ever seen who leaves them... so Sam, the new kid who thought nobody even knew his name, stayed up and watched the street. ⭐ Look at the handwriting at the end. 📜 Follow for the next Town Legend!",
+   "tiktok_tags": "#townlegends #story #paperstars #winter #wholesome #friendship #roblox #animation #fyp",
+   "ig_tags": "#townlegends #story #paperstars #winter #wholesome #friendship #roblox #animation #reels",
+   "yt_title": "The Paper Stars ⭐ Who Leaves Them on Every Door? (Town Legends #9) #shorts",
+   "yt_tags": "#townlegends #paperstars #wholesome #shorts",
+   "tags": [
+    "town legends",
+    "story",
+    "paper stars",
+    "winter",
+    "snow",
+    "friendship",
+    "kindness",
+    "wholesome",
+    "roblox",
+    "animation",
+    "shorts"
+   ],
+   "url": "",
+   "voice": "elevenlabs"
   }
  ]
 }
