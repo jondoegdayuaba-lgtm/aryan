@@ -1,0 +1,22 @@
+{
+ "series": "Pepper's 30-Day Glow-Up",
+ "note": "Daily vote series. The 14:20 UTC task counts the newest posted day's vote and builds the next day; the 18:42 UTC task posts it to TikTok and Instagram. Counts are real comments only (one per user per platform); never invented.",
+ "days": [
+  {
+   "day": 1,
+   "ep_folder": "glowup1",
+   "file": "glowup01-pepper-day1.mp4",
+   "days_left": 30,
+   "show_ready": 0,
+   "vote": {
+    "options": [
+     "BATH",
+     "SIT"
+    ],
+    "prompt": "Comment one word: BATH or SIT"
+   },
+   "posts": {},
+   "result": null
+  }
+ ]
+}
