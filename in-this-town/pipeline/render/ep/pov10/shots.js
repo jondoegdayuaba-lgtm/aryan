@@ -3,7 +3,7 @@
 import { makeMontage } from '../montage_engine.js';
 
 const M = await makeMontage({
-  chip: '❄️ WINTER IN THIS TOWN',
+  chip: '❄️ WINTER LIFE',
   stampTitle: 'WINTER RULE!',
   beats: [
     [['legend2', 1], 0],
@@ -31,9 +31,9 @@ const M = await makeMontage({
     [['legend4', 13], 'p10'],
     [['legend4', 15], ['p10', 7]],
   ],
-  clock: [[0, '⛄ THE TOWN SQUARE'], ['p03', '🌳 THE PARK'], ['p04', '🚉 THE STATION'], ['p05', '🕰️ THE CLOCK TOWER'],
-    ['p06', '🤫 THE SECRET'], ['p07', '🛷 NUMBER NINE'], ['p08', '🧶 MRS. PELL\'S COTTAGE'], ['p09', '🔦 EVERY NIGHT'],
-    ['p10', '🕰️ THE TOP OF THE TOWER']],
+  clock: [[0, '⛄ THE SQUARE'], ['p03', '🌳 THE PARK'], ['p04', '🚉 THE STATION'], ['p05', '🕰️ THE TOWER'],
+    ['p06', '🤫 THE SECRET'], ['p07', '🛷 NUMBER 9'], ['p08', '🧶 THE COTTAGE'], ['p09', '🔦 EVERY NIGHT'],
+    ['p10', '🕰️ UP THE TOWER']],
   rules: [
     { at: ['p02', 5], text: 'SNOWMEN GO FOR WALKS', emoji: '⛄', color: '#3aa0ff' },
     { at: ['p03', 11], text: 'MITTENS GROW ON TREES', emoji: '🧤', color: '#22c55e' },
