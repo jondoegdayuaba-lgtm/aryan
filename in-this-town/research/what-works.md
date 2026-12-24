@@ -69,6 +69,41 @@ slot). Don't propose this change again; the daily research only reports the numb
 - Shorts advice that agrees across sources: the hook is the first frame (no intro), the hook line on screen for viewers with the
   sound off, picture and narration saying the same thing, and "but... therefore..." story beats.
 
+## 5. Upgrades for every new video (from the user's screenshots, Dec 24, 2026)
+
+The user sent slides from a guide called "Why Your 'In This Town' Videos Get 1,000 Views (And How to Fix It)" and asked for
+these upgrades on every In This Town part and on every other video we make (the glow-up days too). Before writing a
+script, go through all five; before publishing, check them on the QC sheet.
+
+1. **The script decides, not the animation.** "Simple animation + great story" beats "amazing animation + boring story".
+   Our own numbers agree: Parts 15 and 19 got 1,460-1,616 Instagram views with the same renderer that gave other parts
+   ~140-480. So write the script first and spend the time there: write two or three versions of the opening and the twist,
+   keep the strongest, and only then build sets and shots. Cut any line that isn't funny, exciting or moving.
+2. **An emotional trigger from real life.** "Everyone has a grandma, and knows the fear of losing them. You're hooked." The
+   magic rule is only the way in; underneath it there must be a feeling every kid and parent has had: being afraid to lose a
+   grandparent or an old pet, a best friend moving away, being the new kid, a parent who is always busy, a new baby in the
+   house, being picked last, getting older. Say the real stake out loud early ("Grandpa has started forgetting things"), and
+   end warm (no horror, nobody dies on screen). For the glow-up: Pepper is the dog nobody believed in, and her family wants
+   to be proud of her.
+3. **Identity: our start is our signature.** "Same format, his own identity. People stop scrolling because of it." Everyone
+   uses "In this town"; what is ours is the family. The recurring cast is the brand: me (the narrator), Grandpa, Grandma,
+   Pickles the dog, Sergeant Sniffles, Mr. Ortiz, the mayor. Bring them back, name them, let viewers know them. Every
+   video opens the same recognisable way: the hook is a close-up of a face at the story's biggest moment (not a wide shot),
+   then our own town-bell sting (one short three-note phrase, made once and reused in every mix) under the first
+   "In this town...". For the glow-up the start is Pepper's face reacting to "YOU VOTED: ..." with the DAY counter.
+4. **Faces.** "Shock, anger, fear, joy. You feel what the character feels." Every emotional beat gets a close-up of a face
+   with the strongest fitting expression (shock, scream, furious, scared, gladCry, sob, starry, hugeGrin), held for at least
+   0.7 s. After every reveal, cut to the person hearing it and hold their reaction. On the QC sheet, every key line must
+   show a face big enough to read on a phone; a face that is only a few pixels in a wide shot doesn't count.
+5. **Camera.** "Moves with the story. Close-ups when it hits. Wide shots for the town." Open each new place with a wide
+   shot; push in slowly while tension builds; cut to a close-up (with a small shake for shock) on the hit; pull back wide
+   when the whole town reacts. No camera stays still for more than about 2 s.
+
+How our videos measure up today: 1 and 5 we mostly do (Part 43 has a wide for each place and close-ups on the hits).
+2 is half there: our best stories have family warmth, but none has used a real-life fear yet. 3 is our weakest point:
+nothing in the first second marks a video as ours. 4: we have ~70 expressions, but in wide shots they are too small to
+read, and reactions after reveals are often not held.
+
 ## 3. Ideas, ranked (the daily task takes the top one that fits the genre rotation)
 1. **Grandpa's hide and seek, part 2** (heartfelt/comedy, sequel to our #2 hit). Now there are two of us on the bench, and the
    whole town is hunting us with drones, a detective dog and Mr. Ortiz the tree. This year the seeker is Grandma. She finds
