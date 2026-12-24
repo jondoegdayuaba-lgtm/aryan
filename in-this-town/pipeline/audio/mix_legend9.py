@@ -97,8 +97,10 @@ def slide_up(d=0.45, f0=500, f1=1500):
 t2 = w('n01', 12); POP2 = t2 + 0.15; t3 = ls('n02') - 0.1; t4 = ls('n03') - 0.05; NOTE4 = w('n03', 2) + 0.05
 t5 = w('n03', 8) - 0.05; NOTE5 = w('n03', 10) + 0.05; t6 = ls('n04') - 0.1; t7 = ls('n05') - 0.1; t8 = w('n05', 9) - 0.1
 t9 = ls('n06') - 0.1; t10 = ls('n07') - 0.1; tMid = w('n07', 1); tLook = w('n07', 2); t11 = w('n07', 4) - 0.1
-t12 = ls('n08') - 0.05; tStarW = w('n08', 6); t13 = ls('n09') - 0.05; HOP = ls('n09') + 0.5; t14 = w('n09', 5) - 0.1
-t15 = ls('n10') - 0.1; t16 = w('n10', 6) - 0.1; t17 = ls('n11') - 0.1; t18 = w('n11', 5) - 0.1; t19 = w('n11', 15) - 0.1
+t12 = ls('n08') - 0.05; tStarW = w('n08', 6); t13 = ls('n09') - 0.05; t13b = w('n09', 6) - 0.1; HOP = w('n09', 8) - 0.1
+tSpot = w('n09', 12) - 0.1; tGasp = w('n09', 15) - 0.05; t14 = w('n09', 16) - 0.1; tUntil = w('n04', 8)
+ZX0, ZX1 = -30, 9; ZPOPS = [t13 + (dx - ZX0) / (ZX1 - ZX0) * (t13b - t13 + 0.1) for dx in (-24, -22, 5.6)]
+t15 = ls('n10') - 0.1; t16 = w('n10', 5) - 0.1; t16b = w('n10', 12) - 0.1; t17 = ls('n11') - 0.1; t18 = w('n11', 5) - 0.1; t19 = w('n11', 15) - 0.1
 t20 = ls('s1') - 0.1; t21 = ls('l1') - 0.1; t22 = ls('l2') - 0.1; t23 = w('l2', 6) - 0.1; t24 = w('l2', 12) - 0.1
 t25 = ls('s2') - 0.1; t26 = ls('l3') - 0.1; t27 = ls('n12') - 0.1; GIVE = w('n12', 2) + 0.2; t28 = w('n12', 7) - 0.1
 NOTE28 = w('n12', 8); tFriends = w('n12', 12); t29 = ls('n13') - 0.1; t30 = ls('n14') - 0.1; POP30 = w('n14', 6)
@@ -116,7 +118,12 @@ waltz(t3, t6 - 0.05, gain=0.022, bpm=120, lead='glock', bells=True, mel=False, s
 for tt in (NOTE4, NOTE5): harp_gliss(tt, ['F4', 'A4', 'C5', 'F5'], 0.012, 0.05)
 music.add(strings(['F3', 'A3', 'C4', 'F4'], 1.4, 1600, 0.3, 0.8), NOTE5 + 0.6, 0.016)
 # "nobody has ever seen who leaves them": the mystery tiptoe
-tiptoe(t6, t7 - 0.05, gain=0.045, bpm=96)
+tiptoe(t6, tUntil - 0.1, gain=0.045, bpm=96)
+# "Until this year.": a riser, a deep bell, a low held chord
+music.add(riser(0.7, 200, 1800), tUntil - 0.7, 0.006)
+music.add(dong(110.0, 3.0), tUntil, 0.024)
+music.add(stab(['D2', 'A2', 'D3', 'F3'], 0.5, 1400), tUntil, 0.022)
+music.add(strings(['D3', 'A3', 'D4'], t7 - tUntil + 0.2, 1000, 0.1, 0.5), tUntil + 0.05, 0.02)
 # Sam, the new kid: a lonely celesta; "didn't think anyone knew his name": a falling line, very soft
 music.add(strings(['D3', 'F3', 'A3'], t9 - t7 + 0.3, 1100, 0.6, 0.6), t7, 0.02)
 for k, n_ in enumerate(['A5', 'C6', 'D6', 'A5', 'G5', 'F5']): music.add(celesta(midi(nm(n_)), 1.5), t7 + 0.25 + k * 0.42, 0.014, 0.15)
@@ -131,7 +138,12 @@ music.add(strings(['D3', 'A3', 'D4', 'F4'], t11 - t10 + 0.4, 900, 0.5, 0.4), t10
 music.add(reed(midi(nm('A3')), 0.3, 1400), tLook + 0.05, 0.012, 0.1)
 music.add(reed(midi(nm('D4')), 0.45, 1400), tLook + 0.36, 0.012, 0.1)
 # the toy car: a bouncy pizzicato run; the hop onto the step: a boing; zooming off: faster, a riser
-hurry(t11 + 0.3, t14 - 0.05, gain=0.04, bpm=144)
+hurry(t11 + 0.3, t13 - 0.05, gain=0.04, bpm=144)
+hurry(t13, tSpot - 0.05, gain=0.046, bpm=168)
+# "Then it spotted Sam": the music cuts; a brass dun-DUN; a cymbal hit on Sam
+music.add(stab(['D3', 'F3', 'A3'], 0.22, 2200), tSpot + 0.05, 0.03)
+music.add(stab(['C#3', 'E3', 'G3', 'A#3'], 0.5, 2600), tSpot + 0.38, 0.036)
+music.add(cymbal(1.2, 3) if 'cymbal' in globals() else riser(0.3, 3000, 6000), tGasp, 0.012)
 music.add(boing(260, 400, 0.3), HOP + 0.05, 0.012, 0.0)
 twinkle(HOP + 0.42, 0.012, ('F6', 'A6'))
 hurry(t14, t17 - 0.05, gain=0.046, bpm=172)
@@ -215,9 +227,16 @@ sfx.add(cloth(0.3, 7), tLook - 0.05, 0.01, 0.0)
 sfx.add(car_pass(t12 - t11 + 0.1, [0.05, 0.25, 0.6, 1.0, 0.8], 180, 240, 1), t11, 0.02, -0.3)
 # 12: tracking alongside it: a steady buzz; the tyres
 sfx.add(car_pass(t13 - t12 + 0.05, [0.8, 0.8, 0.8], 230, 236, 2), t12, 0.016, 0.0)
-# 13: up the path, slowing, stopping; the star hops onto the step
-sfx.add(car_pass(0.6, [0.9, 0.7, 0.3, 0.0], 230, 150, 3), t13, 0.018, 0.1)
-sfx.add(click(4), t13 + 0.55, 0.01, 0.1)
+# 13a: racing along the street: a higher whine; a whoosh and a pop at each door
+sfx.add(car_pass(t13b - t13 + 0.05, [0.9, 1.0, 1.0, 0.9], 270, 300, 7), t13, 0.02, 0.0)
+for k, tp in enumerate(ZPOPS): star_pop(tp, 0.014, [-0.3, -0.2, 0.25][k], k); sfx.add(whoosh(0.25), tp - 0.1, 0.006, 0.2)
+# 13b: up the path, slowing, stopping; the star hops onto the step
+sfx.add(car_pass(0.6, [0.9, 0.7, 0.3, 0.0], 230, 150, 3), t13b, 0.018, 0.1)
+sfx.add(click(4), t13b + 0.55, 0.01, 0.1)
+# 13c: the car whips round: a tyre skid in the snow, the motor revving; 13d: a flash on Sam
+sfx.add(lp(hp(noise(0.45), 900), 5000) * np.sin(np.pi * tvec(0.45) / 0.45), tSpot + 0.02, 0.016, 0.1)
+sfx.add(car_pass(tGasp - tSpot + 0.1, [0.4, 1.0, 0.6], 260, 340, 8), tSpot, 0.018, 0.1)
+sfx.add(whoosh(0.3), tGasp - 0.05, 0.01, -0.1)
 sfx.add(whoosh(0.3), HOP, 0.008, 0.1)
 star_pop(HOP + 0.4, 0.018, 0.2, 3)
 # 14: zooming off: the whine climbs and fades away down the street

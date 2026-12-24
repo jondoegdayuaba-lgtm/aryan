@@ -104,6 +104,13 @@ export function buildShots(TL) {
     S.put(S.hollis, 5.5, 11.3, Math.PI + 0.15 * Math.sin(T * 1.3), { head: [0, 0.25 * Math.sin(T * 1.6), 0] }, 'stare');
     cam(C, T, u, [6.4, 3.8, 3.6], [6.0, 3.9, 5.0], [5.5, 3.9, 10.6], null, 38, 0.01);
   });
+  // 6b. "Until this year.": a fast push in on a lit window across the street: a kid, wide awake, watching
+  add(w('n04', 8) - 0.1, NIGHT, (T, t, u, S, C) => {
+    town(S, T, 'night', [1, 0, -3]);
+    doors(S, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    samWin(S, { head: [0.05, -0.15 + 0.1 * Math.sin(T * 1.2), 0] }, 'determined');
+    cam(C, T, u, [1.6, 4.0, 4.6], [0.5, 4.5, -4.9], [0.3, 4.5, -8.6], null, 40, 0.008, easeOut);
+  });
   // ===== SAM =====
   // 7. "Sam, who was nine, had just moved to town.": a snowy day; Sam by his moving boxes waves at a man who walks past
   add(ls('n05') - 0.1, DAY, (T, t, u, S, C) => {
@@ -126,7 +133,7 @@ export function buildShots(TL) {
   add(ls('n06') - 0.1, NIGHT, (T, t, u, S, C) => {
     town(S, T, 'night', [1, 0, -3]);
     doors(S, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
-    samWin(S, { head: [0, 0.2 * Math.sin(T * 0.8), 0] }, 'neutral');
+    samWin(S, { head: [0, 0.2 * Math.sin(T * 0.8), 0] }, T > w('n06', 9) ? 'determined' : 'neutral');
     cam(C, T, u, [2.4, 4.8, 3.2], [0.9, 4.6, -3.0], [0.3, 4.5, -8.4], null, 42, 0.008);
   }, { time: { text: '🌙 THE LONGEST NIGHT', t0: () => ls('n06') } });
   // 10. "At midnight, something came buzzing...": close on Sam at the glass; sleepy, then his head snaps round
@@ -153,9 +160,22 @@ export function buildShots(TL) {
     const k = smooth(w('n08', 6) - 0.3, w('n08', 8), T);
     cam(C, T, u, [x + 0.5, lerp(1.6, 1.9, k), -2.6 + lerp(4.6, 3.0, k)], null, [x - 0.1, lerp(1.1, 1.55, k), -2.6], null, lerp(40, 34, k), 0.006, (q) => q);
   });
-  // 13. "It stopped at every door.": up the path at number nine; a star hops off the back onto the step
-  N.hop = ls('n09') + 0.5;
-  add(ls('n09') - 0.05, NIGHT, (T, t, u, S, C) => {
+  // 13a. "It zipped from door to door,": racing along the street; a star pops onto each door as it passes
+  const tZ0 = ls('n09') - 0.05, tZ1 = w('n09', 6) - 0.1, ZX0 = -30, ZX1 = 9;
+  const zx = (T) => lerp(ZX0, ZX1, clamp((T - tZ0) / (tZ1 - tZ0 + 0.1)));
+  add(tZ0, NIGHT, (T, t, u, S, C) => {
+    town(S, T, 'night', [zx(T), 0, 0], true, [40, 22, 34]);
+    const x = zx(T);
+    S.carAt(x, 1.0, 0, T);
+    S.trackLine(-40, x - 0.8, 1.0);
+    DOORS.forEach(([dx, dz, d], k) => { if (k === 6 || k === 8) return;
+      const tp = tZ0 + (dx - ZX0) / (ZX1 - ZX0) * (tZ1 - tZ0 + 0.1), pk = dx < ZX0 ? 1 : pop(T, tp, 0.28);
+      if (pk > 0) S.placeStar(k, dx + 0.6, 0.62 * 1.3, dz + d * 0.55, d > 0 ? 0 : Math.PI, 1.3 * 1.25 * pk, d * -0.18); });
+    cam(C, T, u, [x - 6.5, 4.4, 9.0], null, [x + 3.5, 1.4, -4.5], null, 46, 0.04, (q) => q);
+  });
+  // 13b. "...leaving a star at each one.": up the path at number nine; a star hops off the back onto the step
+  N.hop = w('n09', 8) - 0.1;
+  add(tZ1, NIGHT, (T, t, u, S, C) => {
     town(S, T, 'night', [10, 0, 5]);
     doors(S, [6, 7, 8]);
     const z = lerp(3.0, 8.0, easeOut(clamp(t / 0.5)));
@@ -166,11 +186,28 @@ export function buildShots(TL) {
     S.burst([p[0], p[1], p[2] + 0.2], 3.4, k >= 1 ? (1 - clamp((T - N.hop - 0.4) / 0.5)) * 0.8 : 0, T);
     cam(C, T, u, [5.0, 3.2, 2.4], [5.4, 3.0, 3.0], [10.6, 1.4, 8.8], null, 42, 0.008);
   });
-  // 14. "Then it zoomed off, to the last house on the street.": high and wide; the car zooms east leaving its tracks
-  add(w('n09', 5) - 0.1, NIGHT, (T, t, u, S, C) => {
+  // 13c. "Then it spotted Sam,": the car whips round on the path; its headlights swing straight at us (at Sam's window)
+  const tSpot = w('n09', 12) - 0.1, tGasp = w('n09', 15) - 0.05;
+  add(tSpot, NIGHT, (T, t, u, S, C) => {
+    town(S, T, 'night', [8, 0, 2]);
+    doors(S, [7, 8]);
+    S.trackLine(-10, 10.5, -2.6);
+    const k = easeOut(clamp(t / 0.35)), ry = lerp(-Math.PI / 2, -Math.PI / 2 - 2.62, k);
+    S.carAt(10.5, 7.0 - 1.2 * k, ry, T * 2.2);
+    cam(C, T, u, [5.2, 1.5, -2.4], [5.6, 1.4, -1.6], [10.4, 0.9, 6.6], null, 40, 0.02);
+  });
+  // 13d. "...Sam,": Sam at his window, caught in the light
+  add(tGasp, NIGHT, (T, t, u, S, C) => {
+    town(S, T, 'night', [0, 0, -5]);
+    samWin(S, { head: [-0.1, 0, 0], armL: [-0.95, 0, 0.3], armR: [-0.95, 0, -0.3] }, 'shock');
+    S.burst([1.4, 4.2, -7.2], 5.5, 0.55 + 0.2 * Math.sin(T * 30), T);
+    cam(C, T, u, [0.6, 4.5, -5.6], [0.55, 4.5, -6.0], [0.3, 4.45, -9.4], null, 38, 0.03);
+  });
+  // 14. "...and zoomed away!": high and wide; the car zooms east leaving its tracks
+  add(w('n09', 16) - 0.1, NIGHT, (T, t, u, S, C) => {
     town(S, T, 'night', [30, 0, 2], true, [60, 26, 40]);
-    doors(S);
-    const d = le('n09') - w('n09', 5) + 0.3, k = clamp(t / d), x = lerp(12, 51, easeIn(k, 1.5));
+    doors(S, [8]);
+    const d = le('n09') - w('n09', 16) + 0.3, k = clamp(t / d), x = lerp(12, 51, easeIn(k, 1.5));
     S.carAt(x, 1.0, 0, T);
     S.trackLine(12, x - 0.8, 1.0);
     cam(C, T, u, [-2, 10, -3.4], [16, 8.6, -3.6], [x, 0.8, 1.0], null, 44, 0.008, (q) => q);
@@ -185,14 +222,25 @@ export function buildShots(TL) {
     else { const p = [lerp(SAM_DOOR[0], 10.5, k), lerp(-6.9, -1.0, k)]; S.put(S.sam, p[0], p[1], face([SAM_DOOR[0], -6.9], [10.5, -1.0]), RUN(T), 'determined'); }
     cam(C, T, u, [11.6, 3.0, 0.6], [12.1, 2.9, 1.3], [6.8, 2.2, -5.6], null, 42, 0.012);
   });
-  // 16. "...and followed its tracks.": low on the tyre tracks; Sam's boots run past; Lucy's window glows far ahead
-  add(w('n10', 6) - 0.1, NIGHT, (T, t, u, S, C) => {
-    town(S, T, 'night', [36, 0, 2], true, [40, 20, 30]);
+  // 16. "...and chased it,": racing alongside Sam down the tracks, snow flying
+  const tCh = w('n10', 5) - 0.1, tLast = w('n10', 12) - 0.1;
+  add(tCh, NIGHT, (T, t, u, S, C) => {
+    const x = 22 + t * 7.0;
+    town(S, T, 'night', [x, 0, 2], true, [40, 20, 30]);
     doors(S);
     S.trackLine(12, 51, 1.0);
-    const x = 33.2 + t * 6.2;
-    S.put(S.sam, x, 2.0, Math.PI / 2 + 0.1, RUN(T), 'determined');
-    cam(C, T, u, [24.5, 0.9, -0.5], [25.6, 1.0, -0.3], [44, 1.8, 5.0], null, 40, 0.01);
+    S.put(S.sam, x, 1.6, Math.PI / 2, RUN(T, { walk: T * 11, walkAmp: 0.65, lean: 0.24 }), 'determined');
+    cam(C, T, u, [x + 3.4, 2.7, -5.0], null, [x - 0.5, 2.2, 1.6], null, 48, 0.05, (q) => q);
+  });
+  // 16b. "...all the way to the last house on the street.": the tracks run up to the last house; the car parked under a warm window
+  add(tLast, NIGHT, (T, t, u, S, C) => {
+    town(S, T, 'night', [52, 0, 5]);
+    doors(S);
+    S.trackLine(12, 51, 1.0);
+    S.carAt(55.4, 8.6, Math.PI * 0.75, T, false);
+    const x = Math.min(50.8, 44 + t * 5.2);
+    S.put(S.sam, x, 3.4 + (x - 44) * 0.25, Math.PI / 2 - 0.4, x < 50.8 ? RUN(T) : { head: [0.1, 0, 0] }, 'stare');
+    cam(C, T, u, [40.5, 5.6, -5.0], [41.5, 5.2, -4.2], [53.0, 3.0, 9.0], null, 44, 0.01);
   });
   // ===== LUCY =====
   // 17. "In the window sat Lucy.": over Sam's shoulder; the car parked under the warm window; Lucy in her armchair
