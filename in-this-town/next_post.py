@@ -10,6 +10,9 @@ A short with "priority_until" (a holiday video) goes first, whatever the turn, u
 "priority_from", only from that time on).
 Within a series, the lowest number not posted yet goes first (In This Town on Instagram counts from Part 13).
 An In This Town part from 15 up waits until it has its ElevenLabs voice ("voice": "elevenlabs").
+Back to the story (the user, Dec 24: "stop thr games and bring it back to the story and in this town"; the finished
+games stay queued: "Keep them queued"): In This Town goes every other post. In between, the other series take turns in
+their order, with an Explained every other time.
 Prints the payload JSON (as post_payload.py does), or {"none": true, ...} if nothing is ready.
 
 One video for every platform (the user, Dec 24: "u need to post the same vid for all 3 platforms not a dif one for
@@ -70,12 +73,25 @@ since_exp = None     # main-rotation posts since the newest Explained
 # a holiday video that jumped the queue doesn't take a turn: the rotation goes on from the post before it
 JUMPED = {(e['series'], e['number']) for e in d.get('shorts', []) if e.get('priority_until')}
 n_main = 0
+newest = None        # the newest post that took a turn (any series)
+last_other = None    # the newest post from the main rotation other than In This Town
+n_other = 0          # such posts since the newest Explained
+since_exp_o = None
 for text in posted:
     hit = series_of(text)
     if hit:
         have[hit[0]].add(hit[1])
         if hit in JUMPED:
             continue
+        if newest is None:
+            newest = hit[0]
+        if hit[0] == 'explained':
+            if since_exp_o is None:
+                since_exp_o = n_other
+        elif hit[0] != 'itt':
+            n_other += 1
+            if last_other is None:
+                last_other = hit[0]
         if hit[0] == 'explained':
             if since_exp is None:
                 since_exp = n_main
@@ -130,8 +146,17 @@ def emit(arg, series, turn, extra=None):
 if priority_item:
     emit(priority_item[0], priority_item[1], nxt, {'priority': priority_item[2]})
 
-turns = [ORDER[(ORDER.index(nxt) + k) % len(ORDER)] for k in range(len(ORDER))]
+# In This Town every other post
+if newest != 'itt' and ready['itt']:
+    emit(str(min(ready['itt'])), 'itt', 'itt')
+OTHERS = [x for x in ORDER if x != 'itt']
+if since_exp_o is None:
+    since_exp_o = n_other
+nxt = OTHERS[(OTHERS.index(last_other) + 1) % len(OTHERS)] if last_other else OTHERS[0]
+exp_turn = since_exp_o >= 1
+turns = [OTHERS[(OTHERS.index(nxt) + k) % len(OTHERS)] for k in range(len(OTHERS))]
 turns = (['explained'] + turns) if exp_turn else (turns + ['explained'])
+turns += ['itt']
 for s in turns:
     if ready[s]:
         n = min(ready[s])
