@@ -170,14 +170,20 @@ export function buildShots(TL) {
   // 12. "Mr. Pemberton?": Maya steps out from behind the oak
   add(ls('m1') - 0.1, NIGHT, (T, t, u, S, C) => {
     town(S, 'night', [-4, H0, -1], false);
+    // she steps out from the side of the trunk (the side away from the camera's line) to OUT
     const k = smooth(ls('m1') - 0.1, ls('m1') + 0.6, T);
-    const x = lerp(HIDE[0] - 1.2, OUT[0], k), z = lerp(HIDE[1] + 0.4, OUT[1], k);
+    const dO = new THREE.Vector2(OAK[0] - PEMP[0], OAK[1] - PEMP[1]).normalize(), SIDE = [OAK[0] + dO.y * 1.7, OAK[1] - dO.x * 1.7];
+    const x = lerp(SIDE[0], OUT[0], k), z = lerp(SIDE[1], OUT[1], k);
     S.put(S.maya, x, z, face([x, z], PEMP), { walk: k < 1 ? T * 6 : null, walkAmp: 0.3 * (1 - k), armL: [-0.3, 0, 0.2], armR: [-0.3, 0, -0.2] }, 'gasp');
     S.put(S.pem, PEMP[0], PEMP[1], face(PEMP, OUT), { armL: [-1.1, 0, 0.25], armR: [-1.25, 0, -0.2], head: [0.1, 0, 0] }, 'shock');
     S.mbDoor.rotation.y = -1.9;
     S.torchOn(true, S.hand(S.pem, false), new THREE.Vector3(0.3, -1, 0.4).normalize(), 0.8);
     inHand(S, S.pem, 3, true, [-1.2, S.pem.root.rotation.y + Math.PI, 0], 0.3);
+    // the camera is set from where she ends up, so she steps out from behind the oak into the shot
+    S.put(S.maya, OUT[0], OUT[1], face(OUT, PEMP), {}, 'gasp'); const hEnd = headOf(S.maya);
     ots(C, T, S.maya, S.pem, -3.8, 1.6, 0.35, 0, 36);
+    S.put(S.maya, x, z, face([x, z], PEMP), { walk: k < 1 ? T * 6 : null, walkAmp: 0.3 * (1 - k), armL: [-0.3, 0, 0.2], armR: [-0.3, 0, -0.2] }, 'gasp');
+    const hNow = headOf(S.maya); C.lookAt(hEnd.clone().lerp(hNow, 0.35)); C.updateMatrixWorld(true);
   });
   // 13. "He jumped so high he nearly dropped his flashlight.": the jump; the torch tumbles up and he catches it
   const tJump = w('n11', 1);
@@ -285,13 +291,13 @@ export function buildShots(TL) {
     S.mbDoor.rotation.y = -1.9;
     const mp = [-1.6, 2.8], pp = [1.9, 2.6];
     const wv = T > w('n15', 16) ? Math.sin(T * 9) * 0.35 : 0;
-    S.put(S.maya, mp[0], mp[1], face(mp, [pp[0], pp[1] + 1.5]) - 0.2, { armR: [-1.1, 0, -0.3], armL: [-2.6 + wv * 0.4, 0, 0.35 + wv] }, 'hugeGrin');
-    inHand(S, S.maya, 5, true, [-0.6, S.maya.root.rotation.y + Math.PI, 0], 0.3);
-    S.put(S.pem, pp[0], pp[1], face(pp, [mp[0], mp[1] + 1.5]) + 0.2, { armL: [-1.1, 0, 0.3], armR: [-2.6 - wv * 0.4, 0, -0.35 - wv] }, 'laugh');
-    inHand(S, S.pem, 3, false, [-0.6, S.pem.root.rotation.y + Math.PI, 0], 0.3);
+    S.put(S.maya, mp[0], mp[1], face(mp, [0, 16]) + 0.45, { armL: [-1.1, 0, 0.3], armR: [-2.6 - wv * 0.4, 0, -0.35 - wv], head: [-0.1, 0, 0] }, 'hugeGrin');
+    inHand(S, S.maya, 5, false, [-0.6, S.maya.root.rotation.y + Math.PI, 0], 0.3);
+    S.put(S.pem, pp[0], pp[1], face(pp, [0, 16]) - 0.45, { armR: [-1.1, 0, -0.3], armL: [-2.6 + wv * 0.4, 0, 0.35 + wv], head: [-0.05, 0, 0] }, 'laugh');
+    inHand(S, S.pem, 3, true, [-0.6, S.pem.root.rotation.y + Math.PI, 0], 0.3);
     const e = smooth(END - 0.1, END + 1.2, T);
     fx.fade = 0.45 * smooth(END, END + 0.6, T);
-    cam(C, T, u, [0.6, H0 + 4.2, 11.5], [0.6, H0 + 5.0 + e * 2, 14 + e * 4], [0.2, H0 + 3.0, 1.5], [0.2, H0 + 3.6, 1.0], 40, 0.01);
+    cam(C, T, u, [0.3, H0 + 4.4, 14.0], [0.3, H0 + 5.0 + e * 2, 16 + e * 4], [0.15, H0 + 3.1, 2.0], [0.15, H0 + 3.5, 1.5], 42, 0.01);
   }, { card: true });
   return { shots };
 }
