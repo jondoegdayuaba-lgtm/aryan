@@ -1,7 +1,9 @@
-// Sets for "In This Town - The Hide-and-Seek Champion" (Part 19).
-// One 'town' set: Main Street (the bakery with the giant donut, Mrs. Lee's house and her big mailbox, Mr. Ortiz's
-// row of trees, Grandpa's house with 49 trophies on the porch), the town square (the counting tree, the stage and the
-// town hall with the sunset bell), and the park (the duck pond, THE bench, the stream and its little bridge).
+// Sets for "In This Town - Grandma Is the Seeker" (Part 43), the sequel to Part 19 (the same town, built from its set).
+// One 'town' set: Main Street (the bakery with the giant donut and the baker's WANTED cake, Mrs. Lee's house and her big
+// mailbox, Mr. Ortiz's row of trees, Grandpa's house with 50 trophies and Grandma's rocking chair on the porch), the town
+// square (the counting tree, the stage and the town hall with the sunset bell), and the park (the duck pond, THE bench).
+// New for Part 43: Grandma (knitting, her bag with three sandwiches), the mayor's drone with a magnifying glass taped
+// to it, Sergeant Sniffles the detective dog in a police cap, and Mr. Ortiz out of his tree costume (S.ortizTree).
 // S.setMood(k): 0 day, 1 sunset, 2 night (continuous).
 import * as THREE from 'three';
 import { box, mat, geo, canvasTex, rng, clamp, lerp, glowSprite, stars } from '/src/lib.js';
@@ -16,6 +18,9 @@ export const ME = { roblox: true, skin: 0xf3c9a2, hair: 0x3a2414, hairStyle: 'me
 const ME_SEEK = { ...ME, sash: 0xffd34d };
 export const GRANDPA = { roblox: true, skin: 0xf0c8a0, hair: 0xeeeeee, hairStyle: 'short', mustache: 0xf4f4f4, glasses: true, shirt: 0xf2ead8,
   jacket: 0x8a6a4a, pants: 0x6a6a72, shoes: 0x5a3a24, sole: 0x2a1a10, hat: 'cap', hatColor: 0x7a6a58, scale: 0.97 };
+// Grandma: the same look as in Part 15 (One Word)
+export const GRANDMA = { roblox: true, skin: 0xf3d0b0, hair: 0xdedede, hairStyle: 'bun', glasses: true, shirt: 0xb06fb0, jacket: 0xf6b8cc, buttons: 0xffffff,
+  pants: 0x6b5a8a, slippers: 0xff8fb8, scale: 0.94 };
 const MAYOR = { roblox: true, skin: 0xf0c8a0, hair: 0x9a9a9a, hairStyle: 'short', mustache: 0x8a8a8a, shirt: 0xffffff, jacket: 0x2b3a67, tie: 0xd9303d,
   sash: 0xe0b030, pants: 0x2b3a67, shoes: 0x1a1a1e, sole: 0x1a1a1e, belly: true, hat: 'tophat', scale: 1.1 };
 const BAKER = { roblox: true, skin: 0xe8b48a, hair: 0x3a2a1a, hairStyle: 'short', mustache: 0x3a2a1a, shirt: 0xffffff, apron: 0xf6d6e2, pants: 0xd8d8de,
@@ -51,6 +56,8 @@ export const SEAT_Y = 0.62;             // root height for someone sitting on it
 export const PATH_Z = -24.5;            // the park path that runs behind the bench
 export const BRIDGE = [152, -48];       // the little footbridge over the stream (the stream runs along x)
 export const TRUCK = [-118, 4.2];       // the fire truck, parked on the street
+export const ROCK = [-3.6, -18.6];      // Grandma's rocking chair on the porch (the deck top is y 1.25)
+export const ROCK_SEAT = 2.5;          // root height for Grandma sitting in it (the cushion top is y 3.6)
 
 // ---------- textures ----------
 const paperTex = (flip = false) => canvasTex(512, 384, (g) => {
@@ -112,6 +119,100 @@ function trophy(s = 1, num = null) {
   const base = new THREE.Mesh(geo('tbase', () => new THREE.CylinderGeometry(0.7, 0.8, 0.5, 16)), gold); base.position.y = 0.25; g.add(base);
   for (const sx of [-1, 1]) { const h = new THREE.Mesh(geo('thandle', () => new THREE.TorusGeometry(0.42, 0.09, 6, 12, Math.PI * 1.2)), gold); h.position.set(sx * 1.05, 2.3, 0); h.rotation.z = sx > 0 ? -Math.PI * 0.6 : Math.PI * 1.6; g.add(h); }
   if (num) { const L = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.7), new THREE.MeshStandardMaterial({ map: K.signTex(num, { bg: '#2b3a67', fg: '#ffd34d', w: 128, h: 90 }), roughness: 0.5 })); L.position.set(0, 2.1, 0.93); L.rotation.x = -0.25; g.add(L); }
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return g;
+}
+// the baker's WANTED cake: a sheet cake on a table, with an upright fondant plaque: WANTED, Grandpa's face, 50 YEARS
+const wantedTex = () => canvasTex(512, 640, (g) => {
+  g.fillStyle = '#fff4dc'; g.fillRect(0, 0, 512, 640);
+  g.strokeStyle = '#ff7aa8'; g.lineWidth = 22; g.strokeRect(14, 14, 484, 612);
+  g.fillStyle = '#c0303a'; g.font = '900 118px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WANTED', 256, 98);
+  // Grandpa, drawn in icing: a blocky head, white hair, the cap, round glasses, a big white mustache
+  g.fillStyle = '#7a6a58'; g.fillRect(150, 160, 212, 44); g.fillRect(130, 192, 120, 20);
+  g.fillStyle = '#f0c8a0'; g.fillRect(166, 204, 180, 196);
+  g.fillStyle = '#eeeeee'; g.fillRect(156, 204, 22, 70); g.fillRect(334, 204, 22, 70);
+  g.strokeStyle = '#2a2a30'; g.lineWidth = 9; for (const x of [216, 296]) { g.beginPath(); g.arc(x, 280, 30, 0, 6.283); g.stroke(); }
+  g.beginPath(); g.moveTo(246, 280); g.lineTo(266, 280); g.stroke();
+  g.fillStyle = '#2a2a30'; for (const x of [216, 296]) { g.beginPath(); g.arc(x, 282, 9, 0, 6.283); g.fill(); }
+  g.fillStyle = '#f8f8f8'; g.beginPath(); g.ellipse(256, 344, 74, 26, 0, 0, 6.283); g.fill();
+  g.fillStyle = '#c0303a'; g.font = '900 64px sans-serif'; g.fillText('50 YEARS', 256, 470);
+  g.fillStyle = '#5a3a24'; g.font = '800 44px sans-serif'; g.fillText('HAVE YOU', 256, 540); g.fillText('SEEN HIM?', 256, 588);
+});
+function wantedCake(p, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g);
+  const icing = mat(0xfffaf4, { roughness: 0.55 }), pink = mat(0xffa8c8, { roughness: 0.5 });
+  box(g, 9, 0.4, 5.4, 0xf2f2f2, 0, 3.2, 0, { r: 0.05 }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.35, 3.0, 0.35, 0x9a6a43, sx * 4.1, 1.5, sz * 2.3, { r: 0.05 });
+  box(g, 9.4, 2.2, 0.08, 0xffd1e0, 0, 2.3, 2.72, { r: 0.02, cast: false });   // the tablecloth hanging at the front
+  box(g, 7.6, 1.6, 4.4, 0xfffaf4, 0, 4.2, 0, { r: 0.25, material: icing });
+  for (let k = 0; k < 15; k++) { const d = new THREE.Mesh(geo('cdot', () => new THREE.SphereGeometry(0.16, 8, 6)), pink); d.position.set(-3.5 + k * 0.5, 5.0, 2.2); g.add(d); }
+  for (let k = 0; k < 15; k++) { const d = new THREE.Mesh(geo('cdot', () => new THREE.SphereGeometry(0.16, 8, 6)), pink); d.position.set(-3.5 + k * 0.5, 3.45, 2.25); g.add(d); }
+  const plaque = new THREE.Mesh(new THREE.BoxGeometry(4.6, 5.75, 0.3), [icing, icing, icing, icing, new THREE.MeshStandardMaterial({ map: wantedTex(), roughness: 0.55 }), icing]);
+  plaque.position.set(0, 7.85, 0.2); plaque.rotation.x = -0.12; g.add(plaque);
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  return { g, plaque };
+}
+// the mayor's drone: a quadcopter with four spinning rotors, blinking lights, and a magnifying glass taped underneath
+function drone() {
+  const g = new THREE.Group();
+  box(g, 1.7, 0.55, 1.7, 0xf4f4f4, 0, 0, 0, { r: 0.2 }); box(g, 1.0, 0.32, 1.0, 0x2a2a30, 0, 0.36, 0, { r: 0.12 });
+  const cam = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), mat(0x2a2a30, { roughness: 0.3 })); cam.position.set(0, -0.3, 0.75); g.add(cam);
+  g.userData.rotors = [];
+  for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    const arm = box(g, 1.7, 0.18, 0.24, 0x2a2a30, sx * 0.95, 0.12, sz * 0.95, { r: 0.05 }); arm.rotation.y = sx * sz > 0 ? -Math.PI / 4 : Math.PI / 4;
+    box(g, 0.3, 0.4, 0.3, 0x2a2a30, sx * 1.6, 0.25, sz * 1.6, { r: 0.08 });
+    const r = new THREE.Group(); r.position.set(sx * 1.6, 0.5, sz * 1.6); g.add(r);
+    const blade = new THREE.Mesh(new THREE.CircleGeometry(0.95, 24), new THREE.MeshBasicMaterial({ color: 0xbfc6d0, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }));
+    blade.rotation.x = -Math.PI / 2; r.add(blade); box(r, 1.9, 0.05, 0.16, 0x3a3a42, 0, 0.02, 0, { r: 0.02, cast: false });
+    g.userData.rotors.push(r);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: sz > 0 ? 0x3ecf8e : 0xff4a4a })); led.position.set(sx * 1.6, 0.02, sz * 1.6); g.add(led);
+  }
+  const mg = magnifier(); mg.scale.setScalar(1.25); mg.rotation.x = 0.35; mg.position.set(0, -1.7, 0.25); g.add(mg);
+  for (const sx of [-1, 1]) box(g, 0.5, 0.14, 0.06, 0xd9c9a0, sx * 0.08, -0.55, 0.15, { r: 0.01 }).rotation.z = sx * 0.6;   // tape
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return g;
+}
+// Sergeant Sniffles' police cap (sits on a Pet's head)
+function policeCap() {
+  const g = new THREE.Group();
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.7, 0.5, 20), mat(0x1f3166, { roughness: 0.6 })); crown.position.y = 0.25; g.add(crown);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.18, 20), mat(0x0f1a3a)); band.position.y = 0.06; g.add(band);
+  box(g, 1.1, 0.08, 0.55, 0x0f1a3a, 0, -0.02, 0.75, { r: 0.04 });
+  const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 6), mat(0xf2c14e, { metalness: 0.7, roughness: 0.25 })); badge.rotation.x = Math.PI / 2; badge.position.set(0, 0.25, 0.75); g.add(badge);
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return g;
+}
+// Grandma's rocking chair (seat top at y 2.15 + the floor it stands on)
+function rockingChair(p, x, y, z, ry = 0) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; p.add(g);
+  const wood = 0x9a6a43;
+  box(g, 2.8, 0.3, 2.6, wood, 0, 2.0, 0, { r: 0.06 });
+  box(g, 2.6, 0.25, 2.4, 0xd86a8a, 0, 2.25, 0.05, { r: 0.1 });   // a knitted cushion
+  for (let k = 0; k < 5; k++) box(g, 0.3, 3.6, 0.22, wood, -1.0 + k * 0.5, 3.9, -1.25, { r: 0.05 });
+  box(g, 2.9, 0.3, 0.3, wood, 0, 5.8, -1.28, { r: 0.06 });
+  for (const sx of [-1, 1]) {
+    box(g, 0.25, 0.25, 2.4, wood, sx * 1.35, 3.2, -0.1, { r: 0.05 }); box(g, 0.22, 1.1, 0.22, wood, sx * 1.35, 2.65, 1.0, { r: 0.04 });
+    for (const sz of [-1, 1]) box(g, 0.24, 1.6, 0.24, wood, sx * 1.2, 1.05, sz * 0.95, { r: 0.04 });
+    // a curved runner: an arc of a big ring, centred at its bottom, turned into the chair's side plane
+    const rock = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.13, 6, 24, 0.95), mat(wood)); rock.rotation.set(0, Math.PI / 2, -(Math.PI / 2 + 0.475)); rock.position.set(sx * 1.2, 4.42, 0); g.add(rock);
+  }
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  return g;
+}
+// one sandwich: two slices of bread, lettuce, cheese, cut into a triangle
+function sandwich() {
+  const g = new THREE.Group();
+  const tri = new THREE.Shape(); tri.moveTo(-0.55, -0.45); tri.lineTo(0.55, -0.45); tri.lineTo(-0.55, 0.55); tri.lineTo(-0.55, -0.45);
+  const slab = (h, col, y) => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: h, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.03, bevelSegments: 1 }), mat(col, { roughness: 0.8 })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.castShadow = true; g.add(m); return m; };
+  slab(0.16, 0xf2d7a0, 0); slab(0.06, 0x6cc24a, 0.17); slab(0.06, 0xffc83a, 0.24); slab(0.16, 0xf2d7a0, 0.31);
+  return g;
+}
+// Grandma's knitting bag: a striped tote with handles
+function knitBag() {
+  const g = new THREE.Group();
+  const stripes = canvasTex(128, 128, (c) => { for (let k = 0; k < 8; k++) { c.fillStyle = k % 2 ? '#ffd1e0' : '#b06fb0'; c.fillRect(0, k * 16, 128, 16); } });
+  const bag = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.5, 0.9), new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.9 })); bag.position.y = 0.75; g.add(bag);
+  for (const sx of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 6, 14, Math.PI), mat(0x8a5a3a)); h.position.set(sx * 0.0, 1.5, sx * 0.3); g.add(h); }
+  const yarn = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), mat(0x58c4f0, { roughness: 1 })); yarn.position.set(0.45, 1.6, 0); g.add(yarn);
   g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   return g;
 }
@@ -273,17 +374,19 @@ function mainStreet(p, S) {
     for (let k = 0; k < 60; k++) { const a = r() * 6.283, rr = 5.2 + (r() - 0.5) * 3.0; const s = box(d, 0.22, 0.6, 0.22, sc[k % 5], Math.cos(a) * rr, Math.sin(a) * rr, 2.3 + r() * 0.2, { r: 0.08, cast: false }); s.rotation.z = r() * 3; }
     for (const s of [-1, 1]) box(p, 0.8, 4, 0.8, 0x8a8a92, DONUT[0] + s * 3, 17.5, DONUT[2], { r: 0.05 });
     d.traverse((m) => { if (m.isMesh) m.castShadow = true; }); }
-  S.cake = weddingCake(p, CAKE[0], CAKE[1]);
+  S.cake = weddingCake(p, CAKE[0], CAKE[1]); S.cake.g.visible = false;   // (Part 19's wedding cake; this year: the WANTED cake)
+  S.wanted = wantedCake(p, CAKE[0], CAKE[1]);
   // Mrs. Lee's mailbox
   S.mail = bigMailbox(p, MAILBOX[0], MAILBOX[1]);
   // Mr. Ortiz's row of trees (he stands in the gap at ORTIZ_AT)
   for (const [x, s, k] of [[-44, 1.05, 2], [-22, 1.0, 3], [-12, 0.95, 1]]) K.leafyTree(p, x, -12.8, s, k);
-  // Grandpa's porch: 49 little trophies on three shelves, a rocking chair spot
+  // Grandpa's porch: 50 little trophies on three shelves, and Grandma's rocking chair
   const [hx, hz] = HOME;
+  S.chair = rockingChair(p, ROCK[0], 1.25, ROCK[1], 0.25);
   S.trophies = new THREE.Group(); p.add(S.trophies);
   for (let r = 0; r < 3; r++) {
     box(S.trophies, 11, 0.3, 1.2, 0xf7f5ef, hx, 2.0 + r * 1.55, hz + 0.9 + r * 0.0, { r: 0.04 });
-    for (let k = 0; k < (r === 2 ? 15 : 17); k++) { const t = trophy(0.22); t.position.set(hx - 5.1 + k * 0.64 + (r === 2 ? 0.32 : 0), 2.15 + r * 1.55, hz + 0.9); S.trophies.add(t); }
+    for (let k = 0; k < (r === 2 ? 16 : 17); k++) { const t = trophy(0.22); t.position.set(hx - 5.1 + k * 0.64 + (r === 2 ? 0.32 : 0), 2.15 + r * 1.55, hz + 0.9); S.trophies.add(t); }
   }
   for (const sx of [-1, 1]) box(S.trophies, 0.3, 5, 0.3, 0xf7f5ef, hx + sx * 5.5, 3.6, hz + 0.9, { r: 0.04 });
   for (const x of [-12.2, -9.6, -7.0]) K.bush(p, hx + x, hz + 6.0, 1.25, 0x4fae45);
@@ -387,17 +490,22 @@ export function makeTown() {
   S.me = mk('me', ME_SEEK); S.meHide = mk('meHide', ME); S.grandpa = mk('grandpa', GRANDPA); S.mayor = mk('mayor', MAYOR);
   S.baker = mk('baker', BAKER); S.lee = mk('lee', LEE); S.ortiz = mk('ortiz', ORTIZ);
   S.fire1 = mk('fire1', FIRE); S.fire2 = mk('fire2', FIRE2); S.nextKid = mk('nextKid', NEXT_KID);
+  S.grandma = mk('grandma', GRANDMA);                                   // knitting on the porch
+  S.grandmaSeek = mk('grandmaSeek', { ...GRANDMA, sash: 0xffd34d });    // the seeker, her knitting bag on her arm
+  // fifty years ago (the flashback): the same two, brown-haired
+  S.gpYoung = mk('gpYoung', { ...GRANDPA, hair: 0x4a2e1a, mustache: 0x4a2e1a, glasses: false, hatColor: 0x5a6a8a });
+  S.gmYoung = mk('gmYoung', { ...GRANDMA, hair: 0x6a3a1e, glasses: false });
   // Mr. Ortiz's tree costume: a big leafy crown on his head, a branch in each hand, bark on his body
   { const c = S.ortiz, lm = (col) => mat(col, { roughness: 0.88, flatShading: true });
-    const cr = rng(4), crown = new THREE.Group(); crown.position.y = 1.15; c.head.add(crown);
+    const cr = rng(4), crown = new THREE.Group(); crown.position.y = 1.15; c.head.add(crown); S.ortizTree = [crown];
     const greens = [0x4fae45, 0x5dbb4f, 0x68c457, 0x3f9b3c];
     for (let k = 0; k < 10; k++) { const a = k / 9 * 6.283 + cr() * 0.5, d = k ? 0.9 + cr() * 0.6 : 0; const m = new THREE.Mesh(geo('leafIco', () => new THREE.IcosahedronGeometry(1, 1)), lm(greens[k % 4])); m.position.set(Math.cos(a) * d, (k ? 0.75 + cr() * 0.6 : 1.5) - d * 0.15, Math.sin(a) * d * 0.75 - (k ? 0.15 : 0.3)); m.scale.setScalar(k ? 0.85 + cr() * 0.3 : 1.25); m.castShadow = true; crown.add(m); }
     S.ortizCrown = crown;
     for (const sh of [c.shL, c.shR]) {
-      const br = box(sh, 0.3, 2.6, 0.3, 0x7a5236, 0, -2.4, 0, { r: 0.06 }); void br;
-      for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(geo('leafIco', () => new THREE.IcosahedronGeometry(1, 1)), lm(greens[(k + 1) % 4])); m.position.set((k - 1) * 0.5, -3.5 - k * 0.2, 0); m.scale.setScalar(0.85); m.castShadow = true; sh.add(m); }
+      S.ortizTree.push(box(sh, 0.3, 2.6, 0.3, 0x7a5236, 0, -2.4, 0, { r: 0.06 }));
+      for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(geo('leafIco', () => new THREE.IcosahedronGeometry(1, 1)), lm(greens[(k + 1) % 4])); m.position.set((k - 1) * 0.5, -3.5 - k * 0.2, 0); m.scale.setScalar(0.85); m.castShadow = true; sh.add(m); S.ortizTree.push(m); }
     }
-    for (let k = 0; k < 6; k++) box(c.torso, 0.14, 2.1, 0.06, 0x5a3a24, -0.8 + k * 0.32, 1.0, 0.53, { r: 0.02, cast: false });
+    for (let k = 0; k < 6; k++) S.ortizTree.push(box(c.torso, 0.14, 2.1, 0.06, 0x5a3a24, -0.8 + k * 0.32, 1.0, 0.53, { r: 0.02, cast: false }));
     S.bird = bird(); scene.add(S.bird); S.bird.visible = false; }
   // Grandpa's newspaper (attached to his body: y 3.0 reading, 4.55 hiding his face) and mine (for next year)
   S.paper = newspaper(); S.grandpa.root.add(S.paper); S.paper.position.set(0, 3.1, 3.05);
@@ -409,6 +517,27 @@ export function makeTown() {
     const band = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.25, 18, 1, true), mat(0xe0453a, { side: THREE.DoubleSide })); band.rotation.x = Math.PI / 2; band.position.z = 1.75; S.meggy.add(band);
     box(S.meggy, 0.25, 0.7, 0.3, 0x2a2a30, 0, -0.4, 0.2, { r: 0.05 }); }
   holdIn(S.mayor, S.meggy, 'R', [0, -2.2, 0.5], [0, 0, 0]);
+  // Mr. Ortiz the seeker: binoculars round his neck, a magnifying glass of his own
+  S.ortizMag = holdIn(S.ortiz, magnifier(), 'R', [0, -2.15, 0.35], [0, 0, 0]); S.ortizMag.scale.setScalar(1.1);
+  const binoculars = () => { const g = new THREE.Group();
+    for (const sx of [-1, 1]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.55, 12), mat(0x2a2a30, { roughness: 0.4 })); t.rotation.x = Math.PI / 2; t.position.set(sx * 0.24, 0, 0.1); g.add(t);
+      const l = new THREE.Mesh(new THREE.CircleGeometry(0.15, 12), mat(0x7fc8ff, { metalness: 0.3, roughness: 0.1 })); l.position.set(sx * 0.24, 0, 0.385); g.add(l); }
+    box(g, 0.3, 0.12, 0.2, 0x2a2a30, 0, 0, 0.1, { r: 0.03 }); return g; };
+  S.bino = binoculars(); S.ortiz.torso.add(S.bino); S.bino.position.set(0, 1.25, 0.62);      // hanging round his neck
+  S.binoEye = binoculars(); S.ortiz.head.add(S.binoEye); S.binoEye.position.set(0, 0.62, 0.95); S.binoEye.scale.setScalar(1.15); S.binoEye.visible = false;   // up to his eyes
+  // Grandma's knitting (needles and a long striped scarf, in her hands) and her bag of sandwiches
+  S.knit = new THREE.Group(); S.grandma.root.add(S.knit); S.knit.position.set(0, 2.5, 1.55);
+  { for (const sx of [-1, 1]) { const n = box(S.knit, 0.07, 0.07, 1.6, 0xd9c9a0, sx * 0.25, 0.35, 0, { r: 0.02 }); n.rotation.set(0.5, sx * 0.5, 0); }
+    const sc = canvasTex(64, 256, (c) => { for (let k = 0; k < 16; k++) { c.fillStyle = ['#58c4f0', '#ffffff', '#ff7aa8', '#ffd34d'][k % 4]; c.fillRect(0, k * 16, 64, 16); } });
+    const scarf = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.2, 0.12), new THREE.MeshStandardMaterial({ map: sc, roughness: 1 })); scarf.position.set(0, -0.8, 0.1); scarf.rotation.x = -0.3; S.knit.add(scarf); }
+  S.bag = knitBag(); scene.add(S.bag); S.bag.visible = false;
+  S.bag2 = holdIn(S.grandmaSeek, knitBag(), 'L', [0, -2.45, 0.3], [0, 0, 0]); S.bag2.scale.setScalar(0.8);
+  S.gmTrophy = holdIn(S.grandmaSeek, trophy(0.75, '1'), 'R', [0.1, -2.3, 0.6], [Math.PI / 2, 0, 0]);
+  S.paperY = newspaper(); S.gpYoung.root.add(S.paperY); S.paperY.position.set(0, 4.45, 2.0);
+  S.sandwiches = [0, 1, 2].map(() => { const s = sandwich(); s.visible = false; scene.add(s); return s; });
+  // the mayor's drone and its remote
+  S.drone = drone(); scene.add(S.drone); S.drone.visible = false;
+  S.droneAt = (x, y, z, T, ry = 0, tilt = 0) => { const d = S.drone; d.visible = true; d.position.set(x, y + Math.sin(T * 2.3) * 0.15, z); d.rotation.set(tilt, ry, Math.sin(T * 1.7) * 0.05); d.userData.rotors.forEach((r, i) => { r.rotation.y = T * 40 * (i % 2 ? 1 : -1); }); return d; };
   // frosting on the baker's face
   S.frost = new THREE.Group(); S.baker.head.add(S.frost);
   for (const [x, y, s] of [[-0.35, 1.0, 0.3], [0.28, 0.4, 0.22], [0.45, 0.95, 0.2], [-0.1, 1.28, 0.42], [0.2, 1.32, 0.35]]) { const b = new THREE.Mesh(geo('frost', () => new THREE.SphereGeometry(1, 10, 8)), mat(0xfffaf4, { roughness: 0.5 })); b.position.set(x, y, 0.62); b.scale.set(s, s * 0.7, s * 0.5); S.frost.add(b); }
@@ -416,12 +545,16 @@ export function makeTown() {
   S.dogs = [0xe9b04a, 0x2a2a2a, 0xf4f4f4].map((fur, k) => { const d = new Pet({ kind: 'dog', fur, ear: k === 2 ? 0x8a5a3a : 0xc98a2e, belly: 0xfff6e6, scale: 0.9 + k * 0.08 }); d.root.visible = false; scene.add(d.root); return d; });
   S.bigDog = new Pet({ kind: 'dog', fur: 0x8a5a3a, belly: 0xc8946a, ear: 0x5a3a24, collar: 0x2f8fd6, scale: 2.1 }); S.bigDog.root.visible = false; scene.add(S.bigDog.root);
   S.smallDog = new Pet({ kind: 'dog', fur: 0xf4e2c0, belly: 0xffffff, ear: 0xe0b070, collar: 0xff6f91, scale: 0.62 }); S.smallDog.root.visible = false; scene.add(S.smallDog.root);
+  // Sergeant Sniffles: a droopy brown detective dog in a police cap, with a badge on his collar
+  S.sniff = new Pet({ kind: 'dog', fur: 0xa8683a, belly: 0xe8c49a, ear: 0x6a3a1e, collar: 0x1f3166, tag: 0xf2c14e, scale: 1.15 }); S.sniff.root.visible = false; scene.add(S.sniff.root);
+  S.cap = policeCap(); S.sniff.head.add(S.cap); S.cap.position.set(0, 0.86, -0.05);
+  S.dogPaper = newspaper(); S.sniff.head.add(S.dogPaper); S.dogPaper.scale.setScalar(0.42); S.dogPaper.position.set(0, 0.25, 1.35); S.dogPaper.visible = false;
   // zipper line on the costume's chest
   // ducks
   S.ducks = Array.from({ length: 9 }, (_, k) => { const d = duck(k % 3 === 0 ? 0 : k % 3 === 1 ? 1 : 2); d.scale.setScalar(k === 4 ? 0.6 : 1.0); scene.add(d); return d; });
   // crowds: the square, and a long line of the people I found
-  S.crowd = new Crowd(scene, S.squareSpots, { seed: 4, faces: ['happy', 'smile', 'grin', 'laugh', 'proud'], look: [STAGE[0], STAGE[1]] });
-  S.found = new Crowd(scene, Array.from({ length: 22 }, (_, k) => ({ x: 0, z: 0 })), { seed: 9, faces: ['happy', 'smile', 'grin', 'annoyed', 'proud'] });
+  S.crowd = new Crowd(scene, S.squareSpots, { seed: 4, faces: ['happy', 'smile', 'grin', 'laugh', 'proud', 'determined', 'angry', 'gasp', 'shock', 'nervous'], look: [STAGE[0], STAGE[1]] });
+  S.found = new Crowd(scene, Array.from({ length: 22 }, (_, k) => ({ x: 0, z: 0 })), { seed: 9, faces: ['happy', 'smile', 'grin', 'annoyed', 'proud', 'gasp', 'shock'] });
   S.walkers = new Crowd(scene, Array.from({ length: 6 }, (_, k) => ({ x: 0, z: 0 })), { seed: 13, faces: ['neutral', 'smile', 'happy'] });
   S.crowds = [S.crowd, S.found, S.walkers];
 
@@ -496,7 +629,10 @@ export function makeTown() {
     S.bird.visible = false; S.folded.visible = false; S.cake.top.position.y = 5.6; S.cake.top.rotation.set(0, 0, 0); S.mail.door.rotation.x = 0;
     S.paper.position.set(0, 3.1, 2.0); S.paper.visible = true; S.myPaper.position.set(0, 3.1, 2.0); S.myPaper.visible = true;
     S.magni.visible = true; S.bigTrophy.visible = false; S.frost.visible = false; S.bell.rotation.set(0, 0, 0);
-    for (const d of [...S.dogs, S.bigDog, S.smallDog]) d.root.visible = false;
+    for (const d of [...S.dogs, S.bigDog, S.smallDog, S.sniff]) d.root.visible = false;
+    S.drone.visible = false; S.bag.visible = false; S.sandwiches.forEach((x) => { x.visible = false; });
+    S.knit.visible = true; S.grandma.root.add(S.knit); S.knit.position.set(0, 2.5, 1.55); S.gmTrophy.visible = false; S.dogPaper.visible = false; S.bag2.visible = true;
+    S.paperY.position.set(0, 4.45, 2.0); S.ortizMag.visible = false; S.binoEye.visible = false; S.bino.visible = false; for (const m of S.ortizTree) m.visible = true;
     S.setClock(16.5);
     S.lampLight.position.set(BENCH[0] - 1, 9, BENCH[1] + 3); S.lampLight.distance = 40;
   };
