@@ -73,7 +73,7 @@ slot). Don't propose this change again; the daily research only reports the numb
 
 The user sent slides from a guide called "Why Your 'In This Town' Videos Get 1,000 Views (And How to Fix It)" and asked for
 these upgrades on every In This Town part and on every other video we make (the glow-up days too). Before writing a
-script, go through all five; before publishing, check them on the QC sheet.
+script, go through all seven; before publishing, check them on the QC sheet.
 
 1. **The script decides, not the animation.** "Simple animation + great story" beats "amazing animation + boring story".
    Our own numbers agree: Parts 15 and 19 got 1,460-1,616 Instagram views with the same renderer that gave other parts
@@ -85,8 +85,10 @@ script, go through all five; before publishing, check them on the QC sheet.
    house, being picked last, getting older. Say the real stake out loud early ("Grandpa has started forgetting things"), and
    end warm (no horror, nobody dies on screen). For the glow-up: Pepper is the dog nobody believed in, and her family wants
    to be proud of her.
-3. **Identity: our start is our signature.** "Same format, his own identity. People stop scrolling because of it." Everyone
-   uses "In this town"; what is ours is the family. The recurring cast is the brand: me (the narrator), Grandpa, Grandma,
+3. **Identity: our start is our signature.** "Same format, his own identity. People stop scrolling because of it." "One
+   thing that's only yours: a voice, an accent, a type of character, the way you open." Ours: the voice is the boy narrator
+   the user approved on Dec 23 (always the same one; never swap it), the characters are our family, and the opening is
+   described below. Everyone uses "In this town"; what is ours is the family. The recurring cast is the brand: me (the narrator), Grandpa, Grandma,
    Pickles the dog, Sergeant Sniffles, Mr. Ortiz, the mayor. Bring them back, name them, let viewers know them. Every
    video opens the same recognisable way: the hook is a close-up of a face at the story's biggest moment (not a wide shot),
    then our own town-bell sting (one short three-note phrase, made once and reused in every mix) under the first
@@ -98,8 +100,18 @@ script, go through all five; before publishing, check them on the QC sheet.
 5. **Camera.** "Moves with the story. Close-ups when it hits. Wide shots for the town." Open each new place with a wide
    shot; push in slowly while tension builds; cut to a close-up (with a small shake for shock) on the hit; pull back wide
    when the whole town reacts. No camera stays still for more than about 2 s.
+6. **Loop: the answer is on screen the whole time.** "It's in the grandma's hair. The whole time. People watch it again." The
+   twist must be hidden in plain sight from the first shots: a visible clue nobody notices (an object in someone's hand,
+   hair, pocket or background) that the ending reveals, so viewers go back to look. Show it clearly in at least two early
+   shots without pointing at it, then show it big at the reveal. The last line loops back to the first. (Part 43 did this
+   with Grandma knitting behind Grandpa on the porch in the opening shots.)
+7. **Don't copy, don't spam.** "Copying other channels. Posting what 1,000 people posted. YouTube sees it." Every idea must be
+   our own: before using one, check with a quick search that it isn't already a common "In this town" rule, and drop it if
+   it is. Never copy another creator's story, characters, lines or shots. The slide also says "10 videos a day" is worse than
+   "1 good video a day": we post 5 a day from a backlog, and the user chose on Dec 24 to keep that schedule, so the schedule
+   stays; what this means for building is that each new video gets the time it needs to be good rather than more videos.
 
-How our videos measure up today: 1 and 5 we mostly do (Part 43 has a wide for each place and close-ups on the hits).
+How our videos measure up today (points 1-5; 6 and 7 are already in the recipe and the rules): 1 and 5 we mostly do (Part 43 has a wide for each place and close-ups on the hits).
 2 is half there: our best stories have family warmth, but none has used a real-life fear yet. 3 is our weakest point:
 nothing in the first second marks a video as ours. 4: we have ~70 expressions, but in wide shots they are too small to
 read, and reactions after reveals are often not held.
