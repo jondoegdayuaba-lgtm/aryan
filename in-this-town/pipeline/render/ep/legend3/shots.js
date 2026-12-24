@@ -291,13 +291,13 @@ export function buildShots(TL) {
     S.mbDoor.rotation.y = -1.9;
     const mp = [-1.6, 2.8], pp = [1.9, 2.6];
     const wv = T > w('n15', 16) ? Math.sin(T * 9) * 0.35 : 0;
-    S.put(S.maya, mp[0], mp[1], face(mp, [0, 16]) + 0.45, { armL: [-1.1, 0, 0.3], armR: [-2.6 - wv * 0.4, 0, -0.35 - wv], head: [-0.1, 0, 0] }, 'hugeGrin');
-    inHand(S, S.maya, 5, false, [-0.6, S.maya.root.rotation.y + Math.PI, 0], 0.3);
-    S.put(S.pem, pp[0], pp[1], face(pp, [0, 16]) - 0.45, { armR: [-1.1, 0, -0.3], armL: [-2.6 + wv * 0.4, 0, 0.35 + wv], head: [-0.05, 0, 0] }, 'laugh');
-    inHand(S, S.pem, 3, true, [-0.6, S.pem.root.rotation.y + Math.PI, 0], 0.3);
+    S.put(S.maya, mp[0], mp[1], face(mp, [0, 16]) + 0.45, { armR: [-1.1, 0, -0.3], armL: [-2.6 - wv * 0.3, 0, -0.4 - wv], head: [-0.1, 0, 0] }, 'hugeGrin');
+    inHand(S, S.maya, 5, true, [-0.6, S.maya.root.rotation.y + Math.PI, 0], 0.3);
+    S.put(S.pem, pp[0], pp[1], face(pp, [0, 16]) - 0.45, { armL: [-1.1, 0, 0.3], armR: [-2.6 - wv * 0.3, 0, 0.4 + wv], head: [-0.05, 0, 0] }, 'laugh');
+    inHand(S, S.pem, 3, false, [-0.6, S.pem.root.rotation.y + Math.PI, 0], 0.3);
     const e = smooth(END - 0.1, END + 1.2, T);
     fx.fade = 0.45 * smooth(END, END + 0.6, T);
-    cam(C, T, u, [0.3, H0 + 4.4, 14.0], [0.3, H0 + 5.0 + e * 2, 16 + e * 4], [0.15, H0 + 3.1, 2.0], [0.15, H0 + 3.5, 1.5], 42, 0.01);
+    cam(C, T, u, [0.3, H0 + 4.4, 13.6], [0.3, H0 + 5.0 + e * 2, 15.6 + e * 4], [0.15, H0 + 3.8, 2.0], [0.15, H0 + 4.1, 1.5], 42, 0.01);
   }, { card: true });
   return { shots };
 }
