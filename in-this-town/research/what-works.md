@@ -66,6 +66,10 @@ slot). Don't propose this change again; the daily research only reports the numb
 - Roblox 2026 Replay (Dec 15): Brookhaven RP (town-life roleplay) was played most; "Steal An Egg" had the year's highest peak
   (14 M at once); Steal a Brainrot, Murder Mystery 2, Fish It!, RIVALS and +1 Speed Keyboard Escape are also top 10. Kids love
   stealing, sneaking, fishing and getting faster: themes we can use in our own stories, never copying those games.
+- Dec 24 (late): a tutorial on the format says the "In this town" videos trending now are longer, 2.5-3 minutes; an
+  "In This Town" compilation from Nov 25 had about 269K views (videohighlight.com/v/qGhhl_mp5Pk, /v/SH5icP5HeFE). Roblox's
+  Christmas events run in most top games until early January. A search for a talking-tortoise "in this town" story found
+  nothing, so idea 2 is still ours.
 - Shorts advice that agrees across sources: the hook is the first frame (no intro), the hook line on screen for viewers with the
   sound off, picture and narration saying the same thing, and "but... therefore..." story beats.
 
@@ -117,19 +121,25 @@ nothing in the first second marks a video as ours. 4: we have ~70 expressions, b
 read, and reactions after reveals are often not held.
 
 ## 3. Ideas, ranked (the daily task takes the top one that fits the genre rotation)
-1. **Grandpa's hide and seek, part 2** (heartfelt/comedy, sequel to our #2 hit). Now there are two of us on the bench, and the
+1. ~~**Grandpa's hide and seek, part 2**~~ made as Part 43 "Grandma Is the Seeker" (Dec 24). (heartfelt/comedy, sequel to our #2 hit). Now there are two of us on the bench, and the
    whole town is hunting us with drones, a detective dog and Mr. Ortiz the tree. This year the seeker is Grandma. She finds
    Grandpa in three seconds: she has known for fifty years and brought three sandwiches.
 2. **Pickles, part 2** (comedy, sequel to our #1 hit). Grandma's tortoise, Sir Shelly, is 80 and has never said his one word;
-   the town bets again; Pickles is the favourite to win the betting pool.
+   the town bets again; Pickles is the favourite to win the betting pool. Being made as Part 44 "Sir Shelly's One Word"
+   (mystery/comedy): he goes missing on his 80th birthday, the town searches, he has walked all day to the willow at the
+   duck pond where Grandma found him when she was seven, and his one word is her name. Loop clue: a faded R on his shell.
 3. **The fishing pond** (adventure; fishing is a big Roblox theme): in this town every fish you catch has to tell you one secret.
    Grandpa has fished at the same spot for 40 years and kept every secret.
 4. **The fastest kid** (action/underdog): in this town you get a tiny bit faster every time you help someone. The slowest kid in
    town has a race against the champion.
 5. **Steal the snowman** (heist/comedy; stealing is a big Roblox theme): every winter the neighbourhoods steal each other's
    snowmen; ours has never been taken in 30 years because of Grandma's alarm.
+6. **The house that remembers** (mystery/heartfelt; real feeling: your best friend moving away): in this town every house
+   remembers everyone who ever lived in it, and on moving day it gives them one memory back. My best friend Leo is moving.
+7. **The new baby's wish** (comedy/heartfelt; real feeling: jealous of a new sibling): in this town every new baby gets one
+   wish from the whole town, and I spend the whole story trying to make sure my baby sister's wish isn't "no big brother".
 
-## 4. Recommended schedule changes (waiting for the user's OK, not made yet)
+## 4. Schedule changes that were suggested (the user declined on Dec 24: keep the current schedule)
 - In This Town in 4 of the 5 daily slots, Explained in 1 (it did well on Instagram); the WYR, POV, Town Legends and game
   videos stay queued but stop taking turns.
 - YouTube in the first 3 slots a day only.
