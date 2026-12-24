@@ -642,7 +642,7 @@
    "emoji": "❄️",
    "ep_folder": "snow41",
    "file": "part41-the-great-snowball-war.mp4",
-   "url": null,
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/ed6d66a9ca7578867da57a71e271294896c96197/in-this-town/part41-the-great-snowball-war.mp4",
    "yt_title": "In This Town, the first snow means WAR ❄️ (Part 41) #roblox #shorts",
    "description": "In this town, on the first snow of the year, there's a war. Our side of the street against the other side. The losers shovel every driveway all winter. We lost 12 years in a row... then Grandma came outside. ❄️👵\n\nWhich side would YOU be on? 👇\n\n#inthistown #roblox #shorts #story #animation",
    "hashtags": "#inthistown #roblox #story #animation #snowballfight #shorts",
@@ -650,8 +650,8 @@
    "upload_date": "2027-01-31",
    "youtube_id": null,
    "remade": true,
-   "hook": false,
-   "voice": null
+   "hook": true,
+   "voice": "elevenlabs"
   }
  ],
  "shorts": [
