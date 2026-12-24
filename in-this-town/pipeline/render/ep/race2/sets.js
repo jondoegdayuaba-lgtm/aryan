@@ -103,7 +103,7 @@ export function makeCandy() {
 
   // ---- the chocolate river and its candy banks ----
   { const tex = choco();
-    S.riverM = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.18, metalness: 0.1, emissive: new THREE.Color(0x2a1206), emissiveIntensity: 0.3 });
+    S.riverM = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.26, metalness: 0.08, emissive: new THREE.Color(0x2a1206), emissiveIntensity: 0.3 });
     const riv = new THREE.Mesh(new THREE.PlaneGeometry(1400, 140), S.riverM); riv.rotation.x = -Math.PI / 2; riv.position.set(100, RIVER, 0); riv.receiveShadow = true; scene.add(riv);
     S.riverFlow = (T) => { tex.offset.set(T * 0.05, 0); };
     // the banks: mint-green candy ground with hills, lollipop trees, candy canes, gumdrops
@@ -237,7 +237,7 @@ export function makeCandy() {
     const cr = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.4), new THREE.MeshBasicMaterial({ map: crackTex(), transparent: true, depthWrite: false })); cr.rotation.x = -Math.PI / 2; cr.position.set(BRM - BR0, 0.02, 0); S.halves[0].add(cr); S.crack = cr;
     // the cane hooks at both ends
     const cm = new THREE.MeshStandardMaterial({ map: stripeTex('#ffffff', '#e8323a', 6, true), roughness: 0.35 }); cm.map.repeat.set(1, 3);
-    for (const x of [BR0 - 0.5, BR1 + 0.5]) for (const z of [-2.6, 2.6]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 5, 12), cm); c.position.set(x, 2.5, z); course.add(c);
+    for (const x of [BR1 + 0.5]) for (const z of [-2.6, 2.6]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 5, 12), cm); c.position.set(x, 2.5, z); course.add(c);
       const hk = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.4, 10, 18, Math.PI), cm); hk.position.set(x + (x < BRM ? 0.9 : -0.9), 5, z); if (x > BRM) hk.rotation.y = Math.PI; course.add(hk); }
     S.bridge = (crack, drop0, drop1) => { S.crack.material.opacity = crack; S.crack.visible = crack > 0.01; S.halves[0].rotation.z = -drop0; S.halves[1].rotation.z = drop1; };
   }

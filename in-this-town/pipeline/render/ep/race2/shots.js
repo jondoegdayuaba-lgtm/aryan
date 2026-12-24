@@ -73,7 +73,7 @@ export function buildShots(TL) {
   const jelly = (dl) => [[19.6 + dl, 20.35 + dl, 79.5, JX[0], 2.0], [20.35 + dl, 21.15 + dl, JX[0], JX[1], 3.0], [21.15 + dl, 21.95 + dl, JX[1], JX[2], 3.0], [21.95 + dl, 22.75 + dl, JX[2], JX[3], 3.0], [22.75 + dl, 23.45 + dl, JX[3], 111, 2.2]];
   const P = {
     blaze: { z: LANES[0], x: [...common, [19.6, 79.5]], arcs: jelly(0), x2: [[23.45, 111], [26.5, 113.5], [28.6, 118], [TBZ, 123.1]] },
-    pickle: { z: LANES[1], x: [...common, [19.9, 79.5]], arcs: jelly(0.3), x2: [[23.75, 111], [26.4, 115], [27.8, 117], [31.5, 133], [34.3, 144], [F[2] + 0.1, 146.8], [F[3] + 0.1, 149.8], [40.5, 159.5], [43.2, 163], [TJ, 165.8]] },
+    pickle: { z: LANES[1], x: [...common, [19.9, 79.5]], arcs: jelly(0.3), x2: [[23.75, 111], [26.4, 115], [27.8, 117], [31.5, 133], [34.3, 144], [F[2] + 0.1, 146.8], [F[3] + 0.1, 149.8], [40.5, 157.5], [43.2, 163], [TJ, 165.8]] },
     splash: { z: LANES[2], x: common },
     sunny: { z: LANES[3], x: [...common, [19.75, 79.5]], arcs: jelly(0.15), x2: [[23.6, 111], [26.3, 114.5], [27.7, 116], [31.5, 134], [TSU, 148]] },
     grape: { z: LANES[4], x: [...common, [19.5, 79.5]], arcs: jelly(-0.1), x2: [[23.35, 111], [26.1, 115], [27.5, 117.5], [31.5, 137], [TSU, 152], [37.0, 156], [40.5, 160.5], [42.5, 165], [44.4, 168.6]] },
@@ -81,6 +81,14 @@ export function buildShots(TL) {
   };
   const OUTT = { splash: w('c3', 9), tango: w('c4', 8), blaze: TBS - 0.1, sunny: w('c6', 7), grape: TGS - 0.4 };
   const RANK = ['pickle', 'grape', 'sunny', 'blaze', 'tango', 'splash'];
+  // where each racer lands in the chocolate: [time, x, z, which way they face when they pop back up]
+  const aSw = spinA(1, TS), LAND = {
+    splash: [TSS, 62 - Math.sin(aSw) * 18 * 0.85, LANES[2] + Math.cos(aSw) * 18 * 0.85, Math.PI],
+    tango: [TTS, 97, 15.5, 0],
+    blaze: [TBS, DON[2].x0 - DV * (TBS - DON[2].t0), 0, Math.PI],
+    sunny: [TSUS, 148 + 2 * 1.05, LANES[3] - 22 * 1.05, 0],
+    grape: [TGS, 168.6 + 0.6 * 1.01, 0.2, Math.PI],
+  };
   const shut = (T) => T > TG && T < TOP;   // Pickle's eyes are shut
 
   const runPose = (x, amp = 1.0, extra = {}) => ({ walk: x * 1.25, walkAmp: amp, lean: 0.2, ...extra });
@@ -201,8 +209,13 @@ export function buildShots(TL) {
     if (T < TSU) { if (S.chars.sunny.root.visible) { const h = headOf(S, 'sunny'); S.crownS.visible = true; S.crownS.position.set(h[0], h[1] + 0.85, h[2]); S.crownS.rotation.set(0, 0, 0); } }
     else { const t = T - TSU, yy = 4.2 + 9 * t - 9.8 * t * t; if (yy > RIVER - 0.5) { S.crownS.visible = true; S.crownS.position.set(149 + 1.5 * t, yy, LANES[3] - 9 * t); S.crownS.rotation.set(t * 5, t * 7, t * 3); } }
     // chocolate splashes
-    const splashes = [[TSS, pos.splash], [TTS, pos.tango], [TBS, [donutX(2, TBS), 0, donut(2, TBS).z]], [TSUS, pos.sunny], [TGS, pos.grape]];
-    let slot = 0; for (const [ts, p] of splashes) { if (!p || T < ts || T > ts + 2.2 || slot > 1) continue; S.choc(slot++, [p[0], RIVER, p[2]], (T - ts) / 1.0, 1.1); }
+    let slot = 0; for (const n in LAND) { const [ts, lx, lz] = LAND[n]; if (T < ts || T > ts + 2.2 || slot > 1) continue; S.choc(slot++, [lx, RIVER, lz], (T - ts) / 1.0, 1.1); }
+    // ...and a moment later the racer pops back up, head and shoulders out of the chocolate, dizzy, waving
+    for (const n in LAND) {
+      const [ts, lx, lz, ry] = LAND[n], t = T - ts - 0.6; if (t < 0 || t > 9 || (opt.only && !opt.only.includes(n))) continue;
+      const c = S.chars[n], k = easeOut(clamp(t / 0.45));
+      S.put(c, lx, RIVER - 4.2 + 2.2 * k + 0.08 * Math.sin(T * 3 + ts), lz, ry, { armL: [-2.9, 0, -0.4 - 0.3 * Math.sin(T * 7)], armR: [-2.9, 0, 0.4 + 0.3 * Math.sin(T * 7 + 1)] }, 'dizzy');
+    }
     return pos;
   };
   const tagsFor = (S, C, list) => {
@@ -271,7 +284,7 @@ export function buildShots(TL) {
   // 10. "...and bounces...": low, looking up as Tango goes up and up
   add(w('c4', 4) - 0.15, DAY, (T, t, u, S, C) => {
     S.sunAt(JX[1], 6, 1.2); const p = race(S, T).tango;
-    cam(C, T, u, [JX[1] + 9, 2.2, -9.5], [JX[1] + 10, 1.8, -10.5], [p[0], p[1] * 0.55 + 1.2, p[2]], null, 56, 0.02);
+    cam(C, T, u, [JX[1] + 8, 2.4, 17], [JX[1] + 9, 2.0, 18], [p[0], p[1] * 0.85 + 1.0, p[2]], null, 56, 0.02);
   }, { hud: true });
   // 11. "...and SPLASH!": Tango drops into the chocolate
   add(w('c4', 7) - 0.45, DAY, (T, t, u, S, C) => {
@@ -309,7 +322,7 @@ export function buildShots(TL) {
     S.sunAt(148, -8, 1.2); const p = race(S, T).sunny;
     const k = clamp((T - TSU) / 0.35); if (T > TSU) S.burst([148, 2.2, LANES[3] + 0.6], 4 + 3 * k, (1 - k) * 1.2, T * 3);
     const look = T < TSU ? [148, 2.2, 3] : lerpV([148, 2.2, 1], [p[0], Math.max(p[1] + 1, RIVER + 1), p[2]], ease(clamp((T - TSU) / 0.9)));
-    cam(C, T, u, [134, 7, -16], [135, 6, -17], look, null, 48, 0.02 + (T > TSU ? 0.25 * (1 - k) : 0));
+    cam(C, T, u, [145.5, 7.5, 17.5], [145.5, 7.8, 18.5], look, null, 46, 0.02 + (T > TSU ? 0.25 * (1 - k) : 0));
   }, { hud: true, out: ['sunny', () => OUTT.sunny] });
   // 18. "And Pickle still has his eyes closed...": sleepwalking between the gumballs, untouched
   add(ls('c7') - 0.1, DAY, (T, t, u, S, C) => {
@@ -320,7 +333,7 @@ export function buildShots(TL) {
   add(ls('c8') - 0.1, DAY, (T, t, u, S, C) => {
     S.sunAt(BRM, 0, 0.9); race(S, T);
     const sh = 0.02 + 0.1 * smooth(TCR - 0.05, TCR + 0.1, T);
-    cam(C, T, u, [161, 10, -11], [162, 9, -10], [166, 0.4, 0], [167.5, 0.2, 0], 44, sh);
+    cam(C, T, u, [153.5, 9, -12], [155, 8.5, -11.5], [163, 0.6, 0], [165.5, 0.4, 0], 46, sh);
   }, { hud: true });
   // 20. "Pickle opens his eyes...": close on his face
   add(w('c9', 0) - 0.15, DAY, (T, t, u, S, C) => {
