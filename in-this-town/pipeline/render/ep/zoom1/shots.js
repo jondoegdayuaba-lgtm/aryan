@@ -25,7 +25,7 @@ export function buildShots(TL) {
   const FX = { exposure: 1.04, bloom: [0.28, 0.5, 0.88], vignette: 0.26, sat: 1.15 };
   // the round: zoomed in from t0; the slow zoom-out until rv; the snap out to the whole thing
   // d0: the start distance from the detail, fov0: the start field of view
-  const ZS = [[2.6, 9], [2.4, 9], [2.2, 9], [2.0, 8], [1.4, 8]];
+  const ZS = [[2.6, 9], [2.4, 9], [2.2, 9], [4.5, 8], [1.4, 8]];
   const RV = [w('r1', 2), w('r2', 0), w('r3', 0), w('r4', 2), w('r5', 0)];
   const Q0 = [0, ls('q2'), ls('q3'), ls('q4'), ls('q5')];
   const C0 = ['q1', 'q2', 'q3', 'q4', 'q5'].map((id) => le(id) + 0.15);
