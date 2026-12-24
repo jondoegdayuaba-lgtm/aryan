@@ -625,7 +625,7 @@
    "emoji": "🚌",
    "ep_folder": "bus40",
    "file": "part40-the-flying-school-bus.mp4",
-   "url": null,
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/73d322879c6421c4534c0ee3365c538be4b1df0e/in-this-town/part40-the-flying-school-bus.mp4",
    "yt_title": "In This Town, the school bus flies 🚌 (Part 40) #roblox #shorts",
    "description": "In this town, the school bus flies. But only if every single kid on it is happy. One frown, and it starts to sink. Then the new kid got on... 🚌😐\n\nWhat would YOU do to make Oliver laugh? 👇\n\n#inthistown #roblox #shorts #story #animation",
    "hashtags": "#inthistown #roblox #story #animation #schoolbus #shorts",
@@ -633,7 +633,7 @@
    "upload_date": "2027-01-30",
    "youtube_id": null,
    "remade": true,
-   "hook": false,
+   "hook": true,
    "voice": "elevenlabs"
   }
  ],
