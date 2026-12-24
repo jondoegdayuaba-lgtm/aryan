@@ -1,6 +1,6 @@
 {
  "series": "Pepper's 30-Day Glow-Up",
- "note": "Daily vote series. The 14:20 UTC task counts the newest posted day's vote and builds the next day; the 18:42 UTC task posts it to TikTok, Instagram and YouTube (the user chose 'Glow-up on YouTube' on Dec 24: YouTube's one upload a day goes to the glow-up; Day 1 never went to YouTube, so YouTube starts at Day 2). Counts are real comments only (one per user per platform); never invented. Each posted day gets a poll comment (vote.comment) on Instagram; the TikTok and YouTube APIs have no top-level comments, so there the vote is in the caption or description and the video.",
+ "note": "Daily vote series. The 14:20 UTC task counts the newest posted day's vote and builds the next day; the 18:42 UTC task posts it to TikTok, Instagram and YouTube. Counts are real comments only (one per user per platform); never invented. Each posted day gets a poll comment (vote.comment) on Instagram; the TikTok and YouTube APIs have no top-level comments, so there the vote is in the caption or description and the video.",
  "days": [
   {
    "day": 1,
@@ -27,6 +27,11 @@
      "posted_at": "2026-12-24T18:45:03Z",
      "permalink": "https://www.instagram.com/reel/DhV4DJ9B888/",
      "poll_comment_id": "17998102640851050"
+    },
+    "youtube": {
+     "video_id": "IYM7hSWiVCE",
+     "posted_at": "2026-12-24T19:42:45Z",
+     "url": "https://www.youtube.com/watch?v=IYM7hSWiVCE"
     }
    },
    "result": null
