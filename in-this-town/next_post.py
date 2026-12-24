@@ -37,8 +37,8 @@ d = json.load(open(os.path.join(HERE, 'episodes.json')))
 
 # Town Legends (storyteller mysteries) and Explained (3D 'why you should never...' explainers) joined on Dec 23
 # Pick Your Racer (a pick-a-colour elimination race) joined on Dec 24
-# Odd One Out (spot the different one, three levels) joined on Dec 24
-ORDER = ['itt', 'race', 'wyr', 'odd', 'legend', 'pov']   # the main rotation
+# Odd One Out (spot the different one, three levels) and Zoom Quiz (guess the zoomed-in picture) joined on Dec 24
+ORDER = ['itt', 'race', 'wyr', 'odd', 'legend', 'zoom', 'pov']   # the main rotation
 # Explained (Zack D. Films-style science and facts) gets a bigger share: the user, Dec 24: "Make also about like Zakti
 # films type, like science and facts and stuff". After every EXP_EVERY posts from the main rotation comes an Explained.
 EXP_EVERY = 2
@@ -49,11 +49,12 @@ PAT = {'itt': re.compile(r'part\s*0*(\d+)\)?', re.I),
        'explained': re.compile(r'\bexplained\s*#\s*(\d+)', re.I),
        'legend': re.compile(r'town legends?\s*#\s*(\d+)', re.I),
        'race': re.compile(r'pick your racer\s*#\s*(\d+)', re.I),
-       'odd': re.compile(r'odd one out\s*#\s*(\d+)', re.I)}
+       'odd': re.compile(r'odd one out\s*#\s*(\d+)', re.I),
+       'zoom': re.compile(r'zoom quiz\s*#\s*(\d+)', re.I)}
 
 
 def series_of(text):
-    for s in ('odd', 'race', 'wyr', 'pov', 'explained', 'legend', 'itt'):   # the new series first: their captions never say "Part"
+    for s in ('zoom', 'odd', 'race', 'wyr', 'pov', 'explained', 'legend', 'itt'):   # the new series first: their captions never say "Part"
         m = PAT[s].search(text or '')
         if m:
             return s, int(m.group(1))

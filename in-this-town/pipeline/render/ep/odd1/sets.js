@@ -73,7 +73,7 @@ export function makeHome() {
     const tail = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 12), yel); tail.rotation.z = Math.PI / 2 + 0.6; tail.position.set(-0.68, 0.22, 0); d.add(tail);
     const hd = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 12), yel); hd.position.set(0.32, 0.6, 0); d.add(hd);
     if (beak) { const bk = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 12), ora); bk.rotation.z = -Math.PI / 2; bk.position.set(0.74, 0.56, 0); bk.scale.set(1, 1, 0.7); d.add(bk); }
-    for (const sz of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), blk); e.position.set(0.5, 0.72, sz * 0.2); d.add(e); }
+    for (const sz of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), blk); e.position.set(0.485, 0.728, sz * 0.293); d.add(e); }
     d.rotation.y = -0.5;
     return d;
   };
@@ -98,7 +98,7 @@ export function makeHome() {
       bgM.map = BG[3]; bgM.needsUpdate = true;
       [1, 2, 3].forEach((l, k) => { GR[l].visible = true; const it = ITEMS[l][GRIDS[l].odd];
         const s = [1.0, 1.1, 1.3][k] * easeOut(clamp((recap - k * 0.15) / 0.3));
-        if (s > 0.01) place(it, (k - 1) * 3.4, 10.6 + 0.15 * Math.sin(T * 3 + k), 0.5, s, 1, T); });
+        if (s > 0.01) place(it, (k - 1) * 3.0, 10.6 + 0.15 * Math.sin(T * 3 + k), 0.5, s, 1, T); });
       return;
     }
     bgM.map = BG[lv]; bgM.needsUpdate = true; GR[lv].visible = true;

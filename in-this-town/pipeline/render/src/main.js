@@ -62,7 +62,7 @@ const makers = {
 };
 function getSet(name) { if (!sets[name]) sets[name] = makers[name](); return sets[name]; }
 
-let TL, SHOTS, WORDS, OVERLAY = null;
+let TL, SHOTS, WORDS, OVERLAY = null, UNDERLAY = null;
 // caption look; an episode can override it by exporting captionStyle from its shots.js
 let GRADE = null;  // optional per-frame grade tweak from an episode's style
 let CAP = { size: 118, weight: 900, stroke: 0.17, shadow: 0.45, y: 0.7, color: null };
@@ -199,6 +199,7 @@ window.init = async () => {
     if (mod.captionStyle) Object.assign(CAP, mod.captionStyle);
     if (mod.chipStyle) Object.assign(CHIP, mod.chipStyle);
     if (mod.overlay) OVERLAY = mod.overlay;   // optional 2D graphics drawn over every frame: overlay(ctx, T, W, H, shotIndex)
+    if (mod.underlay) UNDERLAY = mod.underlay; // optional 2D graphics drawn under the captions and labels (same arguments)
     if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
@@ -248,6 +249,7 @@ window.renderFrame = (T, quality = 0.9) => {
     draw(S, shot.run, shot.fx);
     octx.drawImage(renderer.domElement, 0, 0, W, H);
   }
+  if (UNDERLAY) UNDERLAY(octx, T, W, H, i);
   drawChip(i, T);
   drawHud(i, T);
   drawCaption(T);

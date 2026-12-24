@@ -39,7 +39,7 @@ export function buildShots(TL) {
     const g = GRIDS[lv], op = cellPos(lv, g.odd);
     add(t0, FX, (T, t, u, S, C) => {
       stage(S);
-      const enter = clamp((T - t0) / 0.9);
+      const enter = clamp(0.3 + (T - t0) / 0.9);
       const pop = clamp((T - rv) / 0.35);
       S.quiz(lv, T, { enter, pop: easeOut(pop) });
       // the camera: a fast swoop in, a slow push during the countdown, then a push toward the odd one at the reveal
@@ -55,7 +55,7 @@ export function buildShots(TL) {
 
   // ===== 1. THE HOOK: the hard grid rushes past, the title =====
   add(0, FX, (T, t, u, S, C) => {
-    stage(S); S.quiz(3, T, { enter: clamp(T / 0.6) });
+    stage(S); S.quiz(3, T, { enter: 1 });
     const k = easeOut(clamp(T / 3.4));
     cam(C, T, Q(lerp(-2.5, 0.5, k), lerp(LOOKY - 2, LOOKY + 0.5, k), lerp(16, 34, k)), Q(lerp(-1, 0, k), LOOKY, 0), 40, 0.02);
     RING.on = false;
@@ -69,7 +69,7 @@ export function buildShots(TL) {
   END = ls('e1');
   add(END, FX, (T, t, u, S, C) => {
     stage(S); S.quiz(3, T, { recap: clamp((T - END) / 0.9) });
-    cam(C, T, Q(0, 9.0, lerp(24, 22.5, clamp((T - END) / 4))), Q(0, 9.0, 0), 40, 0.015);
+    cam(C, T, Q(0, 9.0, lerp(25.5, 24, clamp((T - END) / 4))), Q(0, 9.0, 0), 40, 0.015);
     RING.on = false;
   }, { end: true });
 
@@ -80,6 +80,7 @@ export function buildShots(TL) {
 const PI = Math.PI;
 const FONT = (px) => `900 ${px}px Montserrat, 'Noto Color Emoji'`;
 function pill(ctx, text, cx, cy, size, color, age, bg = 'rgba(10,18,36,0.85)') {
+  if (age < 0) return;
   const s = age < 0.08 ? 0.6 + 0.6 * (age / 0.08) : age < 0.18 ? 1.2 - 0.2 * ((age - 0.08) / 0.1) : 1;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
   ctx.font = FONT(size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -129,7 +130,7 @@ export function overlay(ctx, T, W, H, i) {
     // the countdown: a ring that drains and a big number, above the captions' place (no words are spoken then)
     if (T >= x.c0 && T < x.rv) {
       const left = x.n - (T - x.c0), num = Math.max(1, Math.ceil(left - 1e-6)), frac = clamp(left / x.n);
-      const cx = W / 2, cy = H * 0.81, R = 92;
+      const cx = W / 2, cy = H * 0.905, R = 84;
       const urgent = num <= 2;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = 'rgba(10,18,36,0.88)'; ctx.fill();
       ctx.lineWidth = 18; ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.stroke();
@@ -138,7 +139,6 @@ export function overlay(ctx, T, W, H, i) {
       ctx.save(); ctx.translate(cx, cy + 6); ctx.scale(s, s);
       bigText(ctx, String(num), 0, 0, 120, urgent ? '#ff6a6a' : '#ffffff', 200);
       ctx.restore();
-      if (T - x.c0 < 0.9) { ctx.globalAlpha = 1 - clamp((T - x.c0 - 0.6) / 0.3); pill(ctx, '⏱️ GO!', W / 2, H * 0.925, 60, '#ffe11f', T - x.c0); ctx.globalAlpha = 1; }
     }
     // the reveal: a red ring round the odd one and the answer
     if (T >= x.rv && RING.on) {
