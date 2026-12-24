@@ -1575,6 +1575,32 @@
    "priority_until": "2027-01-01T12:00:00Z",
    "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/098564737f47eb262dc0a1a8c872d5aa11abb51a/in-this-town/legend10-lantern-sled.mp4",
    "voice": "elevenlabs"
+  },
+  {
+   "series": "race",
+   "number": 1,
+   "title": "Sky Obby",
+   "ep_folder": "race1",
+   "file": "race01-sky-obby.mp4",
+   "headline": "Pick your racer before they start! 🏁 (Pick Your Racer #1)",
+   "description": "Six racers. One sky obby. Only ONE wins the golden crown 👑 Red, green, blue, yellow, purple or orange... pick your colour NOW, before the countdown! Then watch who gets bonked, who falls, who gets launched into space 🚀 and who wins the photo finish 📸 Did your racer win? Comment your colour! 👇",
+   "tiktok_tags": "#pickyourracer #obby #race #roblox #animation #fyp",
+   "ig_tags": "#pickyourracer #obby #race #roblox #animation #reels",
+   "yt_title": "Pick Your Racer! 🏁 Who Wins the Sky Obby? (Pick Your Racer #1) #shorts",
+   "yt_tags": "#pickyourracer #obby #roblox #shorts",
+   "tags": [
+    "pick your racer",
+    "obby",
+    "obstacle course",
+    "race",
+    "elimination race",
+    "photo finish",
+    "roblox",
+    "animation",
+    "shorts"
+   ],
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/fd8631207bc11edb39daae3fc9665f32ea845913/in-this-town/race01-sky-obby.mp4",
+   "voice": "elevenlabs"
   }
  ]
 }
