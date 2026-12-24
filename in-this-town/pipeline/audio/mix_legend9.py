@@ -237,6 +237,12 @@ sfx.add(click(4), t13b + 0.55, 0.01, 0.1)
 sfx.add(lp(hp(noise(0.45), 900), 5000) * np.sin(np.pi * tvec(0.45) / 0.45), tSpot + 0.02, 0.016, 0.1)
 sfx.add(car_pass(tGasp - tSpot + 0.1, [0.4, 1.0, 0.6], 260, 340, 8), tSpot, 0.018, 0.1)
 sfx.add(whoosh(0.3), tGasp - 0.05, 0.01, -0.1)
+# real-sounding layers (ElevenLabs sound effects): the zip along the doors, the skid, the zoom away, the running boots
+from elsfx import el_sfx
+sfx.add(fade(el_sfx('tiny toy remote control car racing past fast, high electric motor whine, no music', 2.2, tag='rc1')[:secs(t13b - t13 + 0.2)], 0.05, 0.3), t13 - 0.05, 0.016, 0.0)
+sfx.add(fade(el_sfx('small toy car tyres skidding sharply on snow, quick spin, no music', 0.9, tag='skid')[:secs(0.8)], 0.01, 0.2), tSpot, 0.02, 0.1)
+sfx.add(fade(el_sfx('tiny toy remote control car zooming away into the distance, motor whine fading, no music', 2.0, tag='rc2')[:secs(t15 - t14 + 0.3)], 0.02, 0.4), t14, 0.018, 0.2)
+sfx.add(fade(el_sfx('child running fast in snow boots, crunchy snow footsteps, no music', 4.0, tag='run')[:secs(t17 - t16 + 0.2)], 0.1, 0.4), t16, 0.014, 0.0)
 sfx.add(whoosh(0.3), HOP, 0.008, 0.1)
 star_pop(HOP + 0.4, 0.018, 0.2, 3)
 # 14: zooming off: the whine climbs and fades away down the street
