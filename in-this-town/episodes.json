@@ -2169,6 +2169,38 @@
    "voice": "elevenlabs",
    "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/359601613aea793af826e38e5062764b7983191f/in-this-town/guesstheshadow01-christmas.mp4",
    "priority_until": "2026-12-26T06:00:00Z"
+  },
+  {
+   "series": "pick",
+   "number": 1,
+   "title": "Kai steps into quicksand",
+   "ep_folder": "you-pick/ep1",
+   "file": "you-pick/you-pick-what-happens-ep1-quicksand.mp4",
+   "headline": "Kai stepped into QUICKSAND 😱 What should he do? (You Pick What Happens #1)",
+   "description": "One step on the riverbank... and Kai sank to his knees 😳 Quicksand looks like normal sand, but it's packed with water: stomp on it and it turns runny, stop and it grips your legs like wet cement. Good news: it's heavier than you, so you float! 🛟 So what should Kai do? 🅰️ Yank his legs out as fast as he can, or 🅱️ lean back and wiggle slowly? Comment A or B 👇 The top comment decides what Kai does next!",
+   "tiktok_tags": "#youpickwhathappens #science #quicksand #survival #didyouknow #fyp",
+   "ig_tags": "#youpickwhathappens #science #quicksand #survival #didyouknow #reels",
+   "yt_title": "Kai Stepped Into QUICKSAND… A or B? 😱 (You Pick What Happens #1) #shorts",
+   "yt_tags": "#youpickwhathappens #science #quicksand #shorts",
+   "tags": [
+    "you pick what happens",
+    "quicksand",
+    "science",
+    "survival",
+    "what would you do",
+    "choose your adventure",
+    "comment decides",
+    "did you know",
+    "3d animation",
+    "shorts"
+   ],
+   "voice": "elevenlabs",
+   "ai_generated": true,
+   "choice": {
+    "A": "yank his legs out as fast as he can",
+    "B": "lean back and wiggle slowly"
+   },
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0a3f2033472ee63977eb37292bb0609d7a852fc2/in-this-town/you-pick/you-pick-what-happens-ep1-quicksand.mp4"
   }
  ],
  "longform": [

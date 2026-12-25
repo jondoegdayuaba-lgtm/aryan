@@ -45,7 +45,7 @@ ORDER = ['itt', 'race', 'spot', 'wyr', 'odd', 'legend', 'zoom', 'gift', 'gts', '
 # Explained (Zack D. Films-style science and facts) gets a bigger share: the user, Dec 24: "Make also about like Zakti
 # films type, like science and facts and stuff". After every EXP_EVERY posts from the main rotation comes an Explained.
 EXP_EVERY = 2
-SERIES = ORDER + ['explained']
+SERIES = ORDER + ['explained', 'pick']
 PAT = {'itt': re.compile(r'part\s*0*(\d+)\)?', re.I),
        'wyr': re.compile(r'would you rather\s*#\s*(\d+)', re.I),
        'pov': re.compile(r'\bpov\s*#\s*(\d+)', re.I),
@@ -56,11 +56,12 @@ PAT = {'itt': re.compile(r'part\s*0*(\d+)\)?', re.I),
        'zoom': re.compile(r'zoom quiz\s*#\s*(\d+)', re.I),
        'gift': re.compile(r'pick a present\s*#\s*(\d+)', re.I),
        'spot': re.compile(r'spot the difference\s*#\s*(\d+)', re.I),
-       'gts': re.compile(r'guess the shadow\s*#\s*(\d+)', re.I)}
+       'gts': re.compile(r'guess the shadow\s*#\s*(\d+)', re.I),
+       'pick': re.compile(r'you pick what happens\s*#\s*(\d+)', re.I)}
 
 
 def series_of(text):
-    for s in ('gts', 'spot', 'gift', 'zoom', 'odd', 'race', 'wyr', 'pov', 'explained', 'legend', 'itt'):   # the new series first: their captions never say "Part"
+    for s in ('pick', 'gts', 'spot', 'gift', 'zoom', 'odd', 'race', 'wyr', 'pov', 'explained', 'legend', 'itt'):   # the new series first: their captions never say "Part"
         m = PAT[s].search(text or '')
         if m:
             return s, int(m.group(1))
@@ -85,6 +86,8 @@ for text in posted:
             continue
         if newest is None:
             newest = hit[0]
+        if hit[0] == 'pick':   # the other half of the mix: outside the old rotation's counts
+            continue
         if hit[0] == 'explained':
             if since_exp_o is None:
                 since_exp_o = n_other
@@ -146,9 +149,16 @@ def emit(arg, series, turn, extra=None):
 if priority_item:
     emit(priority_item[0], priority_item[1], nxt, {'priority': priority_item[2]})
 
-# In This Town every other post
-if newest != 'itt' and ready['itt']:
-    emit(str(min(ready['itt'])), 'itt', 'itt')
+# Half and half (the user, Dec 25: "do a mix half in this town and story vids and half thr other and post them
+# friquently"): the story half is In This Town (then Town Legends); the other half is You Pick What Happens (the
+# realistic 3D comments-decide series), with the old rotation (Explained first) when no You Pick episode is ready.
+STORY = ('itt', 'legend')
+if newest not in STORY:
+    for s in STORY:
+        if ready[s]:
+            emit(str(min(ready[s])) if s == 'itt' else f'{s}{min(ready[s])}', s, 'story')
+elif ready['pick']:
+    emit(f"pick{min(ready['pick'])}", 'pick', 'other')
 OTHERS = [x for x in ORDER if x != 'itt']
 if since_exp_o is None:
     since_exp_o = n_other

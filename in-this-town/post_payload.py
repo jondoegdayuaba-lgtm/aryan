@@ -14,7 +14,7 @@ platform, arg = sys.argv[1], sys.argv[2]
 d = json.load(open(os.path.join(HERE, 'episodes.json')))
 
 # the other two series ("wyr3" = Would You Rather #3, "pov2" = POV #2) live in d['shorts']
-m = re.fullmatch(r'(wyr|pov|explained|legend|race|glowup|odd|zoom|gift|spot|gts)(\d+)', arg)
+m = re.fullmatch(r'(wyr|pov|explained|legend|race|glowup|odd|zoom|gift|spot|gts|pick)(\d+)', arg)
 if m:
     hit = [e for e in d.get('shorts', []) if e['series'] == m.group(1) and e['number'] == int(m.group(2))]
     if not hit:
@@ -32,6 +32,8 @@ if m:
         sys.exit('platform must be tiktok, youtube or instagram')
     out['id'] = arg
     out['title_of_part'] = e['title']
+    if e.get('ai_generated') and platform in ('tiktok', 'instagram'):
+        out['is_ai_generated'] = True   # realistic AI video: TikTok and Instagram want the AI label
     print(json.dumps(out, indent=1, ensure_ascii=False))
     sys.exit(0)
 
