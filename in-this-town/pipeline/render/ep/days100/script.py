@@ -185,3 +185,18 @@ VOICE = "boy"
 TAIL_SECONDS = 5.0     # the last shot: the Day 100 island, as in the first shot
 EXTRA_WORDS = {"mia": "M IY AH", "mia's": "M IY AH Z", "nugget": "N AH G AH T"}
 CAPTION_MERGE = {}
+
+# The long-form breathes more than a Short: the gaps between lines at 0.45 of their written length (the Shorts use 0.2),
+# and silence held for the wordless shots (reveals, the crack, the drift, the bridge, the slide ride, the descent).
+import os as _os
+_os.environ["PAUSE_SCALE"] = "0.45"
+HOLDS = {
+    "n001": 0.5, "n005": 1.0, "a01": 0.5, "n014": 0.6, "a02": 0.7, "n022": 0.4, "mo1": 0.4, "a03": 0.4, "a04": 0.4,
+    "a05": 0.9, "n028": 0.8, "n030": 0.6, "a06": 0.6, "a07": 0.6, "m09": 0.3, "n040": 0.3, "a08": 0.7, "a09": 0.6,
+    "n043": 0.5, "m12": 0.4, "a10": 1.6, "n047": 0.5, "n048": 0.8, "n049": 1.2, "m14": 0.3, "n050": 0.4, "a11": 1.2,
+    "a12": 0.6, "a13": 0.6, "a14": 0.6, "m15": 1.6, "a15": 0.6, "mo2": 0.5, "a16": 1.0, "m16": 0.6, "a17": 1.0,
+    "n061": 0.4, "mo3": 1.6, "n062": 0.8, "n065": 0.8, "m18": 0.5,
+}
+for _i, (_id, _t, _p, _o) in enumerate(LINES):
+    if _id in HOLDS:
+        LINES[_i] = (_id, _t, _p, {**_o, "hold": _o.get("hold", 0.0) + HOLDS[_id]})
