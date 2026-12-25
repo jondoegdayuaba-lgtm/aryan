@@ -2214,6 +2214,39 @@
     "A": null,
     "B": null
    }
+  },
+  {
+   "series": "pick",
+   "number": 2,
+   "title": "A bee lands on Kai's arm",
+   "ep_folder": "you-pick/ep2",
+   "file": "you-pick/you-pick-what-happens-ep2-bee.mp4",
+   "headline": "A BEE landed on Kai's arm 🐝😳 What should he do? (You Pick What Happens #2)",
+   "description": "Kai was eating his jam sandwich... when a bee landed right on his arm 🐝 Here's the secret: a honeybee doesn't WANT to sting you. Her stinger has tiny hooks, so it gets stuck in your skin and she dies 😢 She only stings if she thinks she's being attacked, and then she lets out a smell like bananas 🍌 that calls the other bees to help! So what should Kai do? 🅰️ Swat it away, fast, or 🅱️ freeze, stay calm and let it fly off? Comment A or B 👇 The top comment decides what Kai does next!",
+   "tiktok_tags": "#youpickwhathappens #science #bees #didyouknow #survival #fyp",
+   "ig_tags": "#youpickwhathappens #science #bees #didyouknow #survival #reels",
+   "yt_title": "A Bee Landed on Kai's Arm… A or B? 🐝 (You Pick What Happens #2) #shorts",
+   "yt_tags": "#youpickwhathappens #science #bees #shorts",
+   "tags": [
+    "you pick what happens",
+    "bee",
+    "honeybee",
+    "bee sting",
+    "science",
+    "what would you do",
+    "choose your adventure",
+    "comment decides",
+    "did you know",
+    "3d animation",
+    "shorts"
+   ],
+   "voice": "elevenlabs",
+   "ai_generated": true,
+   "choice": {
+    "A": "swat it away fast",
+    "B": "freeze, stay calm and let it fly off"
+   },
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/94e5690ed44c7cb4f1eb425ee54487c4a3d3621f/in-this-town/you-pick/you-pick-what-happens-ep2-bee.mp4"
   }
  ],
  "longform": [
