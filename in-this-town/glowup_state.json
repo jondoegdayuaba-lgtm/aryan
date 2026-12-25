@@ -34,7 +34,30 @@
      "url": "https://www.youtube.com/watch?v=IYM7hSWiVCE"
     }
    },
-   "result": null,
+   "result": {
+    "counted_at": "2026-12-25T14:21Z",
+    "final": true,
+    "bath": {
+     "youtube": 2,
+     "instagram": 2,
+     "tiktok": 0
+    },
+    "sit": {
+     "youtube": 1,
+     "instagram": 0,
+     "tiktok": 0
+    },
+    "totals": {
+     "BATH": 4,
+     "SIT": 1
+    },
+    "winner": "BATH",
+    "other": [
+     "instagram: 'Both' (not counted for either)",
+     "our own poll comment skipped"
+    ],
+    "tiktok_comments": 0
+   },
    "early_count": {
     "counted_at": "2026-12-25T09:10Z",
     "final": false,
@@ -55,6 +78,25 @@
     "leader": "BATH",
     "note": "User asked: if the comments say bath, make the bath video for all platforms. The 14:20 build recounts, then builds Day 2 (bath)."
    }
+  },
+  {
+   "day": 2,
+   "ep_folder": "glowup2",
+   "file": "glowup02-pepper-day2.mp4",
+   "days_left": 29,
+   "show_ready": 10,
+   "voted": "BATH",
+   "shown_count": "BATH 4 · SIT 1",
+   "vote": {
+    "options": [
+     "HAIRCUT",
+     "SIT"
+    ],
+    "prompt": "Comment one word: HAIRCUT or SIT",
+    "comment": "🗳️ VOTE FOR DAY 3! Comment ONE word 👇\n✂️ HAIRCUT (her first trim... EVER)\n🐾 SIT (just ONE sit)\nMost votes wins, and Day 3 starts with YOUR choice!"
+   },
+   "posts": {},
+   "result": null
   }
  ]
 }
