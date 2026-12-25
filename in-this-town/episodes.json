@@ -2186,9 +2186,16 @@
     "roblox style animation"
    ],
    "format": "landscape 1920x1080, about 10 min",
-   "posted": false,
-   "note": "Long-form for YouTube only. Not in the Shorts rotation. Ask the user before posting.",
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/95ca09e591208462267a720a2e119dc7eea8dab7/in-this-town/in-this-town-the-movie.mp4"
+   "posted": true,
+   "note": "Long-form for YouTube only. Not in the Shorts rotation. Posted once; never post again.",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/95ca09e591208462267a720a2e119dc7eea8dab7/in-this-town/in-this-town-the-movie.mp4",
+   "posts": {
+    "youtube": {
+     "video_id": "L0nhxpOPz9s",
+     "url": "https://www.youtube.com/watch?v=L0nhxpOPz9s",
+     "at": "2026-12-25T16:30Z"
+    }
+   }
   }
  ]
 }
