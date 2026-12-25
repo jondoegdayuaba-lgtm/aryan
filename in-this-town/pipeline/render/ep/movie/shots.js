@@ -584,7 +584,7 @@ export function buildShots(TL) {
     const yy = lerp(8.6, y, 1); const k = clamp((T - ls('n50')) / 3.4);
     const ly = S.planLy = lerp(S.planLy ?? yy, yy, 0.18);
     cam(C, T, k, planAt(S, ly + 0.3, 9.5), planAt(S, ly + 0.2, 8.0), planAt(S, ly, 0), null, 40, 0.004, (x) => x);
-  }, { hud: (T) => (T > w('n50', 4) - 0.1 ? { icon: T < w('n50', 6) - 0.1 ? '🙈' : T < w('n50', 8) - 0.1 ? '🔎' : '🎉', text: T < w('n50', 6) - 0.1 ? 'GRANDMA HIDES' : T < w('n50', 8) - 0.1 ? 'GRANDPA SEEKS' : 'THE TOWN SETS UP', pop: T - (T < w('n50', 6) - 0.1 ? w('n50', 4) : T < w('n50', 8) - 0.1 ? w('n50', 6) : w('n50', 8)) } : null) });
+  });   // no chip here: the board itself reads out each line
   // 54. "...the whole town sets up the party by the duck pond.": the empty lawn by the willow
   add(w('n50', 14) - 0.08, 'town', DAY, (T, t, u, S, C) => {
     willowT(S, T, 0.1, 1.4, true, 0);
