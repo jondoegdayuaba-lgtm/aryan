@@ -79,6 +79,14 @@ def captions(words, hot, out, y=1530, size=96, hide=()):
             and (i + 2 >= len(words) or words[i + 2]["line"] != w["line"])
         if (len(cur) >= 3 or len(txt) >= 15 or end_punct or nxt_line or i == len(words) - 1) and not (nxt_short and not end_punct):
             chunks.append(cur); cur = []
+    # a lone "A" or "B" is only an option label ("A:", "Comment A or B"), never the word "a" in "a bee"
+    opt = set()
+    for i, w in enumerate(words):
+        cw = clean(w["w"]).strip("!?")
+        if cw in ("A", "B"):
+            nb = [clean(words[j]["w"]).strip("!?") for j in (i - 1, i + 1) if 0 <= j < len(words)]
+            if w["w"].rstrip().endswith(":") or "OR" in nb:
+                opt.add(id(w))
     ev = []
     for k, c in enumerate(chunks):
         t0 = c[0]["t"] - 0.04
@@ -91,7 +99,9 @@ def captions(words, hot, out, y=1530, size=96, hide=()):
             wd = clean(x["w"])
             if not wd:
                 continue
-            col = r"{\c&H0030E8FF&}" if wd.strip("!?") in hot else r"{\c&H00FFFFFF&}"
+            key = wd.strip("!?")
+            is_hot = (id(x) in opt) if key in ("A", "B") else key in hot
+            col = r"{\c&H0030E8FF&}" if is_hot else r"{\c&H00FFFFFF&}"
             parts.append(col + wd)
         ev.append(f"Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Cap,,0,0,0,,"
                   r"{\fscx116\fscy116\t(0,90,\fscx100\fscy100)}" + " ".join(parts))

@@ -1,0 +1,45 @@
+{
+ "duration": 44.13,
+ "hot": ["BUTTERFLY", "SAME", "LOST", "SUN", "BRAIN", "CIRCLES", "DEEPER", "WHISTLE", "HELP", "LATE", "A", "B"],
+ "segments": [
+  {"type": "video", "src": "clip1.mp4", "in": 0.0, "out": 3.4, "start": 0.0, "end": 3.6, "zoom": [1.0, 1.06], "py": 0.45, "clip_audio": 0.7},
+  {"type": "video", "src": "clip1.mp4", "in": 3.6, "out": 6.9, "start": 3.6, "end": 6.9, "zoom": [1.0, 1.05], "py": 0.45, "clip_audio": 0.6},
+  {"type": "still", "src": "trees.png", "start": 6.9, "end": 9.3, "zoom": [1.0, 1.14], "px": [0.5, 0.5], "py": [0.5, 0.5]},
+  {"type": "still", "src": "canopy.png", "start": 9.3, "end": 12.0, "zoom": [1.35, 1.05], "px": [0.5, 0.5], "py": [0.5, 0.5]},
+  {"type": "still", "src": "trees.png", "start": 12.0, "end": 14.6, "zoom": [1.35, 1.2], "px": [0.35, 0.65], "py": [0.45, 0.45]},
+  {"type": "video", "src": "track.mp4", "in": 0.0, "out": 4.0, "start": 14.6, "end": 18.6, "zoom": [1.0, 1.08], "py": 0.5, "clip_audio": 0},
+  {"type": "video", "src": "clip1.mp4", "in": 4.0, "out": 7.5, "start": 18.6, "end": 21.7, "zoom": [1.0, 1.05], "py": 0.45, "clip_audio": 0.5},
+  {"type": "still", "src": "clip1.mp4", "freeze": 7.2, "start": 21.7, "end": 24.3, "zoom": [1.45, 1.0], "px": [0.5, 0.5], "py": [0.52, 0.5]},
+  {"type": "video", "src": "clip1.mp4", "in": 7.6, "out": 9.6, "start": 24.3, "end": 26.5, "zoom": [1.0, 1.06], "py": 0.4, "clip_audio": 0.4},
+  {"type": "still", "src": "whistle.png", "start": 26.5, "end": 31.0, "zoom": [1.05, 1.32], "px": [0.6, 0.68], "py": [0.5, 0.56]},
+  {"type": "video", "src": "clip1.mp4", "in": 9.3, "out": 10.6, "start": 31.0, "end": 32.7, "zoom": [1.04, 1.08], "py": 0.35, "clip_audio": 0.4},
+  {"type": "video", "src": "clip1.mp4", "in": 10.6, "out": 12.0, "start": 32.7, "end": 34.2, "zoom": [1.0, 1.03], "py": 0.3, "clip_audio": 0.4},
+  {"type": "still", "src": "clip1.mp4", "freeze": 11.95, "start": 34.2, "end": 44.13, "zoom": [1.04, 1.16], "px": [0.5, 0.5], "py": [0.3, 0.2]}
+ ],
+ "overlays": [
+  {"kind": "pill", "text": "YOU PICK WHAT HAPPENS  \u00b7  #4", "y": 290, "start": 0.15, "end": 6.8},
+  {"kind": "card", "letter": "A", "text": "KEEP WALKING TO\nFIND THE TRAIL", "color": [230, 57, 70], "y": 980, "start": 34.23, "end": 44.13},
+  {"kind": "card", "letter": "B", "text": "STAY PUT &\nHUG A TREE", "color": [40, 120, 255], "y": 1195, "start": 37.2, "end": 44.13},
+  {"kind": "banner", "text": "COMMENT  A  OR  B", "y": 170, "start": 40.13, "end": 44.13}
+ ],
+ "sfx": [
+  {"t": 0.4, "text": "a soft magical twinkle as a butterfly flutters past, no music", "dur": 1.2, "gain": 0.2, "tag": "ypwh_twinkle"},
+  {"t": 6.85, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 7.1, "text": "a soft deep cinematic boom hit, no music", "dur": 1.5, "gain": 0.22, "tag": "ypwh_boom", "fo": 0.6},
+  {"t": 9.25, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 11.95, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 14.55, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 14.8, "text": "a soft marker pen drawing a long line on paper, no music", "dur": 3.2, "gain": 0.18, "tag": "ypwh_marker", "fo": 0.5},
+  {"t": 18.55, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 24.25, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 26.45, "text": "three short loud blasts on a plastic safety whistle outdoors, no music", "dur": 1.8, "gain": 0.16, "tag": "ypwh_whistle3"},
+  {"t": 30.95, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 31.1, "text": "a single owl hooting softly in the distance in a calm evening forest, no music", "dur": 1.8, "gain": 0.2, "tag": "ypwh_owl"},
+  {"t": 34.23, "text": "a soft bubbly pop, user interface, no music", "dur": 0.5, "gain": 0.5, "tag": "ypwh_pop"},
+  {"t": 37.2, "text": "a soft bubbly pop, user interface, no music", "dur": 0.5, "gain": 0.5, "tag": "ypwh_pop"},
+  {"t": 40.13, "text": "a bright friendly notification chime, two notes, no music", "dur": 0.8, "gain": 0.35, "tag": "ypwh_chime"}
+ ],
+ "ambience": {"text": "a calm forest with birds singing and leaves rustling in a light breeze, outdoor ambience, no music", "dur": 20, "gain": 0.1, "tag": "ypwh_forest"},
+ "music": {"text": "light playful curious science documentary background music, soft pizzicato strings and marimba, gentle steady beat, no vocals", "dur": 22, "gain": 0.2, "tag": "ypwh_music1", "influence": 0.6, "drop": [[32.8, 33.45]]},
+ "out": "ep4.mp4"
+}

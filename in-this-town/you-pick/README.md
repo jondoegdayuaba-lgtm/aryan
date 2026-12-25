@@ -17,3 +17,7 @@ Episodes
 - Ep 3 "A jellyfish stings Kai": A) splash it with fresh water from his bottle, B) rinse it with sea water (B is right:
   fresh water makes the unfired stinging cells left on the skin fire; rinse with sea water and lift off any tentacle bits
   with a card or tweezers). Clip: Higgsfield job a5ecc244-2388-4015-a890-587ca3ed7b24.
+- Ep 4 "Kai gets lost in the woods": A) keep walking until he finds the trail, B) stay put and hug a tree (B is right:
+  without the sun people walk in circles (a real forest experiment), searchers look where you were last seen, and three
+  whistle blasts carry further than a shout). Clip: Higgsfield job ee9246f2-3690-4fde-b8af-83bf9101d29f. The circling
+  track (track.mp4) is drawn over the aerial still by a small PIL script, not by AI.
