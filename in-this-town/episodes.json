@@ -2220,7 +2220,9 @@
    ],
    "format": "landscape 1920x1080, about 5 min 17 s",
    "posted": false,
-   "note": "Long-form for YouTube only. Not in the Shorts rotation. Send to the user first; post only after they say yes. Never post twice."
+   "note": "Long-form for YouTube only. Not in the Shorts rotation. Send to the user first; post only after they say yes. Never post twice.",
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/9d057bcb78157c6462f0cd4626525d3bd2d69802/in-this-town/i-survived-100-days-floating-island.mp4",
+   "thumbnail": "in-this-town/pipeline/render/ep/days100/thumb.jpg"
   }
  ]
 }
