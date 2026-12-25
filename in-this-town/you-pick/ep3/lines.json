@@ -1,0 +1,10 @@
+[
+ {"id": "l1", "pause": 0.1, "text": "[gasps] Kai was splashing in the sea... when something zapped his leg! [shouts] Ow!"},
+ {"id": "l2", "pause": 0.25, "text": "[serious] That was a jellyfish. And it didn't even mean to."},
+ {"id": "l3", "pause": 0.3, "text": "[curious] Jellyfish don't have brains. Their tentacles are covered in thousands of tiny harpoons, coiled up like springs. Touch one... and they fire, in less than a millionth of a second!"},
+ {"id": "l4", "pause": 0.3, "text": "[dramatic] And here's the sneaky part: lots of those harpoons are still stuck on Kai's skin... loaded, and ready to fire again."},
+ {"id": "l5", "pause": 0.3, "text": "[excited] Good news? Most beach jellyfish are mild. It stings, it goes red... and then it fades."},
+ {"id": "l6", "pause": 0.2, "text": "[nervous] But right now, it really, really hurts..."},
+ {"id": "l7", "pause": 0.35, "text": "[excited] So what should Kai do? A: splash it with fresh water from his bottle! Or B: rinse it with sea water."},
+ {"id": "l8", "pause": 0.3, "text": "[playfully] Comment A or B. The top comment decides what Kai does next!"}
+]

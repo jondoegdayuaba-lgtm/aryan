@@ -14,3 +14,6 @@ Episodes
 - Ep 2 "A bee lands on Kai's arm": A) swat it away fast, B) freeze, stay calm and let it fly off (B is right: a honeybee
   only stings when she feels attacked; her barbed stinger stays in the skin and she dies, and the sting releases a
   banana-like alarm smell that calls other bees). Clip: Higgsfield job 38556ef1-323b-471d-85e0-287719f2b187.
+- Ep 3 "A jellyfish stings Kai": A) splash it with fresh water from his bottle, B) rinse it with sea water (B is right:
+  fresh water makes the unfired stinging cells left on the skin fire; rinse with sea water and lift off any tentacle bits
+  with a card or tweezers). Clip: Higgsfield job a5ecc244-2388-4015-a890-587ca3ed7b24.
