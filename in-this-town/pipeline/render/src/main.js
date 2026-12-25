@@ -253,11 +253,13 @@ window.renderFrame = (T, quality = 0.9) => {
     draw(S, shot.run, shot.fx);
     octx.drawImage(renderer.domElement, 0, 0, W, H);
   }
-  if (UNDERLAY) UNDERLAY(octx, T, W, H, i);
-  drawChip(i, T);
-  drawHud(i, T);
-  drawCaption(T);
-  if (OVERLAY) OVERLAY(octx, T, W, H, i);
+  if (params.get('clean') !== '1') {   // ?clean=1: the picture only (for thumbnails)
+    if (UNDERLAY) UNDERLAY(octx, T, W, H, i);
+    drawChip(i, T);
+    drawHud(i, T);
+    drawCaption(T);
+    if (OVERLAY) OVERLAY(octx, T, W, H, i);
+  }
   return out.toDataURL('image/jpeg', quality);
 };
 window.ready = true;
