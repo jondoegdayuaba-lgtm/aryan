@@ -34,7 +34,27 @@
      "url": "https://www.youtube.com/watch?v=IYM7hSWiVCE"
     }
    },
-   "result": null
+   "result": null,
+   "early_count": {
+    "counted_at": "2026-12-25T09:10Z",
+    "final": false,
+    "bath": {
+     "youtube": 2,
+     "instagram": 1,
+     "tiktok": 0
+    },
+    "sit": {
+     "youtube": 0,
+     "instagram": 0,
+     "tiktok": 0
+    },
+    "other": [
+     "instagram: 'Both' (not counted for either)"
+    ],
+    "tiktok_comments": 0,
+    "leader": "BATH",
+    "note": "User asked: if the comments say bath, make the bath video for all platforms. The 14:20 build recounts, then builds Day 2 (bath)."
+   }
   }
  ]
 }
