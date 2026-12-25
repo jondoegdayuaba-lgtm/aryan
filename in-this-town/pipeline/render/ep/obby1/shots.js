@@ -162,7 +162,7 @@ export function buildShots(TL) {
     else if (m === 'slide') pose = s.wind ? { armL: [-1.2 + Math.sin(T * 16) * 1.3, 0, 1.0], armR: [-1.2 - Math.sin(T * 16) * 1.3, 0, -1.0], lean: -0.15 + Math.sin(T * 9) * 0.1, legL: [0.3, 0, 0.25], legR: [-0.3, 0, -0.25] } : { armL: [-0.6, 0, 0.9], armR: [-0.6, 0, -0.9], legL: [0.35, 0, 0.1], legR: [-0.35, 0, -0.1], lean: 0.12 };
     else if (m === 'sit') pose = { sit: 1, armL: [-0.9, 0.5, 0.9], armR: [-0.9, -0.5, -0.9], head: [0.15, 0, 0] };
     else if (m === 'press') { const g = clamp(tt / 0.25); pose = { armL: [-1.5 + 0.6 * g, 0, 0.2], armR: [-1.5 + 0.6 * g, 0, -0.2], lean: 0.35 * g }; }
-    else if (m === 'cheer') pose = { armL: [-2.8, 0, 0.5 + Math.sin(T * 10) * 0.2], armR: [-2.8, 0, -0.5 - Math.sin(T * 10) * 0.2], legL: [-0.3, 0, 0], legR: [0.2, 0, 0] };
+    else if (m === 'cheer') pose = { armL: [-2.7, 0, -0.5 - Math.sin(T * 10) * 0.12], armR: [-2.7, 0, 0.5 + Math.sin(T * 10) * 0.12], legL: [-0.3, 0, 0], legR: [0.2, 0, 0] };
     else if (s.cheer) pose = { armL: [-2.7, 0, 0.5], armR: [-2.7, 0, -0.5] };
     else if (s.look === 2) pose = { head: [0.45, 0, 0], lean: 0.15 };
     if (o.pose) pose = { ...pose, ...o.pose };
@@ -391,10 +391,10 @@ export function buildShots(TL) {
   }, { chip: 'LEVEL 10' });
   // 35. Congratulations! You are the one percent!: confetti, round and round
   add(TCONG - 0.05, WIN, (T, t, u, S, C, fx) => {
-    flashIn(fx, T - TCONG, 0.25, 0.6); S.light(FIN[0], 0); me(S, T, 'hugeGrin'); S.btnAt(1, 1.4);
-    S.confetti([TRAP[0] + 1.2, 3, 0], T - TCONG + 0.3); const k = T - TCONG; S.burst([TRAP[0] + 1.2, 6, 0], 10 + 8 * (k % 1), 0.3 * (1 - (k % 1)));
-    const a = -1.1 + t * 0.32; const p = [TRAP[0] + 1.2 + Math.sin(a) * 12, 4.5 + t * 0.4, Math.cos(a) * 12];
-    cam(C, T, 0, p, null, [TRAP[0] + 1.2, 2.4, 0], null, 46, 0.02);
+    flashIn(fx, T - TCONG, 0.25, 0.6); S.light(FIN[0], 0); me(S, T, 'hugeGrin', { ry: 0.75 }); S.btnAt(1, 1.1);
+    S.confetti([TRAP[0] + 1.2, 3, 0], T - TCONG + 0.3); const k = T - TCONG; S.burst([TRAP[0] + 1.2, 7.5, -1.5], 7 + 5 * (k % 1), 0.2 * (1 - (k % 1)));
+    const a = 0.35 + t * 0.3; const p = [TRAP[0] + 1.2 + Math.sin(a) * 11, 4.2 + t * 0.35, Math.cos(a) * 11];
+    cam(C, T, 0, p, null, [TRAP[0] + 1.2, 4.1, 0], null, 46, 0.02);
   }, { chip: 'YOU WON', hud: HUDP('🏆', 'YOU ARE THE 1%', wt('g1', 'you') - 0.05, { border: '#ffd34d', color: '#ffd34d' }) });
   // 36. I did it! I actually did it!: my face, jumping
   add(ls('l15'), WIN, (T, t, u, S, C) => {
