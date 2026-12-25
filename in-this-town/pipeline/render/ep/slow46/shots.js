@@ -269,7 +269,7 @@ export function buildShots(TL) {
     const b = S.put(S.brad, START_X + 1.2, LANE[2], W_, { legL: [0, 0, 0.06], legR: [0, 0, -0.06] }, 'smug');
     S.burst2([START_X + 0.4, 0.6, LANE[2] + 0.6], 0.8, 0.45 + 0.3 * Math.sin(T * 7), T * 2);
     const f = footW(b, 'L');
-    cam(C, T, u, [f[0] - 3.0, 0.7, f[2] + 2.4], [f[0] - 2.6, 0.6, f[2] + 2.0], [f[0], 0.3, f[2]], null, 38, 0.006);
+    cam(C, T, u, [f[0] - 9.6, 2.4, f[2] + 6.4], [f[0] - 8.2, 2.0, f[2] + 5.4], [f[0] + 0.6, 1.3, f[2] - 0.9], null, 36, 0.006);
   }, { hud: HUDP('👟', 'GOLD SNEAKERS', wt('l08', 'expensive')) });
   // 18. b0 "Gold sneakers, slowpoke. Try to keep up.": Brad leans in at the line; me beside him
   add(ls('b0') - 0.05, 'town', RACE, (T, t, u, S, C) => {

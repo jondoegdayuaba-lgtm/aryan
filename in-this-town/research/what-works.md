@@ -145,3 +145,26 @@ read, and reactions after reveals are often not held.
 - YouTube in the first 3 slots a day only.
 - Catch-up posts: our best stories (19, 15, 18) go to the platforms that never had them, in a slot where the other platforms
   already have that video.
+
+## 6. Gaming videos (asked for on Dec 25, 2026: "make gaming vids, different genres, to go viral")
+
+What the outside research says goes viral in gaming Shorts (marketing blogs, so a guide, not proof):
+- Obby / parkour runs: skill plus near-fails and fails, no complex editing needed; "hardest obby", speedruns, rankings,
+  viewer challenges ([eklipse](https://blog.eklipse.gg/beginner-guide-2/roblox-youtube-shorts-strategy.html)).
+- Challenge and restriction runs with a clear arc (no-hit, "only starting gear"), "only 1%" / "top 1%" hooks, and
+  "wait for it" reveals ([finalboss](https://finalboss.io/youtube-gaming-trends-2025-what-actually-goes-viral),
+  [AIR](https://air.io/en/youtube-hacks/13-types-of-shorts-that-always-go-viral-with-examples)).
+- Roblox and Minecraft content are among the top gaming Shorts ([Stream Hatchet](https://streamhatchet.com/blog/how-youtube-shorts-impact-game-discovery/)).
+
+What our own numbers say: our quiz-style "games" (WYR, POV, Pick a Present) got far fewer views than the stories,
+especially on TikTok (0-56). So the gaming videos keep a story spine: a character we follow, a goal, near-fails with a
+running counter, a twist at the end, and a last line that loops.
+
+The plan: original gameplay-style runs in our blocky look (no real game's name, maps, characters or art), a different
+genre each time:
+1. Obby: "Only 1% beat level 10" — one run, near-fails, a twist on the last jump.
+2. Kart race: last place to first in one lap.
+3. Survival: the water rises every 10 seconds; climb or sink.
+4. Escape: a giant (friendly twist) chases you through a toy house.
+5. Tycoon: noob to pro in 60 seconds, every upgrade on screen.
+The first one goes to the user before it is posted.
