@@ -204,7 +204,7 @@ export function makeIsland() {
   }
 
   const ISL = new THREE.Group(); ISL.position.set(0, IY, 0); scene.add(ISL); S.isl = ISL;
-  const stage = {};
+  const stage = {}; S.stages = stage;
   const grp = (name, parent = ISL) => { const g = new THREE.Group(); parent.add(g); stage[name] = g; return g; };
 
   // ---------- Day 1: one block, one little apple tree ----------

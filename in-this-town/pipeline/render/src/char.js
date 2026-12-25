@@ -22,6 +22,8 @@ function drawFace(g, W, expr, glowLayer) {
     happy: { eyes: 'normal', brows: 'up', mouth: 'open', blush: true },
     smile: { eyes: 'normal', brows: 'level', mouth: 'smile', blush: true },
     shock: { eyes: 'wide', brows: 'high', mouth: 'o', blush: false },
+    omg: { eyes: 'wide', brows: 'high', mouth: 'mega', blush: false },          // thumbnails: the huge open mouth
+    omgSweat: { eyes: 'wide', brows: 'worried', mouth: 'mega', blush: false, sweat: true },
     scared: { eyes: 'wide', brows: 'worried', mouth: 'wavy', blush: false, sweat: true },
     serious: { eyes: 'normal', brows: 'angry', mouth: 'flat', blush: false },
     sleep: { eyes: 'closed', brows: 'relaxed', mouth: 'tinyO', blush: true },
@@ -215,6 +217,12 @@ function drawFace(g, W, expr, glowLayer) {
     case 'chew':
       g.fillStyle = '#4a1414'; g.beginPath(); g.ellipse(256, my + 6, 30, 16, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = 'rgba(255,140,150,0.0)'; break;
+    case 'mega': {   // a huge open "OMG" mouth (thumbnails): top teeth and a tongue
+      g.save(); g.beginPath(); g.ellipse(256, my + 18, 74, 88, 0, 0, Math.PI * 2); g.fillStyle = '#2a0f14'; g.fill(); g.clip();
+      g.fillStyle = '#ffffff'; g.fillRect(170, my - 72, 172, 28);
+      g.fillStyle = '#ff6f86'; g.beginPath(); g.ellipse(256, my + 86, 56, 34, 0, 0, Math.PI * 2); g.fill();
+      g.restore(); break;
+    }
     case 'scream':
       g.fillStyle = '#2a0f14'; g.beginPath(); g.ellipse(256, my + 18, 34, 54, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#ff7a8a'; g.beginPath(); g.ellipse(256, my + 52, 22, 14, 0, 0, Math.PI * 2); g.fill();

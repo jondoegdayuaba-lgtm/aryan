@@ -1081,6 +1081,36 @@ export function buildShots(TL) {
   ];
   HUD.title = [TITLE0 + 0.15, TITLE1];
   HUD.rewind = [ls('n004') + 0.4, ls('n005') - 1.0];
+  // ---------- thumbnail layers (?thumb=...): picture-only plates for the YouTube thumbnail ----------
+  const TP = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+  if (TP && TP.get('thumb')) {
+    shots.length = 0;
+    const FX0 = { exposure: 1.06, bloom: [0, 0.5, 0.95], vignette: 0, sat: 1.22 };
+    const num = (k, d) => (TP.get(k) != null ? +TP.get(k) : d);
+    if (TP.get('thumb') === 'plate') {   // the Day 100 island, big, on the right; open sky on the left
+      add(0, 'sky', { exposure: 1.0, bloom: [0.12, 0.4, 0.92], vignette: 0, sat: 1.38 }, (T, t, u, S, C) => {
+        sky(S, 'mega', { k: 1.4 }); megaAll(S, T); S.sam.root.visible = false; S.mia.root.visible = false; S.flowerSign.visible = false;
+        S.sky.material.uniforms.top.value.setHex(0x0f5fe0); S.sky.material.uniforms.bottom.value.setHex(0x86c4ff); S.scene.fog.color.setHex(0x9fd0ff);
+        S.scene.fog.near = num('fn', 300); S.scene.fog.far = num('ff', 1400);
+        ci(C, T, 0, [num('cx', 70), num('cy', 40), num('cz', 95)], null, [num('lx', -30), num('ly', 8), num('lz', 0)], null, num('fov', 44), 0);
+      });
+    } else {   // the kids, shocked, on the one block: a flat background, no fog (matted later: black and white backgrounds)
+      add(0, 'sky', FX0, (T, t, u, S, C) => {
+        sky(S, 'one', { k: 1.25 });
+        const hd = [num('hp', -0.42), 0, 0];
+        const arm = (k, d) => (TP.get(k) ? TP.get(k).split(',').map(Number) : d);
+        PB(S, S.sam, -0.75, 0.35, 0.28, { head: [hd[0], 0, 0.08], armL: arm('sl', [-0.2, 0, 2.1]), armR: arm('sr', [-0.2, 0, -2.1]) }, TP.get('fs') || 'shock');
+        PB(S, S.mia, 0.75, 0.35, -0.28, { head: [hd[0], 0, -0.08], armL: arm('ml', [-0.2, 0, 2.1]), armR: arm('mr', [-0.2, 0, -2.1]) }, TP.get('fm') || 'gasp');
+        const hs = num('hs', 1); S.sam.head.scale.setScalar(hs); S.mia.head.scale.setScalar(hs);   // bigger heads read better small
+        const keep = new Set();
+        [S.stages.one, S.sam.root, S.mia.root].forEach((g) => g.traverse((o) => keep.add(o)));
+        S.scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && !keep.has(o)) o.visible = false; });
+        S.scene.fog = null; S.scene.background = new THREE.Color('#' + (TP.get('bg') || '000000'));
+        ci(C, T, 0, [num('cx', 0), num('cy', 9.5), num('cz', 9)], null, [num('lx', 0), num('ly', 2.0), num('lz', 0.2)], null, num('fov', 50), 0);
+      });
+    }
+    return { shots };
+  }
   return { shots };
 }
 
