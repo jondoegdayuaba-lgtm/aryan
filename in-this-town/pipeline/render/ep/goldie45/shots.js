@@ -54,6 +54,7 @@ export function buildShots(TL) {
   };
   const ftalk = (T, id, open = 'talk', closed = 'neutral') => talk(T, id, open, closed);
   const blink = (T, f, every = 3.1, ph = 0) => (((T + ph) % every) < 0.13 ? 'blink' : f);
+  const cblink = (T, f, every = 3.1, ph = 0) => (((T + ph) % every) < 0.13 ? 'sleepSmile' : f);   // a character's blink (only fish have 'blink')
   const shots = [];
   const add = (start, set, fx, run, extra = {}) => shots.push({ start, set, fx, run, ...extra });
 
@@ -132,7 +133,7 @@ export function buildShots(TL) {
   };
   // the opening (and the last shot, the loop): I hold a little fish to my ear; Grandpa's line hangs in the air: a bobber, and nothing
   const opening = (S, T, fishFace, myFace) => {
-    const { g, m } = pierFish(S, T, blink(T, 'smile', 3.3), myFace, { noLines: true, noMe: true, me: { armL: [-2.2, 0, 0.75], armR: [-0.6, 0, -0.2] }, gp: HOLD_UP });
+    const { g, m } = pierFish(S, T, cblink(T, 'smile', 3.3), myFace, { noLines: true, noMe: true, me: { armL: [-2.2, 0, 0.75], armR: [-0.6, 0, -0.2] }, gp: HOLD_UP });
     const tg = rodIn(S.rodG, g, 0.92, 0.08, -0.45); bareLine(S, tg, T, 2.7, 0.1);
     fishAtEar(S.kfish, m, -1.55, 0.45, -0.3, -0.55); S.kfish.pose({ swim: T * 11, amp: 0.35 }); S.kfish.setFace(fishFace);
     return { g, m };
@@ -311,7 +312,7 @@ export function buildShots(TL) {
   //     (his: a bobber and nothing; mine: a big shiny hook and a worm)
   add(ls('l05') - 0.1, 'town', DAWN, (T, t, u, S, C) => {
     lakeT(S, T, PIER_END[0], PIER_END[1], 0.5, 1.1, true);
-    const { g, m } = pierFish(S, T, blink(T, 'smile'), 'happy', { noLines: true, gp: HOLD_UP, me: HOLD_UP });
+    const { g, m } = pierFish(S, T, cblink(T, 'smile'), 'happy', { noLines: true, gp: HOLD_UP, me: HOLD_UP });
     const tg = rodIn(S.rodG, g, 0.95, 0.08, -0.3), kg = bareLine(S, tg, T, 2.4, 0.08);
     const tm = rodIn(S.rodM, m, 0.9, 0.05, 0.3), km = hookLine(S, tm, T, 2.0, 0.08); S.hookM.scale.setScalar(1.35);
     const mid = [(kg[0] + km[0]) / 2, (kg[1] + km[1]) / 2 + 0.5, (kg[2] + km[2]) / 2];

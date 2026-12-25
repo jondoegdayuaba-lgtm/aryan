@@ -177,7 +177,7 @@ music.add(stab(['D4', 'F#4', 'A4', 'D5'], 0.2), CATCH + 0.02, 0.06)
 # six in the morning: still; my line went crazy!: a hit, and the chase is on
 music.add(pad([midi(nm(x)) for x in ['E3', 'B3', 'E4']], CRAZY - SIX, cutoff=900, a=0.4, r=0.1), SIX, 0.04)
 music.add(timp(73.4, 0.8), CRAZY - 0.02, 0.12)
-sneak(CRAZY + 0.05, SNAP - 0.1, gain=0.18, start=17, lead='brass', drums='full', tempo=1.22)
+sneak(CRAZY + 0.05, SNAP - 0.1, gain=0.21, start=17, lead='brass', drums='full', tempo=1.22)
 music.add(stab(['A2', 'E3', 'A3', 'C#4'], 0.25, 3000), BOAT - 0.02, 0.07)
 music.add(stab(['C3', 'G3', 'C4', 'E4'], 0.18, 3000), NOTAGAIN - 0.02, 0.05)
 music.add(timp(65.4, 0.6), UNDER - 0.02, 0.09)
@@ -187,7 +187,7 @@ music.add(heartbeat(), SNAP + 0.15, 0.08); music.add(heartbeat(), SNAP + 0.85, 0
 # Dad! In his work suit!: a big hit, the tune again; he jumped!: a riser into Pull!
 music.add(timp(87.3, 1.0), DAD - 0.02, 0.12)
 music.add(stab(['D3', 'A3', 'D4', 'F#4', 'A4'], 0.3, 3000), DAD - 0.02, 0.07)
-sneak(DAD + 0.3, PULL - 0.05, gain=0.17, start=17, lead='brass', drums='full', tempo=1.22)
+sneak(DAD + 0.3, PULL - 0.05, gain=0.2, start=17, lead='brass', drums='full', tempo=1.22)
 music.add(riser(PULL - DROPPED, 300, 2200), DROPPED, 0.025)
 music.add(timp(73.4, 0.8), PULL - 0.02, 0.13)
 for i, t in enumerate((THREE + 0.02, w('l20', 2) + 0.02, ONEROD + 0.02)):
@@ -264,9 +264,9 @@ sfx.add(plop(3), SIX + 0.4, 0.04)
 sfx.add(_reel, CRAZY - 0.05, 0.08)
 # the whole boat goes: the rope snaps, the water rushes for the whole chase
 sfx.add(thump(4), BOAT + 0.05, 0.06)
-sfx.add(_rush, BOAT + 0.1, 0.06)
+sfx.add(_rush, BOAT + 0.1, 0.08)
 for k, t in enumerate(np.arange(BOAT + 4.6, PULL + 1.0, 4.4)):
-    amb.add(_rush, t, 0.05)
+    amb.add(_rush, t, 0.07)
 # the swimming lesson: a whistle, kids shrieking and laughing; Not again!: a splash
 sfx.add(_whistle, RIGHT - 0.1, 0.04, 0.2)
 sfx.add(_kidsg, LESSON + 0.1, 0.05)
