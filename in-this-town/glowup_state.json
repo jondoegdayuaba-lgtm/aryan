@@ -95,7 +95,23 @@
     "prompt": "Comment one word: HAIRCUT or SIT",
     "comment": "🗳️ VOTE FOR DAY 3! Comment ONE word 👇\n✂️ HAIRCUT (her first trim... EVER)\n🐾 SIT (just ONE sit)\nMost votes wins, and Day 3 starts with YOUR choice!"
    },
-   "posts": {},
+   "posts": {
+    "tiktok": {
+     "video_id": "7723314177602784551",
+     "posted_at": "2026-12-25T18:43:15Z",
+     "url": "https://www.tiktok.com/@wuevtoss/video/7723314177602784551"
+    },
+    "instagram": {
+     "media_id": "18122868514806203",
+     "posted_at": "2026-12-25T18:43:30Z",
+     "poll_comment_id": "18359366980254748"
+    },
+    "youtube": {
+     "video_id": "ft-pcAlRdnI",
+     "posted_at": "2026-12-25T18:43:30Z",
+     "url": "https://www.youtube.com/watch?v=ft-pcAlRdnI"
+    }
+   },
    "result": null
   }
  ]

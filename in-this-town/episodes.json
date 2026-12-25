@@ -1991,7 +1991,13 @@
     "shorts"
    ],
    "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/95931e7bfb97e15c9522956ed221ab2e6741cc1e/in-this-town/glowup02-pepper-day2.mp4",
-   "voice": "elevenlabs"
+   "voice": "elevenlabs",
+   "posted": true,
+   "posts": {
+    "tiktok": "7723314177602784551",
+    "instagram": "18122868514806203",
+    "youtube": "ft-pcAlRdnI"
+   }
   },
   {
    "series": "explained",
