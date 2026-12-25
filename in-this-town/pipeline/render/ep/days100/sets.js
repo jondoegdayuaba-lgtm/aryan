@@ -211,7 +211,7 @@ export function makeIsland() {
   { const g = grp('one');
     voxels().add('grass', 0, 0, 0).add('dirt', 0, -1, 0).add('stone', 0, -2, 0).build(g);
     { const st = new THREE.Mesh(geo('d1stal', () => new THREE.ConeGeometry(1.2, 3.4, 6)), mat(0x8f95a0, { roughness: 1, flatShading: true })); st.rotation.x = Math.PI; st.position.y = -2 * B - 1.7; g.add(st); }
-    S.tree1 = new THREE.Group(); S.tree1.position.set(1.15, 0, -1.15); S.tree1.scale.setScalar(0.75); g.add(S.tree1);
+    S.tree1 = new THREE.Group(); S.tree1.position.set(1.3, 0, -1.3); S.tree1.scale.setScalar(0.6); g.add(S.tree1);
     g.scale.setScalar(1.6);   // the first block is a big one (two of us have to fit on it)
     K.leafyTree(S.tree1, 0, 0, 0.42, 12);
     S.apples = [[-0.9, 5.2, 1.3], [1.2, 4.8, 0.9]].map((p) => { const a = new THREE.Mesh(geo('apple', () => new THREE.SphereGeometry(0.42, 12, 10)), mat(0xe8303a, { roughness: 0.35 })); a.position.set(...p); a.castShadow = true; S.tree1.add(a); return a; });

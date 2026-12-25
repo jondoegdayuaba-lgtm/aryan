@@ -70,7 +70,8 @@ export function buildShots(TL) {
     return closed;
   };
   const shots = [];
-  const add = (start, set, fx, run, extra = {}) => shots.push({ start, set, fx, run, ...extra });
+  let NOW = 0;
+  const add = (start, set, fx, run, extra = {}) => shots.push({ start, set, fx, run: (T, ...r) => { NOW = T; return run(T, ...r); }, ...extra });
 
   const DAY = { exposure: 1.02, bloom: [0.42, 0.5, 0.85], vignette: 0.2, sat: 1.18 };
   const GOLD = { exposure: 1.04, bloom: [0.5, 0.55, 0.82], vignette: 0.26, sat: 1.22 };
@@ -85,6 +86,7 @@ export function buildShots(TL) {
   // ---------- staging ----------
   const sky = (S, name, { x = 0, y = 0, z = 0, k = 1, isl2 = false, mood = 'day' } = {}) => {
     S.reset(); S.stage(name, { isl2 }); S.light(x, IY + y, z, k); S.mood(mood);
+    S.flowerSign.visible = NOW < 14 || NOW > SIGN_T;   // HI MOM is only planted on Day 90 (the cold open is Day 100)
     S.hemi.intensity = { day: 1.35, sunset: 1.15, storm: 0.95, night: 0.75 }[mood];
     S.sun.intensity = { day: 2.9, sunset: 2.3, storm: 0.9, night: 0.6 }[mood];
     S.sun.color.setHex({ day: 0xfff0d6, sunset: 0xffb070, storm: 0xc8d0e8, night: 0x9fb0ff }[mood]);
@@ -94,7 +96,7 @@ export function buildShots(TL) {
     S.hemi.intensity = mood === 'sunset' ? 1.1 : 1.35; S.sun.intensity = mood === 'sunset' ? 2.2 : 2.9; S.sun.color.setHex(mood === 'sunset' ? 0xffb070 : 0xfff0d6);
   };
   const P = (S, c, x, z, ry, pose = {}, face = 'neutral', y = 0) => S.put(c, x, IY + y, z, ry, pose, face);   // island coordinates
-  const P1 = (S, c, x, z, ry, pose = {}, face = 'neutral', y = 0) => S.put(c, x * 1.6, IY + y, z * 1.6, ry, pose, face);   // on the first (big) block
+  const PB = (S, c, x, z, ry, pose = {}, face = 'neutral', y = 0) => S.put(c, x * 1.6, IY + y, z * 1.6, ry, pose, face);   // on the first (big) block
   const G = (S, c, x, z, ry, pose = {}, face = 'neutral', y = 0) => S.put(c, x, y, z, ry, pose, face);        // the backyard
   const toward = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
   const walkP = (T, rate = 8, amp = 0.55, x = {}) => ({ walk: T * rate, walkAmp: amp, ...x });
@@ -166,42 +168,43 @@ export function buildShots(TL) {
     sky(S, 'one', { k: 0.5 });
     ci(C, T, u, [11, 5.4, 10], [8.6, 5.8, 8.0], [1.8, 3.4, -1.8], null, 42, 0.008);
   }, { hud: (T) => ({ icon: '🌳', text: '1 TREE', pop: T - w('n005', 2) }) });
+  const SIGN_T = ls('n058') - 0.1;
   // 9. "And one really big problem.": we're both on it, back to back, glaring
   add(w('n005', 4) - 0.1, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    P1(S, S.sam, -0.9, 0.9, -0.6, CROSS, T > w('n005', 6) ? 'annoyed' : 'neutral'); P1(S, S.mia, 0.9, 1.0, 0.6, CROSS, 'annoyed');
+    PB(S, S.sam, -0.9, 0.9, -0.6, CROSS, T > w('n005', 6) ? 'annoyed' : 'neutral'); PB(S, S.mia, 0.9, 1.0, 0.6, CROSS, 'annoyed');
     ci(C, T, u, [2.0, 5.2, 18], [0.6, 4.6, 14.5], [0, 2.6, 0.8], null, 40, 0.008);
   }, { hud: (T) => (T > w('n005', 6) ? { icon: '⚠️', text: '1 BIG PROBLEM', pop: T - w('n005', 6) } : null) });
   // 10. "SAM! You're on MY side!": Mia, close, shoving
   add(ls('m01') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    P1(S, S.sam, -1.0, 0.8, 0.9, { armL: [-0.4, 0, 0.4] }, 'shock'); const m = P1(S, S.mia, 1.0, 1.0, -0.9, { armR: [-1.4, 0, -0.1], armL: [-1.4, 0, 0.1], lean: 0.1 }, talk(T, 'm01', 'yell', 'angry'));
+    PB(S, S.sam, -1.0, 0.8, 0.9, { armL: [-0.4, 0, 0.4] }, 'shock'); const m = PB(S, S.mia, 1.0, 1.0, -0.9, { armR: [-1.4, 0, -0.1], armL: [-1.4, 0, 0.1], lean: 0.1 }, talk(T, 'm01', 'yell', 'angry'));
     faceCam(C, T, u, m, { d0: 7.6, d1: 6.4, side: 1.25, dy: 0.25 });
   });
   // 11. "My twin sister.": me, deadpan, straight at us
   add(ls('n006') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    const s = P1(S, S.sam, -1.0, 0.8, 0.5, CROSS, 'annoyed'); P1(S, S.mia, 1.0, 1.0, -0.9, CROSS, 'angry');
+    const s = PB(S, S.sam, -1.0, 0.8, 0.5, CROSS, 'annoyed'); PB(S, S.mia, 1.0, 1.0, -0.9, CROSS, 'angry');
     faceCam(C, T, u, s, { d0: 7.2, d1: 6.2, side: -0.55, dy: 0.2 });
   });
   // 12. the announcer: the sky dims, the rule booms out
   add(ls('a01') - 0.5, 'sky', RED, (T, t, u, S, C, fx) => {
     sky(S, 'one', { k: 0.5, mood: 'storm' });
-    P1(S, S.sam, -0.9, 0.9, 0.2, { head: [-0.5, 0, 0] }, 'gasp'); P1(S, S.mia, 0.9, 1.0, -0.2, { head: [-0.5, 0, 0] }, 'gasp');
+    PB(S, S.sam, -0.9, 0.9, 0.2, { head: [-0.5, 0, 0] }, 'gasp'); PB(S, S.mia, 0.9, 1.0, -0.2, { head: [-0.5, 0, 0] }, 'gasp');
     flashIn(fx, t, 0.3, 0.6);
     ci(C, T, u, [0, -6, 16], [0, -3, 12], [0, 6, 0], [0, 7, 0], 50, 0.03);
   });
   add(w('a01', 3) - 0.1, 'sky', RED, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5, mood: 'storm' });
-    const s = P1(S, S.sam, -0.9, 0.9, 0.3, { armL: [-0.5, 0, 0.5], armR: [-0.5, 0, -0.5] }, T > w('a01', 9) ? 'scared' : 'worried');
-    const m = P1(S, S.mia, 0.9, 1.0, -0.3, { armL: [-0.5, 0, 0.5], armR: [-0.5, 0, -0.5] }, T > w('a01', 9) ? 'scared' : 'worried');
+    const s = PB(S, S.sam, -0.9, 0.9, 0.3, { armL: [-0.5, 0, 0.5], armR: [-0.5, 0, -0.5] }, T > w('a01', 9) ? 'scared' : 'worried');
+    const m = PB(S, S.mia, 0.9, 1.0, -0.3, { armL: [-0.5, 0, 0.5], armR: [-0.5, 0, -0.5] }, T > w('a01', 9) ? 'scared' : 'worried');
     twoCam(C, T, u, s, m, { d0: 8.4, d1: 6.8, dy: 0.2 });
   });
   // 13. the title: swooping over the clouds to the one little block
   const TITLE0 = le('a01') + 0.25, TITLE1 = ls('n010') - 0.1;
   add(TITLE0, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.6 });
-    P1(S, S.sam, -0.9, 0.9, -0.4, { head: [0.3, 0, 0] }, 'worried'); P1(S, S.mia, 0.9, 1.0, 0.4, { head: [0.3, 0, 0] }, 'worried');
+    PB(S, S.sam, -0.9, 0.9, -0.4, { head: [0.3, 0, 0] }, 'worried'); PB(S, S.mia, 0.9, 1.0, 0.4, { head: [0.3, 0, 0] }, 'worried');
     ci(C, T, u, [-160, -30, 260], [-40, 6, 70], [0, -2, 0], [0, 0, 0], 46, 0.02, (x) => 1 - Math.pow(1 - x, 2));
   });
 
@@ -266,29 +269,29 @@ export function buildShots(TL) {
   const DOZE = { sit: true, head: [0.45, 0, 0.15], armL: [-0.2, 0, 0.3], armR: [-0.2, 0, -0.3] };
   add(ls('n014') - 0.6, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    P1(S, S.sam, -0.3, 0.9, 0.3, DOZE, 'sleep'); P1(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2] }, 'sleepSmile');
+    PB(S, S.sam, -0.3, 0.9, 0.3, DOZE, 'sleep', -1.3); PB(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2] }, 'sleepSmile', -1.3);
     ci(C, T, u, [5, 70, 14], [3.5, 7, 9], [0, 0, 0], [0, 1.4, 0], 44, 0.01, easeOut);
   });
   // 22. "...in the sky.": I wake up and look over the edge: nothing but clouds
   add(w('n014', 4) + 0.1, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    const s = P1(S, S.sam, -0.3, 0.9, 0.3, { sit: true, armL: [-0.3, 0, 0.6], armR: [-0.3, 0, -0.6], head: [0.35, 0, 0] }, 'shock');
-    P1(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2] }, 'sleepSmile');
+    const s = PB(S, S.sam, -0.3, 0.9, 0.3, { sit: true, armL: [-0.3, 0, 0.6], armR: [-0.3, 0, -0.6], head: [0.35, 0, 0] }, 'shock', -1.3);
+    PB(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2] }, 'sleepSmile', -1.3);
     const h = headOf(s);
     cam(C, T, u, [h[0] + 2.0, h[1] - 0.6, h[2] + 4.4], [h[0] + 1.4, h[1] - 0.2, h[2] + 3.6], [h[0], h[1] - 0.1, h[2]], null, 42, 0.008);
   });
   // 23. "And Mia was sleeping right next to me.": her, snoring on my back; me, horrified
   add(ls('n015') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    const s = P1(S, S.sam, -0.3, 0.9, 0.3, { sit: true, armL: [-0.3, 0, 0.6], armR: [-0.3, 0, -0.6], head: [0, 0.9, 0] }, 'panic');
-    const m = P1(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2 + Math.sin(T * 2) * 0.08] }, T % 2 < 1 ? 'sleepSmile' : 'sleepyYawn');
-    twoCam(C, T, u, s, m, { d0: 8.4, d1: 7.4, side: 0.9, dy: 0.6 });
+    const s = PB(S, S.sam, -0.3, 0.9, 0.3, { sit: true, armL: [-0.3, 0, 0.6], armR: [-0.3, 0, -0.6], head: [0, 0.9, 0] }, 'panic', -1.3);
+    const m = PB(S, S.mia, 0.6, -0.6, Math.PI + 0.3, { ...DOZE, head: [0.4, 0, -0.2 + Math.sin(T * 2) * 0.08] }, T % 2 < 1 ? 'sleepSmile' : 'sleepyYawn', -1.3);
+    ci(C, T, u, [8.4, 3.4, 5.4], [7.2, 3.2, 4.6], [0.2, 1.4, 0.2], null, 42, 0.008);
   });
   // 24. "SAM! What did you DO?!"
   add(ls('m03') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     sky(S, 'one', { k: 0.5 });
-    P1(S, S.sam, -1.0, 0.7, 0.6, SHRUG, 'nervousGrin');
-    const m = P1(S, S.mia, 1.0, 0.9, -0.7, { ...HIPS, lean: 0.12 }, talk(T, 'm03', 'yell', 'furious'));
+    PB(S, S.sam, -1.0, 0.7, 0.6, SHRUG, 'nervousGrin');
+    const m = PB(S, S.mia, 1.0, 0.9, -0.7, { ...HIPS, lean: 0.12 }, talk(T, 'm03', 'yell', 'furious'));
     faceCam(C, T, u, m, { d0: 6.0, d1: 4.8, side: 0.25, dy: 0.2 });
   });
 
@@ -297,15 +300,15 @@ export function buildShots(TL) {
   // 25. "DAY ONE": sunrise over the block
   add(ls('a02') - 0.7, 'sky', GOLD, (T, t, u, S, C) => {
     one(S);
-    P1(S, S.sam, -1.0, 0.8, 0.2, HIPS, 'determined'); P1(S, S.mia, 1.0, 1.0, -0.2, CROSS, 'annoyed');
+    PB(S, S.sam, -1.0, 0.8, 0.2, HIPS, 'determined'); PB(S, S.mia, 1.0, 1.0, -0.2, CROSS, 'annoyed');
     ci(C, T, u, [-18, 2, 22], [-12, 6, 16], [0, 1, 0], [0, 2.5, 0], 44, 0.012);
   });
   // 26. "Rule number one: everything you need, you have to build yourself."
   add(ls('n020') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
-    const s = P1(S, S.sam, -1.0, 0.8, 2.4, { armR: [-0.8 - Math.sin(T * 6) * 0.2, 0, -0.3] }, talk(T, 'n020', 'determined', 'serious'));
-    P1(S, S.mia, 1.0, 1.0, -0.4, CROSS, 'annoyed');
-    faceCam(C, T, u, s, { d0: 6.6, d1: 5.4, side: 0.5, dy: 0.3 });
+    const s = PB(S, S.sam, -1.0, 0.8, -0.2, { armL: [-1.2 - Math.sin(T * 6) * 0.15, 0, 0.5] }, talk(T, 'n020', 'determined', 'serious'));
+    PB(S, S.mia, 1.0, 1.0, -0.4, CROSS, 'annoyed');
+    faceCam(C, T, u, s, { d0: 7.0, d1: 5.8, side: -0.35, dy: 0.3 });
   }, { hud: (T) => (T > w('n020', 3) ? { icon: '📜', text: 'RULE #1: BUILD IT YOURSELF', pop: T - w('n020', 3) } : null) });
   // 27. "So I punched the tree. Forty two punches.": the punch counter
   const P0 = ls('n021') - 0.05, P1 = w('n021', 6) - 0.1;
@@ -313,57 +316,57 @@ export function buildShots(TL) {
   add(P0, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
     S.tree1.rotation.z = Math.sin(T * 44) * 0.02;
-    const s = P1(S, S.sam, -0.4, 0.2, toward([-0.4, 0.2], [1.15, -1.15]), punch(T), T > w('n021', 3) ? 'tired' : 'determined');
-    P1(S, S.mia, 1.2, 1.4, -0.5, CROSS, 'annoyed');
+    const s = PB(S, S.sam, -0.4, 0.2, toward([-0.4, 0.2], [1.3, -1.3]), punch(T), T > w('n021', 3) ? 'tired' : 'determined');
+    PB(S, S.mia, 1.2, 1.4, -0.5, CROSS, 'annoyed');
     S.chipAt([1.0, IY + 3.0, -1.0], ((T * 7) % 1) * 0.8);
     ci(C, T, u, [-9.0, 4.6, 8.6], [-7.0, 4.2, 6.6], [0.4, 2.8, -0.6], null, 40, 0.02);
   }, { hud: (T) => ({ icon: '👊', text: 'x' + count(T, P0 + 0.2, P1, 1, 42), pop: T - P0 - 0.2 }) });
   // 28. "For one block of wood.": one little block pops out; I'm wrecked
   add(P1, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
-    const s = P1(S, S.sam, -0.4, 0.4, 0.4, { armL: [-1.4, 0, 0.3], armR: [-1.4, 0, -0.3] }, 'tiredSmile');
+    const s = PB(S, S.sam, -0.4, 0.4, 0.4, { armL: [-1.4, 0, 0.3], armR: [-1.4, 0, -0.3] }, 'tiredSmile');
     S.woodBlock.visible = true; const hb = headOf(s); S.woodBlock.position.set(hb[0] + Math.sin(0.4) * 1.2, hb[1] - 2.2 + Math.abs(Math.sin(T * 3)) * 0.1, hb[2] + Math.cos(0.4) * 1.2);
     S.burst([S.woodBlock.position.x, S.woodBlock.position.y, S.woodBlock.position.z], 1, T - P1);
-    P1(S, S.mia, 1.2, 1.4, -0.5, CROSS, 'smirk');
-    faceCam(C, T, u, s, { d0: 6.4, d1: 5.6, side: 0.2, dy: 0.0, ly: -0.6 });
+    PB(S, S.mia, -1.5, -0.8, 0.5, CROSS, 'smirk');
+    faceCam(C, T, u, s, { d0: 6.8, d1: 5.8, side: 0.2, dy: 0.0, ly: -0.6 });
   }, { hud: (T) => ({ icon: '🪵', text: '+1 WOOD', pop: T - P1 - 0.2, color: '#ffd23f' }) });
   // 29. "Or, you could just pull the branch.": she does
   add(ls('m04') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
     const k = smooth(w('m04', 5) - 0.1, w('m04', 5) + 0.3, T);
     S.branch.visible = k < 0.5;
-    const m = P1(S, S.mia, 0.8, 0.6, toward([0.8, 0.6], [1.15, -1.15]) - 0.4, { armR: [lerp(-2.4, -1.2, k), 0, -0.2], lean: -0.1 * k }, talk(T, 'm04', 'smirk', 'smug'));
-    P1(S, S.sam, -1.2, 1.0, 0.6, {}, 'tired');
+    const m = PB(S, S.mia, 0.8, 0.6, toward([0.8, 0.6], [1.3, -1.3]) - 0.4, { armR: [lerp(-2.4, -1.2, k), 0, -0.2], lean: -0.1 * k }, talk(T, 'm04', 'smirk', 'smug'));
+    PB(S, S.sam, -1.2, 1.0, 0.6, {}, 'tired');
     if (k >= 0.5) { S.planks.visible = true; S.hold(m, S.planks, 'R', [0.3, -2.3, 0.5], [0, 0, 1.4]); S.planks.scale.setScalar(0.5); }
-    twoCam(C, T, u, m, S.sam, { d0: 9.6, d1: 8.2, side: -0.3, dy: 0.5 });
+    ci(C, T, u, [-3.6, 4.4, 11.5], [-2.6, 4.2, 9.6], [0.6, 3.0, 0.2], null, 42, 0.008);
   });
   // 30. "She got ten.": ten planks in her arms; my face
   add(ls('n022') - 0.4, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
-    const m = P1(S, S.mia, 0.8, 0.8, -0.3, { armL: [-1.3, 0, 0.3], armR: [-1.3, 0, -0.3] }, 'smug');
-    S.planks.visible = true; S.planks.scale.setScalar(1); S.hold(m, S.planks, 'R', [0.9, -2.0, 0.9], [0, 0, 1.5]);
-    const s = P1(S, S.sam, -1.2, 1.0, 0.5, {}, 'stare');
+    const m = PB(S, S.mia, 0.8, 0.8, -0.3, { armL: [-1.3, 0, 0.3], armR: [-1.3, 0, -0.3] }, 'smug');
+    S.planks.visible = true; S.planks.scale.setScalar(0.8); S.hold(m, S.planks, 'R', [0.9, -2.7, 0.9], [0, 0, 1.5]);
+    const s = PB(S, S.sam, -1.2, 1.0, 0.5, {}, 'stare');
     S.woodBlock.visible = true; S.hold(s, S.woodBlock, 'R', [0, -2.2, 0.3]); S.woodBlock.scale.setScalar(0.6);
     twoCam(C, T, u, s, m, { d0: 8.6, d1: 7.6, dy: 0.2 });
   }, { hud: (T) => ({ icon: '🪵', text: '+10 WOOD', pop: T - ls('n022'), color: '#ffd23f' }) });
   // 31. "Don't worry. In this town, wishes are totally normal.": sitting on the edge, legs over the clouds
   add(ls('n023') - 0.05, 'sky', SUNSET, (T, t, u, S, C) => {
     one(S, 'sunset');
-    P1(S, S.sam, -0.8, 1.6, 0, { sit: true }, 'smile', -0.3); P1(S, S.mia, 0.8, 1.6, 0, { sit: true }, 'smile', -0.3);
-    ci(C, T, u, [-3, 1.5, 14], [3, 2.5, 12], [0, 1, 0], null, 42, 0.008);
+    PB(S, S.sam, -0.8, 1.9, 0, { sit: true }, 'smile', -1.3); PB(S, S.mia, 0.8, 1.9, 0, { sit: true }, 'smile', -1.3);
+    ci(C, T, u, [-3.4, 2.8, 13.5], [3.0, 3.2, 12], [0, 1.6, 2.0], null, 42, 0.008);
   });
   // 32. "That night, Mom sent up our toothbrushes.": the balloon rises out of the clouds
   add(w('n023', 8) - 0.1, 'sky', NIGHT, (T, t, u, S, C) => {
     one(S, 'night');
-    P1(S, S.sam, -0.8, 1.6, 0, { sit: true, head: [-0.4, 0, 0] }, 'starry', -0.3); P1(S, S.mia, 0.8, 1.6, 0, { sit: true, head: [-0.4, 0, 0] }, 'starry', -0.3);
-    S.tbBalloon.visible = true; S.tbBalloon.position.set(1.0, IY + lerp(-30, 4.5, easeOut(clamp(t / 2.6))), 6.4);
-    ci(C, T, u, [6, -8, 22], [5, -2, 18], [0, -10, 6], [0, 3, 2], 46, 0.01);
+    PB(S, S.sam, -0.8, 1.9, 0, { sit: true, head: [0.5, 0, 0] }, 'starry', -1.3); PB(S, S.mia, 0.8, 1.9, 0, { sit: true, head: [0.5, 0, 0] }, 'starry', -1.3);
+    const by = lerp(-30, 4.5, easeOut(clamp(t / 2.6))); S.tbBalloon.visible = true; S.tbBalloon.position.set(1.0, IY + by, 6.4);
+    ci(C, T, u, [9.5, 1.4, 13.5], [8.0, 3.2, 12.0], [0.6, Math.max(by - 1, -6) * 0.6 + 1.0, 4.4], null, 44, 0.01);
   });
   // 33. "Brush your teeth! I love you!": Mom's note
   add(ls('mo1') - 0.4, 'sky', NIGHT, (T, t, u, S, C) => {
     one(S, 'night');
     S.tbBalloon.visible = true; S.tbBalloon.position.set(4.6, IY + 4.8 + Math.sin(T * 1.5) * 0.15, 1.6);
-    const s = P1(S, S.sam, -0.9, 1.0, 0, { armR: [-1.3, 0, -0.1] }, 'gladCry'); const m = P1(S, S.mia, 0.9, 1.0, 0, { armL: [-1.3, 0, 0.1] }, 'gladCry');
+    const s = PB(S, S.sam, -0.9, 1.0, 0, { armR: [-1.3, 0, -0.1] }, 'gladCry'); const m = PB(S, S.mia, 0.9, 1.0, 0, { armL: [-1.3, 0, 0.1] }, 'gladCry');
     S.brushes[0].visible = true; S.hold(s, S.brushes[0], 'R', [0, -2.1, 0.3], [0.4, 0, 0]); S.brushes[1].visible = true; S.hold(m, S.brushes[1], 'L', [0, -2.1, 0.3], [0.4, 0, 0]);
     twoCam(C, T, u, s, m, { d0: 11, d1: 9.6, side: 0.3, dy: 0.8 });
   });
@@ -374,16 +377,16 @@ export function buildShots(TL) {
     one(S);
     const gone = T > w('n024', 5);
     S.apples.forEach((a) => { a.visible = !gone; });
-    if (!gone) ci(C, T, u, [5.4, 7.6, 4.0], [4.4, 7.2, 3.0], [0.9, 5.8, -0.6], null, 40, 0.006);
-    const m = P1(S, S.mia, 0.6, 0.8, 0.2, { armR: [-1.6, 0, -0.2] }, 'chew');
-    const s = P1(S, S.sam, -1.2, 1.0, 0.3, { armL: [-0.9, 0, 0.3], armR: [-0.9, 0, -0.3] }, 'shock');
+    if (!gone) ci(C, T, u, [0.6, 4.6, 12.5], [1.0, 5.0, 10.5], [1.4, 3.8, -0.6], null, 42, 0.006);
+    const m = PB(S, S.mia, 0.6, 0.8, 0.2, { armR: [-1.6, 0, -0.2] }, 'chew');
+    const s = PB(S, S.sam, -1.2, 1.0, 0.3, { armL: [-0.9, 0, 0.3], armR: [-0.9, 0, -0.3] }, 'shock');
     if (gone) twoCam(C, T, u, s, m, { d0: 8.4, d1: 7.4, dy: 0.2 });
   }, { hud: (T) => (T < w('n024', 5) ? { icon: '🍎', text: 'x2', pop: T - w('n024', 2) } : { icon: '🍎', text: 'x0', pop: T - w('n024', 5), color: '#ff6b6b' }) });
   // 35. "You snooze, you lose."
   add(ls('m05') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     one(S);
-    const m = P1(S, S.mia, 0.6, 0.8, -0.4, {}, T > w('m05', 3) ? 'winkGrin' : talk(T, 'm05', 'grin', 'smug'));
-    P1(S, S.sam, -1.2, 1.0, 0.3, {}, 'annoyed');
+    const m = PB(S, S.mia, 0.6, 0.8, -0.4, {}, T > w('m05', 3) ? 'winkGrin' : talk(T, 'm05', 'grin', 'smug'));
+    PB(S, S.sam, -1.2, 1.0, 0.3, {}, 'annoyed');
     faceCam(C, T, u, m, { d0: 5.6, d1: 4.6, side: 0.1, dy: 0.1 });
   });
 
@@ -515,19 +518,19 @@ export function buildShots(TL) {
     const m = P(S, S.mia, 4.6, 0.6, glare ? Math.PI - 1.3 + 0.5 : 2.3, { armL: [-1.2, 0, 0.3], armR: [-1.2, 0, -0.3] }, glare ? 'angry' : 'determined');
     S.planks.visible = true; S.planks.scale.setScalar(0.6); S.hold(m, S.planks, 'R', [0.8, -2.0, 0.9], [0, 0, 1.5]);
     S.woodBlock.visible = true; S.woodBlock.scale.setScalar(0.9); S.hold(s, S.woodBlock, 'R', [0.6, -2.2, 0.8]);
-    if (!glare) ci(C, T, u, [30, 4, -14], [24, 5, -10], [5, 3, -1.4], null, 44, 0.01);
-    else twoCam(C, T, u, s, m, { d0: 9.6, d1: 8.2, side: -0.4, dy: 0.4 });
+    if (!glare) ci(C, T, u, [26, 9, 14], [21, 8, 11], [6, 2.6, -1.0], null, 44, 0.01);
+    else ci(C, T, u, [12.5, 5.0, -1.4], [11.0, 4.8, -1.2], [4.6, 3.1, -1.2], null, 40, 0.012);
   });
   // 51. "I'll build it!" / "No, I'll build it!"
   add(ls('m08') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     day20(S);
     P(S, S.sam, 4.6, -3.0, 0.2, {}, 'angry'); const m = P(S, S.mia, 4.6, 0.6, Math.PI - 0.3, { ...HIPS, lean: 0.12 }, talk(T, 'm08', 'yell', 'angry'));
-    faceCam(C, T, u, m, { d0: 6.2, d1: 5.0, side: 0.6, dy: 0.2, shake: 0.02 });
+    ci(C, T, u, [11.5, 4.8, -4.6], [10.2, 4.6, -3.8], [4.6, 3.2, 0.3], null, 40, 0.02);
   });
   add(ls('n034') - 0.05, 'sky', DAY, (T, t, u, S, C) => {
     day20(S);
     const s = P(S, S.sam, 4.6, -3.0, 0.2, { ...HIPS, lean: 0.12 }, talk(T, 'n034', 'yell', 'angry')); P(S, S.mia, 4.6, 0.6, Math.PI - 0.3, {}, 'angry');
-    faceCam(C, T, u, s, { d0: 6.2, d1: 5.0, side: -0.6, dy: 0.2, shake: 0.02 });
+    ci(C, T, u, [11.5, 4.8, 4.2], [10.2, 4.6, 3.4], [4.6, 3.2, -2.7], null, 40, 0.02);
   });
   // 52. "NEW CHALLENGE!": the island, all grown up, still empty
   const duel = (S, built = {}, mood = 'day', k = 1.1) => { sky(S, 'duel', { k, mood }); S.built(built); };
@@ -741,13 +744,13 @@ export function buildShots(TL) {
   // 78. "Day forty.": my half, alone in the sky
   add(ls('a10') - 0.2, 'sky', SAD, (T, t, u, S, C) => {
     alone(S);
-    putMine(S, S.sam, -3, 6, 0.2, { sit: true }, 'teary', 0); nugget(S, mineW(S, -5.5, 0, 7), 0.4, T, { peck: 1 });
+    putMine(S, S.sam, -3, 6, 0.2, { sit: true }, 'teary', -1.3); nugget(S, mineW(S, -5.5, 0, 7), 0.4, T, { peck: 1 });
     const c = mineW(S, -8, 0, 0); cam(C, T, u, [c.x + 40, c.y + 18, c.z + 46], [c.x + 30, c.y + 14, c.z + 38], [c.x, c.y + 2, c.z], null, 46, 0.008);
   });
   // 79. "For a whole week I floated all alone. Just me and Nugget.": on the edge, legs over the clouds
   add(ls('n045') - 0.05, 'sky', SAD, (T, t, u, S, C) => {
     alone(S);
-    const s = putMine(S, S.sam, -9, 13.2, 0, { sit: true }, 'tired', -0.3); nugget(S, mineW(S, -11, 0, 12.6), 0.2, T, { peck: T > w('n045', 8) ? 1 : 0 });
+    const s = putMine(S, S.sam, -9, 13.2, 0, { sit: true }, 'tired', -1.3); nugget(S, mineW(S, -11, 0, 12.6), 0.2, T, { peck: T > w('n045', 8) ? 1 : 0 });
     faceCam(C, T, u, s, { d0: 9.0, d1: 7.6, side: -0.35, dy: -0.4, ly: -1.0 });
   }, { hud: (T) => (T > w('n045', 8) ? { icon: '🐔', text: '+ NUGGET', pop: T - w('n045', 8) } : null) });
   // 80. "No Mia. No fighting. Nobody eating my apples.": on my back, looking up
@@ -762,7 +765,7 @@ export function buildShots(TL) {
   // 81. "And it was the worst week of my whole life."
   add(ls('n047') - 0.5, 'sky', SAD, (T, t, u, S, C) => {
     alone(S);
-    const s = putMine(S, S.sam, -9, 13.2, 0.1, { sit: true, head: [0.25, 0, 0] }, T > ls('n047') ? 'tearyTalk' : 'teary', -0.3);
+    const s = putMine(S, S.sam, -9, 13.2, 0.1, { sit: true, head: [0.25, 0, 0] }, T > ls('n047') ? 'tearyTalk' : 'teary', -1.3);
     if (T > le('n047')) s.setFace('cry');
     nugget(S, mineW(S, -10.6, 0, 12.4), 0.9, T);
     faceCam(C, T, u, s, { d0: 6.0, d1: 4.8, side: 0.3, dy: -0.2 });
@@ -771,7 +774,7 @@ export function buildShots(TL) {
   add(ls('n048') - 0.8, 'sky', DAY, (T, t, u, S, C) => {
     alone(S);
     const turn = smooth(w('n048', 5), w('n048', 5) + 0.4, T);
-    const s = putMine(S, S.sam, -9, 13.2, lerp(0.1, 1.4, turn), { sit: true, head: [lerp(0.25, -0.1, turn), 0, 0] }, turn > 0.3 ? 'gasp' : 'teary', -0.3);
+    const s = putMine(S, S.sam, -9, 13.2, lerp(0.1, 1.4, turn), { sit: true, head: [lerp(0.25, -0.1, turn), 0, 0] }, turn > 0.3 ? 'gasp' : 'teary', -1.3);
     faceCam(C, T, u, s, { d0: 6.2, d1: 5.4, side: 0.0, dy: 0.0 });
   });
   // 83. "Sam! Hold on!": Mia, running, laying the bridge in front of her
@@ -800,7 +803,7 @@ export function buildShots(TL) {
     MEET(S);
     const m = putMine(S, S.mia, -1.0, 4, -Math.PI / 2, { armR: [-1.4, 0, -0.1] }, talk(T, 'm14', 'tearyTalk', 'gladCry'));
     putMine(S, S.sam, -4.4, 4, Math.PI / 2, {}, 'teary');
-    faceCam(C, T, u, m, { d0: 6.4, d1: 5.4, side: -0.6, dy: 0.2 });
+    faceCam(C, T, u, m, { d0: 3.4, d1: 2.9, side: -0.4, dy: 0.15, fov: 46 });
   });
   // 87. "She gave up her whole half. For me.": I take her hand; then the hug
   add(ls('n050') - 0.4, 'sky', WARM, (T, t, u, S, C) => {
@@ -853,7 +856,7 @@ export function buildShots(TL) {
   add(ls('a12') - 0.6, 'sky', DAY, (T, t, u, S, C) => {
     mega(S, 'day', 1.0, 20, -16);
     P(S, S.sam, 18.6, -16, 0.6, CHEER(T), 'hugeGrin', 52); P(S, S.mia, 21.4, -15, 0.2, CHEER(T + 0.4), 'hugeGrin', 52);
-    ci(C, T, u, [40, 6, 6], [36, 56, 4], [20, 10, -16], [20, 55, -16], 46, 0.01);
+    ci(C, T, u, [40, 6, 6], [29, 62, -3], [20, 10, -16], [20, 53, -15.5], 46, 0.01);
   }, { hud: (T) => (T > ls('n054') ? { icon: '🌳', text: 'TREEHOUSE', pop: T - ls('n054') } : null) });
   // 93. "Day seventy. A castle with a moat.": "Cotton got her very own tower."
   add(ls('a13') - 0.6, 'sky', DAY, (T, t, u, S, C) => {
@@ -885,7 +888,7 @@ export function buildShots(TL) {
     mega(S, 'day', 1.0, 18, 14);
     S.burst([18.4, IY + 1, 14.4], 1.4, T - R1);
     const m = P(S, S.mia, 17.0, 13.4, 0.6, { ...CHEER(T), bob: Math.abs(Math.sin(T * 8)) * 0.6 }, talk(T, 'm15', 'hugeGrin', 'laugh'));
-    P(S, S.sam, 13.6, 16.0, 0.9, { sit: true }, 'dizzy');
+    P(S, S.sam, 13.6, 16.0, 0.9, { sit: true }, 'dizzy', -1.3);
     faceCam(C, T, u, m, { d0: 7.4, d1: 6.2, side: 0.4, dy: 0.5 });
   });
   // 96. "Day ninety. Ten thousand blocks. Forty seven carrots. And one chicken who thinks she runs the place."
@@ -918,34 +921,34 @@ export function buildShots(TL) {
     yard(S, { k: 0.8 }); S.telescope.visible = true; S.telescope.position.set(-12.5, 0, 17.2);
     const mo = G(S, S.mom, -10.6, 19.4, Math.PI - 0.4, { armR: [-2.9 + Math.sin(T * 9) * 0.25, 0, -0.4], head: [-0.6, 0, 0] }, talk(T, 'mo2', 'hugeGrin', 'happy'));
     const h = headOf(mo);
-    cam(C, T, u, [h[0] + 1.5, h[1] - 2.2, h[2] - 6.2], [h[0] + 1.0, h[1] - 2.0, h[2] - 5.0], [h[0], h[1] + 0.8, h[2]], null, 44, 0.006);
+    cam(C, T, u, [h[0] + 5.2, h[1] - 1.4, h[2] - 3.6], [h[0] + 4.4, h[1] - 1.2, h[2] - 3.0], [h[0], h[1] + 0.4, h[2]], null, 46, 0.006);
   });
 
   // ===================== DAY 99 =====================
   // 99. "On the last night we sat on the very first block. The one where it all started."
   add(ls('a16') - 1.0, 'sky', SUNSET, (T, t, u, S, C) => {
     mega(S, 'sunset', 1.4);
-    P(S, S.sam, FIRST[0] - 0.3, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'sweet', 4); P(S, S.mia, FIRST[0] - 0.3, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 4);
+    P(S, S.sam, FIRST[0] + 1.7, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'sweet', 2.7); P(S, S.mia, FIRST[0] + 1.7, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 2.7);
     orbit(C, T, u, [0, 4, 0], 96, 30, -2.0, -1.4, 0, 44, 0.008);
   }, { hud: (T) => (T > w('n059', 9) ? { icon: '🧱', text: 'BLOCK #1', pop: T - w('n059', 9) } : null) });
   add(w('n059', 5) - 0.08, 'sky', SUNSET, (T, t, u, S, C) => {
     mega(S, 'sunset', 0.8, FIRST[0], FIRST[2]);
-    P(S, S.sam, FIRST[0] - 0.3, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'sweet', 4); P(S, S.mia, FIRST[0] - 0.3, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 4);
-    ci(C, T, u, [FIRST[0] - 12, 9, FIRST[2] - 3], [FIRST[0] - 9, 8.5, FIRST[2] - 1], [FIRST[0] + 2, 5.6, FIRST[2]], null, 42, 0.006);
+    P(S, S.sam, FIRST[0] + 1.7, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'sweet', 2.7); P(S, S.mia, FIRST[0] + 1.7, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 2.7);
+    ci(C, T, u, [FIRST[0] - 5, 7.4, FIRST[2] + 14], [FIRST[0] - 1.5, 6.8, FIRST[2] + 10.5], [FIRST[0] + 2.2, 4.9, FIRST[2]], null, 42, 0.006);
   });
   // 100. "And I realized something. I didn't want to go home."
   add(ls('n060') - 0.05, 'sky', SUNSET, (T, t, u, S, C) => {
     mega(S, 'sunset', 0.8, FIRST[0], FIRST[2]);
-    const s = P(S, S.sam, FIRST[0] - 0.3, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, T > w('n060', 3) ? 'teary' : 'sweet', 4);
-    P(S, S.mia, FIRST[0] - 0.3, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 4);
+    const s = P(S, S.sam, FIRST[0] + 1.7, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, T > w('n060', 3) ? 'teary' : 'sweet', 2.7);
+    P(S, S.mia, FIRST[0] + 1.7, FIRST[2] + 1.0, Math.PI / 2, { sit: true }, 'sweet', 2.7);
     faceCam(C, T, u, s, { d0: 6.0, d1: 5.0, side: -0.5, dy: 0.1 });
   });
   // 101. "Me neither.": her head on my shoulder
   add(ls('m16') - 0.6, 'sky', SUNSET, (T, t, u, S, C) => {
     mega(S, 'sunset', 0.8, FIRST[0], FIRST[2]);
     const lean = smooth(le('m16'), le('m16') + 0.6, T);
-    const s = P(S, S.sam, FIRST[0] - 0.3, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'gladCry', 4);
-    const m = P(S, S.mia, FIRST[0] - 0.3, FIRST[2] + 1.0, Math.PI / 2, { sit: true, tilt: lerp(0, 0.28, lean), head: [0, 0, lerp(0, 0.3, lean)] }, T > ls('m16') - 0.05 && T < le('m16') ? 'tearyTalk' : 'gladCry', 4);
+    const s = P(S, S.sam, FIRST[0] + 1.7, FIRST[2] - 1.0, Math.PI / 2, { sit: true }, 'gladCry', 2.7);
+    const m = P(S, S.mia, FIRST[0] + 1.7, FIRST[2] + 1.0, Math.PI / 2, { sit: true, tilt: lerp(0, 0.28, lean), head: [0, 0, lerp(0, 0.3, lean)] }, T > ls('m16') - 0.05 && T < le('m16') ? 'tearyTalk' : 'gladCry', 2.7);
     twoCam(C, T, u, s, m, { d0: 7.6, d1: 6.6, side: Math.PI, dy: 0.2 });
   });
 
@@ -1041,7 +1044,7 @@ export function buildShots(TL) {
     yard(S, { mood: 'sunset', k: 0.5 }); S.stage('mega'); S.isl.position.y = 46;
     S.candles(T < le('m18') + 0.1);
     const { m } = party(S, T, { sam: 'winkGrin', mia: talk(T, 'm18', 'evilCalm', 'winkGrin'), miaP: { lean: 0.15 } });
-    faceCam(C, T, u, m, { d0: 5.2, d1: 4.2, side: -0.45, dy: 0.5 });
+    faceCam(C, T, u, m, { d0: 5.8, d1: 4.8, side: -0.45, dy: 1.3, ly: -0.25 });
   });
   // 114. the last shot is the first shot (it loops): the island, Day 100
   add(le('m18') + 0.5, 'sky', GOLD, (T, t, u, S, C) => {
