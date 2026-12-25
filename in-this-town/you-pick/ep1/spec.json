@@ -1,0 +1,39 @@
+{
+ "duration": 41.3,
+ "hot": ["KNEES", "SWALLOWED", "QUICKSAND", "WATER", "RUNNY", "MILKSHAKE", "CEMENT", "FLOAT", "MOVIES", "STUCK", "A", "B", "2"],
+ "segments": [
+  {"type": "video", "src": "clip1.mp4", "in": 0.0, "out": 4.0, "start": 0.0, "end": 4.0, "zoom": [1.0, 1.06], "py": 0.6, "clip_audio": 0.7},
+  {"type": "video", "src": "clip1.mp4", "in": 4.0, "out": 6.5, "start": 4.0, "end": 6.6, "zoom": [1.0, 1.05], "clip_audio": 0.7},
+  {"type": "video", "src": "clip1.mp4", "in": 6.5, "out": 7.6, "start": 6.6, "end": 7.7, "zoom": [1.0, 1.03], "clip_audio": 0.6},
+  {"type": "still", "src": "s0.png", "start": 7.7, "end": 11.3, "zoom": [1.05, 1.18], "py": [0.3, 0.65]},
+  {"type": "still", "src": "s1.png", "start": 11.3, "end": 15.0, "zoom": [1.22, 1.04]},
+  {"type": "still", "src": "boot.png", "start": 15.0, "end": 18.4, "zoom": [1.03, 1.16], "px": [0.5, 0.45], "py": [0.5, 0.56]},
+  {"type": "still", "src": "s2.png", "start": 18.4, "end": 21.2, "zoom": [1.9, 1.75], "px": [0.45, 0.45], "py": [0.86, 0.84]},
+  {"type": "still", "src": "s2.png", "start": 21.2, "end": 26.9, "zoom": [1.5, 1.04], "py": [0.7, 0.5]},
+  {"type": "video", "src": "clip1.mp4", "in": 7.6, "out": 10.4, "start": 26.9, "end": 29.7, "zoom": [1.0, 1.05], "clip_audio": 0.7},
+  {"type": "video", "src": "clip1.mp4", "in": 10.4, "out": 12.0, "start": 29.7, "end": 31.3, "zoom": [1.05, 1.08], "py": 0.35, "clip_audio": 0.5},
+  {"type": "still", "src": "clip1.mp4", "freeze": 11.95, "start": 31.3, "end": 41.3, "zoom": [1.08, 1.22], "px": [0.5, 0.5], "py": [0.35, 0.22]}
+ ],
+ "overlays": [
+  {"kind": "pill", "text": "YOU PICK WHAT HAPPENS  \u00b7  PART 1", "y": 290, "start": 0.15, "end": 7.6},
+  {"kind": "card", "letter": "A", "text": "YANK YOUR LEGS\nOUT FAST", "color": [230, 57, 70], "y": 880, "start": 31.95, "end": 41.3},
+  {"kind": "card", "letter": "B", "text": "LEAN BACK &\nWIGGLE SLOWLY", "color": [40, 120, 255], "y": 1110, "start": 34.9, "end": 41.3},
+  {"kind": "banner", "text": "COMMENT  A  OR  B", "y": 690, "start": 37.4, "end": 41.3}
+ ],
+ "sfx": [
+  {"t": 3.25, "text": "a hiking boot sinking fast into wet mud, one deep wet squelch, no music", "dur": 1.0, "gain": 0.45, "tag": "ypwh_squelch"},
+  {"t": 7.6, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 11.2, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 11.4, "text": "wet sand grains trickling and tiny water bubbles, close up, no music", "dur": 3.5, "gain": 0.3, "tag": "ypwh_grains", "fo": 0.6},
+  {"t": 14.9, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 16.6, "text": "water squeezing out of thick wet mud, a slow sticky suction squelch, no music", "dur": 2.0, "gain": 0.4, "tag": "ypwh_suck", "fo": 0.5},
+  {"t": 21.1, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 26.8, "text": "a quick soft cinematic whoosh transition, no music", "dur": 0.7, "gain": 0.3, "tag": "ypwh_whoosh"},
+  {"t": 31.95, "text": "a soft bubbly pop, user interface, no music", "dur": 0.5, "gain": 0.5, "tag": "ypwh_pop"},
+  {"t": 34.9, "text": "a soft bubbly pop, user interface, no music", "dur": 0.5, "gain": 0.5, "tag": "ypwh_pop"},
+  {"t": 37.4, "text": "a bright friendly notification chime, two notes, no music", "dur": 0.8, "gain": 0.35, "tag": "ypwh_chime"}
+ ],
+ "ambience": {"text": "a calm river flowing over stones with birds chirping, outdoor nature ambience, no music", "dur": 20, "gain": 0.1, "tag": "ypwh_river"},
+ "music": {"text": "light playful curious science documentary background music, soft pizzicato strings and marimba, gentle steady beat, no vocals", "dur": 22, "gain": 0.2, "tag": "ypwh_music1", "influence": 0.6, "drop": [[27.0, 27.55]]},
+ "out": "ep1.mp4"
+}
