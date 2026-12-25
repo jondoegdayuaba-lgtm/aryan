@@ -202,6 +202,10 @@ window.init = async () => {
     if (mod.underlay) UNDERLAY = mod.underlay; // optional 2D graphics drawn under the captions and labels (same arguments)
     if (mod.style) { Object.assign(STYLE, mod.style); GRADE = mod.style.grade || null; }
   }
+  if (W > H) {   // a landscape render (the movie): the captions low and a bit smaller, the labels near the top
+    CAP.y = +(params.get('capy') || 0.86); CAP.size = Math.round(CAP.size * 0.8);
+    CHIP.y = 0.07; CHIP.hudY = 0.16;
+  }
   TL = await (await fetch(`${base}/build/timeline.json`)).json();
   WORDS = TL.lines.flatMap((l) => l.words.map((w) => (l.voice ? { ...w, voice: l.voice } : w))).sort((a, b) => a.s - b.s);
   SHOTS = buildShots(TL).shots;
