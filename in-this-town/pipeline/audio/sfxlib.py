@@ -478,3 +478,16 @@ def whisperize(x, nper=1024, seed=0):
     ph = r.uniform(0, 2 * np.pi, Z.shape)
     _, y = sps.istft(np.abs(Z) * np.exp(1j * ph), SR, nperseg=nper)
     return hp(y[:len(x)], 500)
+
+
+def town_bell(notes=(784.0, 659.3, 523.3), at=(0.10, 0.42, 0.74), d=2.4):
+    """The town hall bell: three strikes going down (G5, E5, C5), for the "In this town" opening and the loop at the end.
+    Strikes land at 0.10, 0.42 and 0.74 s from the start of the sound."""
+    out = np.zeros(secs(at[-1] + d + 0.05))
+    for i, (f, a) in enumerate(zip(notes, at)):
+        b = bell(f, d, partials=((0.5, 0.3, 0.7), (1, 1.0, 1.1), (2.0, 0.35, 1.8), (2.76, 0.28, 2.4), (4.07, 0.12, 3.4), (5.4, 0.08, 4.2)), wobble=0.0025)
+        clang = hp(noise(0.03), 2500) * np.exp(-np.arange(secs(0.03)) / SR * 140) * 0.5
+        s = secs(a)
+        out[s:s + len(b)] += b * (1.0 - 0.1 * i)
+        out[s:s + len(clang)] += clang
+    return out / (np.abs(out).max() + 1e-9)
