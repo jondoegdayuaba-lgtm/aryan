@@ -71,7 +71,7 @@ def flies(t0, t1, gain=0.012):
 # 1. "YOU VOTED... BATH!": a big hit and a cheer; Pepper's face falls: a nervous sting
 music.add(stab(['C4', 'E4', 'G4', 'C5'], 0.3, 3200), 0.12, 0.034)
 music.add(cymbal(1.0, 3), 0.12, 0.012)
-sfx.add(_cheer, 0.2, 0.016)
+sfx.add(_cheer, 0.2, 0.022)
 sfx.add(pop(), HUD0 + 0.05, 0.026)
 flies(0.0, ls('m1'), 0.012)
 music.add(stab(['C4', 'D#4', 'F#4'], 0.25, 2600), tBath + 0.02, 0.03)
@@ -97,8 +97,8 @@ sfx.add(_skid, w('n04', 6) + 0.4, 0.02)
 sfx.add(drumroll(le('m2') - ls('m2') + 0.1, 5), ls('m2') - 0.05, 0.012)
 # 5. the water: the tap runs; the shake; the SPLASH on Max; a slide down; Pepper lands on the mat
 sfx.add(_tap[:secs(tSplash - ls('n05') + 1.6)], ls('n05') + 0.15, 0.016)
-sfx.add(_shake, tSplash - 0.05, 0.05)
-sfx.add(_splash, tSplash + 0.18, 0.05, 0.2)
+sfx.add(_shake, tSplash - 0.05, 0.058)
+sfx.add(_splash, tSplash + 0.18, 0.062, 0.2)
 music.add(stab(['C4', 'D#4', 'F#4', 'A4'], 0.35, 2800), tSplash + 0.2, 0.03)
 sfx.add(slide_whistle(0.7, 700, 220), tSplash + 0.5, 0.012)
 sfx.add(thud(4) * 0.7, tSplash + 1.5, 0.02)
@@ -111,10 +111,10 @@ music.add(strings(['C3', 'G3', 'C4', 'E4'], le('n06') - ls('n06') + 0.6, 0.4, 0.
 sfx.add(shimmer(1.6), w('n06', 6) - 0.15, 0.014)
 for k, n_ in enumerate(['C5', 'E5', 'G5', 'C6', 'E6']): music.add(glock(midi(nm(n_)), 0.8), w('n06', 8) + k * 0.08, 0.014)
 # 7. SQUEAK; the leap (a slide whistle up); SPLOOSH; a cheer
-sfx.add(_squeak, tSq, 0.05, -0.2)
+sfx.add(_squeak, tSq, 0.064, -0.2)
 music.add(stab(['C5', 'E5', 'G5'], 0.2, 3600), tSq + 0.02, 0.024)
 sfx.add(slide_whistle(0.55, 300, 1300), tJump, 0.014)
-sfx.add(_sploosh, tJump + 0.55, 0.05)
+sfx.add(_sploosh, tJump + 0.55, 0.062)
 sfx.add(_cheer, tJump + 0.8, 0.012)
 # 8. scrub, scrub, scrub: a bouncy bubble groove; bubbles; a pop per word
 groove(ls('n08') - 0.05, ls('n09') - 0.1, 0.024, CH_MAJ, 'marimba', bpm=128)
@@ -131,7 +131,7 @@ music.add(ov(bell(1568, 1.0), sparkle(1.0, 3, 12) * 0.5), T_CLEAN + 0.1, 0.018)
 # 10. "She looks like a CLOUD!": a glock run; the second shake and splash
 for k, n_ in enumerate(['G5', 'A5', 'C6', 'D6', 'E6', 'G6']): music.add(glock(midi(nm(n_)), 0.6), ls('m3') + k * 0.08, 0.012)
 sfx.add(_shake, tShake2 - 0.05, 0.045)
-sfx.add(_splash, tShake2 + 0.2, 0.045, 0.1)
+sfx.add(_splash, tShake2 + 0.2, 0.058, 0.1)
 music.add(stab(['C4', 'D#4', 'F#4', 'A4'], 0.3, 2800), tShake2 + 0.22, 0.028)
 sfx.add(_woof, tShake2 + 0.9, 0.026, -0.2)
 # 11. "Ten percent! Twenty-nine days to go.": a determined pulse
