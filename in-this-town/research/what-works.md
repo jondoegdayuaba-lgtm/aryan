@@ -3,7 +3,25 @@
 Updated every day by the daily episode task. Newest findings at the top of each section. Numbers are lifetime views
 read from the platforms through Windsor.ai; small samples, so read them as tendencies.
 
-## 1. Our own numbers (pulled Dec 24, 2026, about 22:10 UTC)
+## 1. Our own numbers (pulled Dec 25, 2026, about 22:55 UTC; the Dec 24 tables are below)
+
+### New since Dec 24
+- **YouTube's 3-a-day pattern held for a third day.** Dec 25: the first three uploads of the UTC day got 1,117-1,232
+  views (Guess the Shadow 08:15, Explained #2 11:15, Part 21 14:15); the fourth to sixth got 0-3 (Zoom Quiz 17:15,
+  Glow-Up Day 2 18:45, You Pick What Happens #1 20:51). The long-form uploads (the Movie 25, 100 Days 18) start slowly, as
+  long videos do. (The user chose on Dec 24 to keep the schedule; this is only the number.)
+  So You Pick #1's YouTube result is not a fair test of the new series: it was the 6th upload of the day.
+- **The glow-up is our most shared video.** Glow-Up Day 1 on Instagram: 1,022 views, 37 likes and 7 shares (nothing else
+  has more than 1 share). A vote in the comments gets people to send it on.
+- **Explained #1 reached 1,204 on Instagram** (#2: 143 there but 1,178 on YouTube and 178 on TikTok).
+- **The newest In This Town parts hold viewers best.** Part 22 (coin jokes): Instagram avg watch 34.7 s, skip rate 25.9 %;
+  Part 21 (balloons): 31.6 s, 29.2 %, and 1,232 YouTube views; Part 18 still 34.8 s. Quiz videos sit at 11-12 s and 36-43 %
+  skip. Same lesson as before: the stories keep people watching; the quizzes don't.
+- **You Pick What Happens #1, first two hours:** TikTok 53 views (avg watch 4.0 s), Instagram 103 (avg 11.2 s, skip 46 %).
+  A weak start; give it a day before judging (and count the A/B votes then). If the skip rate stays high, the first second
+  needs a stronger hook (start on the sinking, not the walk).
+
+### Pulled Dec 24, 2026, about 22:10 UTC
 
 ### Story episodes beat every other format, on every platform
 
@@ -53,7 +71,23 @@ slot). Don't propose this change again; the daily research only reports the numb
 - The posting picker only takes a video that is on none of the platforms yet, so these will never go out unless that rule
   makes an exception for catch-up posts.
 
-## 2. Outside research (Dec 24, 2026)
+## 2. Outside research
+
+### Dec 25, 2026
+- Trend trackers (virlo.ai) still rate "In this town" Roblox stories as rising: top examples around Dec 23 had about 764K
+  views on Instagram and 247K on TikTok. The core shape they describe: one unusual rule everyone follows, and the hero is
+  the exception ("except me"). Surreal rules work ("gravity sleeps at noon"). Part 1 / Part 2 cliffhangers keep people
+  coming back. (virlo.ai/trends/in-this-town-roblox-stories)
+- Kids' Shorts guides agree: something to look at in the very first second, and an ending that loops to the start; series
+  train viewers to come back; and channels that repeat the same scene with a new colour look mass-produced
+  (air.io kids Shorts guide). Our recurring family and new stories every day are the answer to that.
+- Roblox 2026 Replay (data to Oct 31): Brookhaven RP most played; Steal An Egg the biggest peak (14 M at once); four of the
+  ten biggest peaks were new games, among them +1 Speed Keyboard Escape, Escape Tsunami For Brainrots and Kick a Lucky
+  Block (beebom.com). Stealing, escaping and luck are what kids play right now. Part 47 uses stealing (a snowman heist),
+  as our own story.
+- A search for an "In this town" story about stealing snowmen found none, so Part 47's idea is ours.
+
+### Dec 24, 2026
 - A guide that measured viral "In this town" shorts in November 2026 (0.2-5.6 M likes against weak ones of the same niche)
   says the story decides; hits have named people, exact numbers, dialogue, one big event and an ending that flips the start;
   details planted early come back at the end; "except me" rules; comment bait that fits the rule; "Part 2 soon". Genres that work:
@@ -132,10 +166,14 @@ read, and reactions after reveals are often not held.
    Grandpa has fished at the same spot for 40 years and kept every secret.
 4. **The fastest kid** (action/underdog): in this town you get a tiny bit faster every time you help someone. The slowest kid in
    town has a race against the champion.
-5. **Steal the snowman** (heist/comedy; stealing is a big Roblox theme): every winter the neighbourhoods steal each other's
-   snowmen; ours has never been taken in 30 years because of Grandma's alarm.
+5. ~~**Steal the snowman**~~ being made as Part 47 "The Snow Ghost" (heist/comedy, Dec 25): on the first snow night you're
+   allowed to steal snowmen; Grandma's has never been taken in 40 years; I'm always picked last, and this year the big kids
+   pick me to steal Grandma's. The twist: Grandma is the Snow Ghost, the thief nobody has ever seen, who puts every snowman
+   back by sunrise; she was picked last too.
 6. **The house that remembers** (mystery/heartfelt; real feeling: your best friend moving away): in this town every house
    remembers everyone who ever lived in it, and on moving day it gives them one memory back. My best friend Leo is moving.
+8. **The lost-tooth fairy strike** (comedy/mystery): in this town the tooth fairy pays in wishes, and this year she's on
+   strike until someone finds what she lost. (Search it before use.)
 7. **The new baby's wish** (comedy/heartfelt; real feeling: jealous of a new sibling): in this town every new baby gets one
    wish from the whole town, and I spend the whole story trying to make sure my baby sister's wish isn't "no big brother".
 
