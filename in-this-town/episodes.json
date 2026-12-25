@@ -2246,7 +2246,7 @@
     "A": "swat it away fast",
     "B": "freeze, stay calm and let it fly off"
    },
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/94e5690ed44c7cb4f1eb425ee54487c4a3d3621f/in-this-town/you-pick/you-pick-what-happens-ep2-bee.mp4"
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0a3479f183803378551cd50dc7c2471138d5313c/in-this-town/you-pick/you-pick-what-happens-ep2-bee.mp4"
   },
   {
    "series": "pick",
@@ -2279,7 +2279,41 @@
     "A": "splash it with fresh water from his bottle",
     "B": "rinse it with sea water"
    },
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/654bb59a8dbd1530e74858a2bb1104d1ab4ad06a/in-this-town/you-pick/you-pick-what-happens-ep3-jellyfish.mp4"
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0a3479f183803378551cd50dc7c2471138d5313c/in-this-town/you-pick/you-pick-what-happens-ep3-jellyfish.mp4"
+  },
+  {
+   "series": "pick",
+   "number": 4,
+   "title": "Kai gets lost in the woods",
+   "ep_folder": "you-pick/ep4",
+   "file": "you-pick/you-pick-what-happens-ep4-lost.mp4",
+   "headline": "Kai got LOST in the woods 🌲😟 What should he do? (You Pick What Happens #4)",
+   "description": "Kai followed a butterfly off the trail 🦋 and now every tree looks exactly the same 🌲🌲🌲 Here's the weird part: when you can't see the sun, your brain gets mixed up. Scientists tested this in a real forest, and on cloudy days people walked in big circles without even knowing it! 🔄 Good news: Kai has a whistle, and three loud blasts means HELP, I'm here 📣 But it's starting to get late... So what should Kai do? 🅰️ Keep walking until he finds the trail, or 🅱️ stay right where he is and hug a tree? Comment A or B 👇 The top comment decides what Kai does next!",
+   "tiktok_tags": "#youpickwhathappens #science #survival #lost #didyouknow #fyp",
+   "ig_tags": "#youpickwhathappens #science #survival #lost #didyouknow #reels",
+   "yt_title": "Kai Got Lost in the Woods… A or B? 🌲 (You Pick What Happens #4) #shorts",
+   "yt_tags": "#youpickwhathappens #science #survival #shorts",
+   "tags": [
+    "you pick what happens",
+    "lost in the woods",
+    "survival",
+    "hug a tree",
+    "walking in circles",
+    "science",
+    "what would you do",
+    "choose your adventure",
+    "comment decides",
+    "did you know",
+    "3d animation",
+    "shorts"
+   ],
+   "voice": "elevenlabs",
+   "ai_generated": true,
+   "choice": {
+    "A": "keep walking until he finds the trail",
+    "B": "stay right where he is and hug a tree"
+   },
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0a3479f183803378551cd50dc7c2471138d5313c/in-this-town/you-pick/you-pick-what-happens-ep4-lost.mp4"
   }
  ],
  "longform": [
