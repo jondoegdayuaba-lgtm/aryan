@@ -1,0 +1,377 @@
+{
+ "duration": 43.71,
+ "hot": [
+  "BEE",
+  "ARM",
+  "PANIC",
+  "STING",
+  "STINGER",
+  "HOOKS",
+  "STUCK",
+  "DIES",
+  "ATTACKED",
+  "BANANAS",
+  "HELP",
+  "FLOWERS",
+  "JAM",
+  "A",
+  "B"
+ ],
+ "segments": [
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 0.0,
+   "out": 4.33,
+   "start": 0.0,
+   "end": 4.6,
+   "zoom": [
+    1.0,
+    1.07
+   ],
+   "py": 0.45,
+   "clip_audio": 0.75
+  },
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 4.42,
+   "out": 7.58,
+   "start": 4.6,
+   "end": 8.2,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "px": 0.45,
+   "py": 0.4,
+   "clip_audio": 0.7
+  },
+  {
+   "type": "still",
+   "src": "stinger.png",
+   "start": 8.2,
+   "end": 13.6,
+   "zoom": [
+    1.05,
+    1.5
+   ],
+   "px": [
+    0.4,
+    0.3
+   ],
+   "py": [
+    0.55,
+    0.68
+   ]
+  },
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 7.67,
+   "out": 10.0,
+   "start": 13.6,
+   "end": 16.9,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "py": 0.5,
+   "clip_audio": 0.5
+  },
+  {
+   "type": "still",
+   "src": "hive.png",
+   "start": 16.9,
+   "end": 21.35,
+   "zoom": [
+    1.8,
+    1.55
+   ],
+   "px": [
+    0.66,
+    0.62
+   ],
+   "py": [
+    0.74,
+    0.7
+   ]
+  },
+  {
+   "type": "still",
+   "src": "hive.png",
+   "start": 21.35,
+   "end": 25.3,
+   "zoom": [
+    1.55,
+    1.12
+   ],
+   "px": [
+    0.55,
+    0.52
+   ],
+   "py": [
+    0.14,
+    0.3
+   ]
+  },
+  {
+   "type": "still",
+   "src": "flower.png",
+   "start": 25.3,
+   "end": 28.0,
+   "zoom": [
+    1.2,
+    1.04
+   ],
+   "px": [
+    0.6,
+    0.55
+   ],
+   "py": [
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 0.5,
+   "out": 1.9,
+   "start": 28.0,
+   "end": 29.4,
+   "zoom": [
+    1.18,
+    1.25
+   ],
+   "px": 0.35,
+   "py": 0.35,
+   "clip_audio": 0.6
+  },
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 5.4,
+   "out": 7.58,
+   "start": 29.4,
+   "end": 32.2,
+   "zoom": [
+    1.12,
+    1.25
+   ],
+   "px": 0.45,
+   "py": 0.4,
+   "clip_audio": 0.6
+  },
+  {
+   "type": "video",
+   "src": "clip1.mp4",
+   "in": 10.0,
+   "out": 12.0,
+   "start": 32.2,
+   "end": 34.0,
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "py": 0.3,
+   "clip_audio": 0.5
+  },
+  {
+   "type": "still",
+   "src": "clip1.mp4",
+   "freeze": 11.95,
+   "start": 34.0,
+   "end": 43.71,
+   "zoom": [
+    1.04,
+    1.16
+   ],
+   "px": [
+    0.5,
+    0.5
+   ],
+   "py": [
+    0.3,
+    0.2
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "kind": "pill",
+   "text": "YOU PICK WHAT HAPPENS  \u00b7  #2",
+   "y": 290,
+   "start": 0.15,
+   "end": 8.1
+  },
+  {
+   "kind": "card",
+   "letter": "A",
+   "text": "SWAT IT AWAY\nFAST",
+   "color": [
+    230,
+    57,
+    70
+   ],
+   "y": 980,
+   "start": 33.58,
+   "end": 43.71
+  },
+  {
+   "kind": "card",
+   "letter": "B",
+   "text": "FREEZE &\nSTAY CALM",
+   "color": [
+    40,
+    120,
+    255
+   ],
+   "y": 1195,
+   "start": 36.35,
+   "end": 43.71
+  },
+  {
+   "kind": "banner",
+   "text": "COMMENT  A  OR  B",
+   "y": 170,
+   "start": 39.83,
+   "end": 43.71
+  }
+ ],
+ "sfx": [
+  {
+   "t": 2.6,
+   "text": "a single honeybee buzzing close by, flying in and landing, no music",
+   "dur": 2.0,
+   "gain": 0.35,
+   "tag": "ypwh_bee_in",
+   "fo": 0.4
+  },
+  {
+   "t": 8.1,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.3,
+   "tag": "ypwh_whoosh"
+  },
+  {
+   "t": 13.5,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.3,
+   "tag": "ypwh_whoosh"
+  },
+  {
+   "t": 14.0,
+   "text": "a soft deep cinematic boom hit, no music",
+   "dur": 1.5,
+   "gain": 0.28,
+   "tag": "ypwh_boom",
+   "fo": 0.6
+  },
+  {
+   "t": 16.8,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.3,
+   "tag": "ypwh_whoosh"
+  },
+  {
+   "t": 17.0,
+   "text": "many honeybees humming calmly at a beehive entrance, no music",
+   "dur": 4.0,
+   "gain": 0.22,
+   "tag": "ypwh_hive",
+   "fi": 0.5,
+   "fo": 1.0
+  },
+  {
+   "t": 21.3,
+   "text": "a soft magical sparkly shimmer, no music",
+   "dur": 1.2,
+   "gain": 0.22,
+   "tag": "ypwh_shimmer"
+  },
+  {
+   "t": 23.4,
+   "text": "a swarm of bees buzzing, growing louder and closer, no music",
+   "dur": 2.2,
+   "gain": 0.3,
+   "tag": "ypwh_swarm",
+   "fi": 0.6,
+   "fo": 0.5
+  },
+  {
+   "t": 25.2,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.3,
+   "tag": "ypwh_whoosh"
+  },
+  {
+   "t": 29.3,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.3,
+   "tag": "ypwh_whoosh"
+  },
+  {
+   "t": 29.6,
+   "text": "a single honeybee buzzing softly close up, no music",
+   "dur": 2.5,
+   "gain": 0.25,
+   "tag": "ypwh_bee_close",
+   "fi": 0.3,
+   "fo": 0.6
+  },
+  {
+   "t": 33.58,
+   "text": "a soft bubbly pop, user interface, no music",
+   "dur": 0.5,
+   "gain": 0.5,
+   "tag": "ypwh_pop"
+  },
+  {
+   "t": 36.35,
+   "text": "a soft bubbly pop, user interface, no music",
+   "dur": 0.5,
+   "gain": 0.5,
+   "tag": "ypwh_pop"
+  },
+  {
+   "t": 39.83,
+   "text": "a bright friendly notification chime, two notes, no music",
+   "dur": 0.8,
+   "gain": 0.35,
+   "tag": "ypwh_chime"
+  },
+  {
+   "t": 21.25,
+   "text": "a quick soft cinematic whoosh transition, no music",
+   "dur": 0.7,
+   "gain": 0.25,
+   "tag": "ypwh_whoosh"
+  }
+ ],
+ "ambience": {
+  "text": "a quiet summer meadow, birds chirping and a soft breeze in the grass, outdoor nature ambience, no music",
+  "dur": 20,
+  "gain": 0.1,
+  "tag": "ypwh_meadow"
+ },
+ "music": {
+  "text": "light playful curious science documentary background music, soft pizzicato strings and marimba, gentle steady beat, no vocals",
+  "dur": 22,
+  "gain": 0.2,
+  "tag": "ypwh_music1",
+  "influence": 0.6,
+  "drop": [
+   [
+    32.2,
+    32.8
+   ]
+  ]
+ },
+ "out": "ep2.mp4"
+}

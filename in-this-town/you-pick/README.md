@@ -11,3 +11,6 @@
 Episodes
 - Ep 1 "Kai steps into quicksand": A) yank your legs out fast, B) lean back and wiggle slowly (B is right: slow
   movement lets water back in and loosens the sand; you float, since quicksand is denser than you).
+- Ep 2 "A bee lands on Kai's arm": A) swat it away fast, B) freeze, stay calm and let it fly off (B is right: a honeybee
+  only stings when she feels attacked; her barbed stinger stays in the skin and she dies, and the sting releases a
+  banana-like alarm smell that calls other bees). Clip: Higgsfield job 38556ef1-323b-471d-85e0-287719f2b187.
