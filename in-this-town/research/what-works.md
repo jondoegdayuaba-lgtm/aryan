@@ -172,10 +172,10 @@ read, and reactions after reveals are often not held.
    back by sunrise; she was picked last too.
 6. **The house that remembers** (mystery/heartfelt; real feeling: your best friend moving away): in this town every house
    remembers everyone who ever lived in it, and on moving day it gives them one memory back. My best friend Leo is moving.
-8. **The lost-tooth fairy strike** (comedy/mystery): in this town the tooth fairy pays in wishes, and this year she's on
-   strike until someone finds what she lost. (Search it before use.)
 7. **The new baby's wish** (comedy/heartfelt; real feeling: jealous of a new sibling): in this town every new baby gets one
    wish from the whole town, and I spend the whole story trying to make sure my baby sister's wish isn't "no big brother".
+8. **The lost-tooth fairy strike** (comedy/mystery): in this town the tooth fairy pays in wishes, and this year she's on
+   strike until someone finds what she lost. (Search it before use.)
 
 ## 4. Schedule changes that were suggested (the user declined on Dec 24: keep the current schedule)
 - In This Town in 4 of the 5 daily slots, Explained in 1 (it did well on Instagram); the WYR, POV, Town Legends and game
