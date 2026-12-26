@@ -112,7 +112,31 @@
      "url": "https://www.youtube.com/watch?v=ft-pcAlRdnI"
     }
    },
-   "result": null
+   "result": {
+    "counted_at": "2026-12-26T14:22Z",
+    "final": true,
+    "haircut": {
+     "youtube": 1,
+     "instagram": 1,
+     "tiktok": 0
+    },
+    "sit": {
+     "youtube": 0,
+     "instagram": 0,
+     "tiktok": 0
+    },
+    "totals": {
+     "HAIRCUT": 2,
+     "SIT": 0
+    },
+    "winner": "HAIRCUT",
+    "other": [
+     "youtube: '😂😂😂' (no vote)",
+     "youtube: our own 'comment your vote!!!!' skipped",
+     "our own Instagram poll comment skipped"
+    ],
+    "tiktok_comments": 0
+   }
   }
  ]
 }
