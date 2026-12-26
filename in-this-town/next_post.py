@@ -11,8 +11,9 @@ A short with "priority_until" (a holiday video) goes first, whatever the turn, u
 Within a series, the lowest number not posted yet goes first (In This Town on Instagram counts from Part 13).
 An In This Town part from 15 up waits until it has its ElevenLabs voice ("voice": "elevenlabs").
 Back to the story (the user, Dec 24: "stop thr games and bring it back to the story and in this town"; the finished
-games stay queued: "Keep them queued"): In This Town goes every other post. In between, the other series take turns in
-their order, with an Explained every other time.
+games stay queued: "Keep them queued"). The mix (Dec 25-26): a story post (In This Town, else Town Legends) every other
+post; in between, You Pick What Happens in our cartoon style, else the other series in their order, with an Explained
+every other time.
 Prints the payload JSON (as post_payload.py does), or {"none": true, ...} if nothing is ready.
 
 One video for every platform (the user, Dec 24: "u need to post the same vid for all 3 platforms not a dif one for
@@ -86,7 +87,7 @@ for text in posted:
             continue
         if newest is None:
             newest = hit[0]
-        if hit[0] == 'pick':   # You Pick What Happens (out of the rotation since Dec 26): outside the rotation's counts
+        if hit[0] == 'pick':   # You Pick What Happens, the other half of the mix: outside the old rotation's counts
             continue
         if hit[0] == 'explained':
             if since_exp_o is None:
@@ -116,6 +117,8 @@ for e in d['episodes']:
         ready['itt'].append(e['part'])
 for e in d.get('shorts', []):
     if e['series'] not in ready: continue          # a series outside the rotation (the daily glow-up) posts on its own schedule
+    if e['series'] == 'pick' and e.get('style') != 'cartoon':
+        continue                                   # You Pick: only the cartoon versions post (Dec 26)
     if e['number'] not in have[e['series']] and e.get('url'):
         ready[e['series']].append(e['number'])
 
@@ -149,11 +152,18 @@ def emit(arg, series, turn, extra=None):
 if priority_item:
     emit(priority_item[0], priority_item[1], nxt, {'priority': priority_item[2]})
 
-# In This Town every other post. (Dec 25-26 the other half was You Pick What Happens, the realistic 3D series; the user,
-# Dec 26: "stop the realisic and make it like before", so it is out of the rotation again: its episodes stay queued and
-# are never picked. Its pattern stays above so the one already posted is recognised and takes no rotation turn.)
-if newest != 'itt' and ready['itt']:
-    emit(str(min(ready['itt'])), 'itt', 'itt')
+# Half and half (the user, Dec 25: "do a mix half in this town and story vids and half thr other and post them
+# friquently"; Dec 26: "stop the realisic and make it like before", then "Make cartoon version" and "Add to the mix"):
+# the story half is In This Town (then Town Legends); the other half is You Pick What Happens in our cartoon style
+# (realistic episodes are never picked, see ready above), with the old rotation (Explained first) when no cartoon
+# You Pick episode is ready.
+STORY = ('itt', 'legend')
+if newest not in STORY:
+    for s in STORY:
+        if ready[s]:
+            emit(str(min(ready[s])) if s == 'itt' else f'{s}{min(ready[s])}', s, 'story')
+elif ready['pick']:
+    emit(f"pick{min(ready['pick'])}", 'pick', 'other')
 OTHERS = [x for x in ORDER if x != 'itt']
 if since_exp_o is None:
     since_exp_o = n_other
