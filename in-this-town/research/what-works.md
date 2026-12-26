@@ -3,7 +3,25 @@
 Updated every day by the daily episode task. Newest findings at the top of each section. Numbers are lifetime views
 read from the platforms through Windsor.ai; small samples, so read them as tendencies.
 
-## 1. Our own numbers (pulled Dec 25, 2026, about 22:55 UTC; the Dec 24 tables are below)
+## 1. Our own numbers (pulled Dec 26, 2026, about 23:00 UTC; older pulls below)
+
+### New since Dec 25
+- **Cartoon beat realistic for You Pick.** Cartoon You Pick #2 (bee) reached 1,281 Instagram views in 9 hours (22 likes,
+  1 share, avg watch 16.8 s, skip 34.7 %), our best Instagram start since Dec 24; cartoon #3 (jellyfish) had 204 in its
+  first 2.7 h (skip 28.9 %). The realistic #1 (quicksand) has 142 (skip 52.8 %). On TikTok both cartoon ones got 56-75.
+  (The user chose on Dec 26 to make only In This Town from now on; this is only the number.)
+- **In This Town still holds viewers longest, but the newest parts reach few people.** Instagram avg watch: Part 24 35.7 s
+  (skip 25.8 %), Part 22 34.2 s (26.3 %), Part 21 31.4 s (29.7 %), Part 23 23.9 s (skip 47.6 %: its first second loses half
+  the viewers). Reach for Parts 21-24 is only 146-180, against 1,461-1,620 for Parts 15 and 19. What 15 and 19 have that 21-24
+  don't: a loved family member as the underdog (the dog, Grandpa) and the whole town involved. Parts 43-48 are built on that.
+- **TikTok showed three In This Town parts to almost nobody**: Part 20 (5 views), Part 23 (5) and Part 24 (0 after 6 h),
+  avg watch 1-2 s, while Parts 21 and 22 got 169-180 (avg watch 20-21 s, full-watch 7-11 %). Worth checking in the TikTok
+  app whether those posts show as under review or restricted.
+- **The glow-up is fading:** Instagram Day 1 1,025 views (7 shares), Day 2 299, Day 3 123 after 4 h (skip 36 %);
+  TikTok 54, 2, 58. The vote still works (2-4 votes a day), but fewer people see each day.
+- Town Legends #4 (clock tower): Instagram 68, TikTok 115.
+
+### Pulled Dec 25, 2026, about 22:55 UTC
 
 ### New since Dec 24
 - **YouTube's 3-a-day pattern held for a third day.** Dec 25: the first three uploads of the UTC day got 1,117-1,232
@@ -72,6 +90,15 @@ slot). Don't propose this change again; the daily research only reports the numb
   makes an exception for catch-up posts.
 
 ## 2. Outside research
+
+### Dec 26, 2026
+- Trend trackers still call "In this town" Roblox stories rising (data to Dec 21-23; one example at 117K views); their
+  note: surreal, high-concept rule worlds beat plain gameplay. A tutorial again says the trending ones run 2.5-3 minutes
+  (virlo.ai/trends/in-this-town-roblox-stories, videohighlight.com/v/qGhhl_mp5Pk).
+- AIR's December 2026 ranking of animation channels has Zack D. Films in the top three; their kids' Shorts guide repeats:
+  something to watch in the very first second, and an ending that loops (air.io).
+- A search for a "house that remembers everyone who lived in it" found only a grown-up audiobook about a man selling his
+  childhood home, no "In this town" rule; Part 48's moving-day memory marble and best friend moving away are ours.
 
 ### Dec 25, 2026
 - Trend trackers (virlo.ai) still rate "In this town" Roblox stories as rising: top examples around Dec 23 had about 764K
@@ -159,23 +186,32 @@ read, and reactions after reveals are often not held.
    whole town is hunting us with drones, a detective dog and Mr. Ortiz the tree. This year the seeker is Grandma. She finds
    Grandpa in three seconds: she has known for fifty years and brought three sandwiches.
 2. **Pickles, part 2** (comedy, sequel to our #1 hit). Grandma's tortoise, Sir Shelly, is 80 and has never said his one word;
-   the town bets again; Pickles is the favourite to win the betting pool. Being made as Part 44 "Sir Shelly's One Word"
+   the town bets again; Pickles is the favourite to win the betting pool. Made as Part 44 "Sir Shelly's One Word"
    (mystery/comedy): he goes missing on his 80th birthday, the town searches, he has walked all day to the willow at the
    duck pond where Grandma found him when she was seven, and his one word is her name. Loop clue: a faded R on his shell.
-3. **The fishing pond** (adventure; fishing is a big Roblox theme): in this town every fish you catch has to tell you one secret.
+3. ~~**The fishing pond**~~ made as Part 45 "Old Goldie's Secret". (adventure; fishing is a big Roblox theme): in this town every fish you catch has to tell you one secret.
    Grandpa has fished at the same spot for 40 years and kept every secret.
-4. **The fastest kid** (action/underdog): in this town you get a tiny bit faster every time you help someone. The slowest kid in
+4. ~~**The fastest kid**~~ made as Part 46 "The Slowest Kid in Town". (action/underdog): in this town you get a tiny bit faster every time you help someone. The slowest kid in
    town has a race against the champion.
-5. ~~**Steal the snowman**~~ being made as Part 47 "The Snow Ghost" (heist/comedy, Dec 25): on the first snow night you're
+5. ~~**Steal the snowman**~~ made as Part 47 "The Snow Ghost" (heist/comedy, Dec 25): on the first snow night you're
    allowed to steal snowmen; Grandma's has never been taken in 40 years; I'm always picked last, and this year the big kids
    pick me to steal Grandma's. The twist: Grandma is the Snow Ghost, the thief nobody has ever seen, who puts every snowman
    back by sunrise; she was picked last too.
-6. **The house that remembers** (mystery/heartfelt; real feeling: your best friend moving away): in this town every house
+6. ~~**The house that remembers**~~ being made as Part 48 "The House That Wouldn't Let Go" (Dec 26): my best friend
+   Finn's house locks him in on moving day because we fought and I cut our tin-can phone; the loop clue is the cut string in
+   plain sight; the house gives two marbles with the day we met. (mystery/heartfelt; real feeling: your best friend moving away): in this town every house
    remembers everyone who ever lived in it, and on moving day it gives them one memory back. My best friend Leo is moving.
 7. **The new baby's wish** (comedy/heartfelt; real feeling: jealous of a new sibling): in this town every new baby gets one
    wish from the whole town, and I spend the whole story trying to make sure my baby sister's wish isn't "no big brother".
 8. **The lost-tooth fairy strike** (comedy/mystery): in this town the tooth fairy pays in wishes, and this year she's on
    strike until someone finds what she lost. (Search it before use.)
+
+9. **The laugh jar** (heartfelt/comedy; real feeling: a grandparent starting to forget): in this town every laugh you share
+   is kept in a jar on your shelf; Grandpa's is the biggest in town, 70 years full. Then Grandpa starts forgetting things.
+   (Search it before use.)
+10. **The pet parade** (comedy/underdog): in this town, on your 8th birthday you pick a pet at the parade, and the pets pick
+   back. In 30 years nobody has picked the three-legged goat. (Search it before use.)
+11. **Finn calls from 300 miles** (sequel to Part 48 if it does well): the can rings at eight, and Finn needs help.
 
 ## 4. Schedule changes that were suggested (the user declined on Dec 24: keep the current schedule)
 - In This Town in 4 of the 5 daily slots, Explained in 1 (it did well on Instagram); the WYR, POV, Town Legends and game
