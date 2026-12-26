@@ -137,6 +137,25 @@
     ],
     "tiktok_comments": 0
    }
+  },
+  {
+   "day": 3,
+   "ep_folder": "glowup3",
+   "file": "glowup03-pepper-day3.mp4",
+   "days_left": 28,
+   "show_ready": 20,
+   "voted": "HAIRCUT",
+   "shown_count": "HAIRCUT 2 · SIT 0",
+   "vote": {
+    "options": [
+     "SIT",
+     "TEETH"
+    ],
+    "prompt": "Comment one word: SIT or TEETH",
+    "comment": "🗳️ VOTE FOR DAY 4! Comment ONE word 👇\n🐾 SIT (third time lucky?)\n🦷 TEETH (her first tooth brushing... EVER)\nMost votes wins, and Day 4 starts with YOUR choice!"
+   },
+   "posts": {},
+   "result": null
   }
  ]
 }
