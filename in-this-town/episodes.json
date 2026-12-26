@@ -2272,8 +2272,8 @@
    "series": "pick",
    "number": 3,
    "title": "A jellyfish stings Kai",
-   "ep_folder": "you-pick/ep3",
-   "file": "you-pick/you-pick-what-happens-ep3-jellyfish.mp4",
+   "ep_folder": "pipeline/render/ep/pick3",
+   "file": "you-pick/you-pick-what-happens-ep3-jellyfish-cartoon.mp4",
    "headline": "A JELLYFISH zapped Kai 😖🪼 What should he do? (You Pick What Happens #3)",
    "description": "Kai was splashing in the sea... when something zapped his leg! OW 😖 It was a jellyfish, and it didn't even mean to: jellyfish don't have brains 🧠❌ Their tentacles are covered in thousands of tiny harpoons, coiled up like springs. Touch one and they fire in less than a millionth of a second ⚡ And lots of them are still stuck on Kai's skin, loaded and ready to fire again! So what should Kai do? 🅰️ Splash it with fresh water from his bottle, or 🅱️ rinse it with sea water? Comment A or B 👇 The top comment decides what Kai does next!",
    "tiktok_tags": "#youpickwhathappens #science #jellyfish #beach #didyouknow #fyp",
@@ -2290,16 +2290,19 @@
     "choose your adventure",
     "comment decides",
     "did you know",
-    "3d animation",
+    "animation",
+    "cartoon",
     "shorts"
    ],
    "voice": "elevenlabs",
-   "ai_generated": true,
+   "ai_generated": false,
    "choice": {
     "A": "splash it with fresh water from his bottle",
     "B": "rinse it with sea water"
    },
-   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/0a3479f183803378551cd50dc7c2471138d5313c/in-this-town/you-pick/you-pick-what-happens-ep3-jellyfish.mp4"
+   "url": "https://raw.githubusercontent.com/jondoegdayuaba-lgtm/aryan/89dfb4b3e0b0c231d27d7d37ac83b8deac4d5da6/in-this-town/you-pick/you-pick-what-happens-ep3-jellyfish-cartoon.mp4",
+   "style": "cartoon",
+   "note": "Cartoon version (Dec 26); the realistic file stays in you-pick/ but is not used."
   },
   {
    "series": "pick",
