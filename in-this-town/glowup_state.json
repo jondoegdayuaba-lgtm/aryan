@@ -154,7 +154,24 @@
     "prompt": "Comment one word: SIT or TEETH",
     "comment": "🗳️ VOTE FOR DAY 4! Comment ONE word 👇\n🐾 SIT (third time lucky?)\n🦷 TEETH (her first tooth brushing... EVER)\nMost votes wins, and Day 4 starts with YOUR choice!"
    },
-   "posts": {},
+   "posts": {
+    "tiktok": {
+     "video_id": "7723685166731824417",
+     "posted_at": "2026-12-26T18:42:57Z",
+     "url": "https://www.tiktok.com/@wuevtoss/video/7723685166731824417"
+    },
+    "instagram": {
+     "media_id": "18139233421601693",
+     "posted_at": "2026-12-26T18:44:22Z",
+     "permalink": "https://www.instagram.com/reel/DhbBhJWgqB3/",
+     "poll_comment_id": "17922119919517477"
+    },
+    "youtube": {
+     "video_id": "Ow36ZsWZbRQ",
+     "posted_at": "2026-12-26T18:43Z",
+     "url": "https://www.youtube.com/watch?v=Ow36ZsWZbRQ"
+    }
+   },
    "result": null
   }
  ]
