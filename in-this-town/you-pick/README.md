@@ -1,5 +1,7 @@
 # You Pick What Happens (realistic 3D, the top comment decides)
 
+> **Stopped (Dec 26, 2026).** The user said "stop the realisic and make it like before". You Pick What Happens is out of the posting rotation: Ep 1 stays up, Eps 2-4 stay queued and are never posted, no Part 2 is made and no new realistic (Higgsfield) videos are made. The posting rotation is back to In This Town every other post.
+
 - Hero: Kai, 12, explorer (reference: kai_reference.jpg; Higgsfield image job b0b8c36e-b3d7-4b62-b61d-e1263822befb,
   pass it as an image reference to every Seedance clip so he stays the same).
 - Video: Higgsfield Seedance 2.6 (model auto), 9:16, 720p, about 7 credits a second. Stills: 1.5 credits each.

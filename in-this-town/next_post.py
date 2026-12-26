@@ -86,7 +86,7 @@ for text in posted:
             continue
         if newest is None:
             newest = hit[0]
-        if hit[0] == 'pick':   # the other half of the mix: outside the old rotation's counts
+        if hit[0] == 'pick':   # You Pick What Happens (out of the rotation since Dec 26): outside the rotation's counts
             continue
         if hit[0] == 'explained':
             if since_exp_o is None:
@@ -149,16 +149,11 @@ def emit(arg, series, turn, extra=None):
 if priority_item:
     emit(priority_item[0], priority_item[1], nxt, {'priority': priority_item[2]})
 
-# Half and half (the user, Dec 25: "do a mix half in this town and story vids and half thr other and post them
-# friquently"): the story half is In This Town (then Town Legends); the other half is You Pick What Happens (the
-# realistic 3D comments-decide series), with the old rotation (Explained first) when no You Pick episode is ready.
-STORY = ('itt', 'legend')
-if newest not in STORY:
-    for s in STORY:
-        if ready[s]:
-            emit(str(min(ready[s])) if s == 'itt' else f'{s}{min(ready[s])}', s, 'story')
-elif ready['pick']:
-    emit(f"pick{min(ready['pick'])}", 'pick', 'other')
+# In This Town every other post. (Dec 25-26 the other half was You Pick What Happens, the realistic 3D series; the user,
+# Dec 26: "stop the realisic and make it like before", so it is out of the rotation again: its episodes stay queued and
+# are never picked. Its pattern stays above so the one already posted is recognised and takes no rotation turn.)
+if newest != 'itt' and ready['itt']:
+    emit(str(min(ready['itt'])), 'itt', 'itt')
 OTHERS = [x for x in ORDER if x != 'itt']
 if since_exp_o is None:
     since_exp_o = n_other
