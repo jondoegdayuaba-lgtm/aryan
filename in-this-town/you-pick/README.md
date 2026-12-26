@@ -1,6 +1,6 @@
 # You Pick What Happens (realistic 3D, the top comment decides)
 
-> **Stopped (Dec 26, 2026).** The user said "stop the realisic and make it like before". You Pick What Happens is out of the posting rotation: Ep 1 stays up, Eps 2-4 stay queued and are never posted, no Part 2 is made and no new realistic (Higgsfield) videos are made. The posting rotation is back to In This Town every other post.
+> **Realistic stopped, cartoon in the mix (Dec 26, 2026).** The user said "stop the realisic and make it like before", then "Make cartoon version" and "Add to the mix". No new realistic (Higgsfield) videos are made, and the realistic Eps 2-4 are never posted (Ep 1 stays up). You Pick What Happens is now made in our bright blocky cartoon style (pipeline/render/ep/pick2 onward, ElevenLabs boy narrator) and takes every other post, alternating with In This Town. Only episodes with "style": "cartoon" in episodes.json post.
 
 - Hero: Kai, 12, explorer (reference: kai_reference.jpg; Higgsfield image job b0b8c36e-b3d7-4b62-b61d-e1263822befb,
   pass it as an image reference to every Seedance clip so he stays the same).
