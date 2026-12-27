@@ -3,7 +3,13 @@
 Updated every day by the daily episode task. Newest findings at the top of each section. Numbers are lifetime views
 read from the platforms through Windsor.ai; small samples, so read them as tendencies.
 
-## 1. Our own numbers (pulled Dec 26, 2026, about 23:00 UTC; older pulls below)
+## 1. Our own numbers (Dec 27, 2026, about 23:00 UTC: not pulled)
+- Windsor's connections changed on Dec 27 between 11:15 and 14:12 UTC: Instagram now lists only "dev_ay_kykypupo", YouTube
+  only an older channel, and from about 17:00 TikTok only "DEV_AY". Our three accounts (randomTV, inthistowntv2026, the In
+  This Town YouTube channel) can't be read or posted to until the user reconnects them, so there are no new numbers today
+  and the Dec 26 numbers below are the latest. Posting stopped after Part 26 went to TikTok at 14:12.
+
+## 1b. Our own numbers (pulled Dec 26, 2026, about 23:00 UTC; older pulls below)
 
 ### New since Dec 25
 - **Cartoon beat realistic for You Pick.** Cartoon You Pick #2 (bee) reached 1,281 Instagram views in 9 hours (22 likes,
@@ -90,6 +96,17 @@ slot). Don't propose this change again; the daily research only reports the numb
   makes an exception for catch-up posts.
 
 ## 2. Outside research
+
+### Dec 27, 2026
+- Trend pages still list "In this town" Roblox stories as rising, with the same top examples as before (about 764K, 247K
+  and 117K views) and only 0-1 new creators a day in the last week, so the format isn't getting more crowded
+  (virlo.ai/trends/in-this-town-roblox-stories). The tutorial still says trending ones run 2.5-3 minutes.
+- Kids' animation news this month is full of pet comedy shorts (DC's Krypto Saves the Day shorts on YouTube, Pinkfong's
+  slapstick puppy series, Julia Ocker's Animanimals): pets in silly, human situations are what studios are betting on
+  (awn.com, cartoonbrew.com, shortoftheweek.com). Part 49 is a pet story.
+- A search for a pet parade where "the pets pick you" found only plain pet shows (Strawberry Shortcake's 1982 special, a
+  Mickey Mouse Clubhouse episode, Ezra Jack Keats' "Pet Show!"), none with pets choosing their kid or a goat who has
+  waited thirty years, so Part 49's rule and twist are ours.
 
 ### Dec 26, 2026
 - Trend trackers still call "In this town" Roblox stories rising (data to Dec 21-23; one example at 117K views); their
@@ -209,9 +226,16 @@ read, and reactions after reveals are often not held.
 9. **The laugh jar** (heartfelt/comedy; real feeling: a grandparent starting to forget): in this town every laugh you share
    is kept in a jar on your shelf; Grandpa's is the biggest in town, 70 years full. Then Grandpa starts forgetting things.
    (Search it before use.)
-10. **The pet parade** (comedy/underdog): in this town, on your 8th birthday you pick a pet at the parade, and the pets pick
+10. ~~**The pet parade**~~ being made as Part 49 "The Goat Who Picked Me" (Dec 27): Turnip, a three-legged goat behind the
+   fire station fence, picks one kid every year and every one runs; the first, 30 years ago, was Dad, who has fed him a
+   carrot through the fence at six every morning since (loop clue: straw in Dad's hair, a carrot in his pocket, a pile of
+   carrot tops by the fence). (comedy/underdog): in this town, on your 8th birthday you pick a pet at the parade, and the pets pick
    back. In 30 years nobody has picked the three-legged goat. (Search it before use.)
 11. **Finn calls from 300 miles** (sequel to Part 48 if it does well): the can rings at eight, and Finn needs help.
+12. **The snow-day vote** (comedy/heist): in this town the kids vote on snow days, and the mayor has said no to 41 votes in
+   a row. This year we find out why: he has never once had a day off himself. (Search it before use.)
+13. **The quiet championship** (action/comedy; real feeling: being told you're "too much"): every year the whole town has a
+   be-quiet contest; I'm the loudest kid in town, and Grandpa has won it for 50 years. (Search it before use.)
 
 ## 4. Schedule changes that were suggested (the user declined on Dec 24: keep the current schedule)
 - In This Town in 4 of the 5 daily slots, Explained in 1 (it did well on Instagram); the WYR, POV, Town Legends and game
